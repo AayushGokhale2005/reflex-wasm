@@ -14,4 +14,8 @@ for(const magnitude of [12,38,90]){
 }
 a._reflex_reset(2);b._reflex_reset(2);for(let m of [a,b])m._reflex_impulse(3,1,.2,0,80);
 for(let i=0;i<1000;i++){a._reflex_step();b._reflex_step();}assert.deepEqual(frame(a),frame(b));
+a._reflex_reset(0);assert.equal(a._reflex_prop_count(),0);
+for(let kind=0;kind<6;kind++)assert.equal(a._reflex_spawn(kind,2,2,kind*.3-1,0,0,0,1,4),kind);
+assert.equal(a._reflex_prop_count(),6);const pp=a._reflex_props()/4;assert.equal(a.HEAPF32[pp+12],1);assert.equal(a.HEAPF32[pp+8],4);
+for(let i=0;i<600;i++)a._reflex_step();assert.ok(Array.from(a.HEAPF32.slice(pp,pp+72)).every(Number.isFinite));a._reflex_clear_props();assert.equal(a._reflex_prop_count(),0);
 console.log('PASS: actual WebAssembly ABI, balance, impact states, recovery, isolated instances, deterministic trajectories');

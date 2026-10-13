@@ -15,6 +15,7 @@ void Simulation::reset(int scene){
     const float masses[Count]={12,18,2,5,2,2,1,2,2,1,4,6,2,4,6,2};
     for(int i=0;i<Count;i++) bodies[i]={rest[i],{},rest[i],masses[i],i==Head?.14f:(i==Pelvis||i==Chest?.16f:.075f),false};
     bodies[LFoot].radius=bodies[RFoot].radius=.1f;
+    bodies[LFoot].contact=bodies[RFoot].contact=true;
     links.clear();
     auto link=[&](int a,int b,float r){links.push_back({a,b,(rest[b]-rest[a]).length(),r});};
     link(Pelvis,Chest,.17f); link(Chest,Neck,.105f); link(Neck,Head,.09f);
@@ -27,6 +28,7 @@ void Simulation::reset(int scene){
     if(environment==1) boxes.push_back({{0,.8f,-1.25f},{1.7f,.8f,.12f}});
     if(environment==3) for(int i=0;i<4;i++) boxes.push_back({{1.15f+i*.35f,(i+1)*.09f,0},{.175f,(i+1)*.09f,.9f}});
     propPosition={-.95f,.22f,-.7f}; propVelocity={};
+    props.clear();if(environment!=0)spawnProp(RubberBall,propPosition,{});
     measure();
 }
 float Simulation::terrainHeight(float x,float z) const {
@@ -133,10 +135,93 @@ void Simulation::collide(Particle &b){
             else b.p.z+=(d.z>=0?1:-1)*penetration.z;
         }
     }
-    if(environment!=0){
-        Vec3 d=b.p-propPosition;float n=d.length(),r=b.radius+.22f;
-        if(n<r&&n>1e-6f){Vec3 correction=d*((r-n)/n);b.p+=correction*.5f;propPosition+=correction*-.5f;propVelocity+=correction*(-.2f/dt);}
+
+}
+int Simulation::spawnProp(int kind,Vec3 p,Vec3 v,float scale,float mass){
+    if(kind<0||kind>=PropKindCount||props.size()>=maxProps||!std::isfinite(p.length())||!std::isfinite(v.length())||!std::isfinite(scale)||!std::isfinite(mass))return -1;
+    scale=clamp(scale,.5f,1.8f);
+    const Vec3 sizes[PropKindCount]={{.22f,.22f,.22f},{.18f,.18f,.18f},{.24f,.24f,.24f},{.22f,.3f,.22f},{.24f,.28f,.24f},{.32f,.18f,.24f}};
+    const float masses[PropKindCount]={1.5f,8,4,6,1,1.2f};
+    const float bounce[PropKindCount]={.72f,.22f,.12f,.16f,.08f,.04f};
+    const float friction[PropKindCount]={.015f,.008f,.14f,.1f,.15f,.2f};
+    Vec3 half=sizes[kind]*scale;
+    p.x=clamp(p.x,-3.6f+half.x,3.6f-half.x);p.z=clamp(p.z,-3.6f+half.z,3.6f-half.z);
+    p.y=clamp(p.y,terrainHeight(p.x,p.z)+half.y,6);
+    if(v.length()>20)v=v.normalized()*20;
+    props.push_back({kind,p,v,half,half.x,mass>0?clamp(mass,.5f,20.f):masses[kind],bounce[kind],friction[kind],false});
+    return static_cast<int>(props.size())-1;
+}
+bool Simulation::propSurface(const Prop &p,Vec3 point,float radius,Vec3 &normal,float &depth) const {
+    Vec3 d=point-p.p;
+    if(p.kind==RubberBall||p.kind==SteelBall){
+        float n=d.length();depth=p.radius+radius-n;normal=n>1e-6f?d/n:Vec3{0,1,0};return depth>0;
     }
+    if(p.kind==Crate||p.kind==FoamBlock){
+        Vec3 closest={clamp(d.x,-p.half.x,p.half.x),clamp(d.y,-p.half.y,p.half.y),clamp(d.z,-p.half.z,p.half.z)};
+        Vec3 delta=d-closest;float n=delta.length();
+        if(n>1e-6f){normal=delta/n;depth=radius-n;return depth>0;}
+        Vec3 pen={p.half.x-std::abs(d.x),p.half.y-std::abs(d.y),p.half.z-std::abs(d.z)};
+        if(pen.x<pen.y&&pen.x<pen.z){normal={d.x>=0?1.f:-1.f,0,0};depth=pen.x+radius;}
+        else if(pen.y<pen.z){normal={0,d.y>=0?1.f:-1.f,0};depth=pen.y+radius;}
+        else{normal={0,0,d.z>=0?1.f:-1.f};depth=pen.z+radius;}
+        return true;
+    }
+    // Upright cylinder; cones use a tapered radius at the tested height.
+    float radial=std::sqrt(d.x*d.x+d.z*d.z);
+    float r=p.radius;
+    if(p.kind==Cone)r*=clamp((p.half.y-d.y)/(2*p.half.y),0,1);
+    float side=r+radius-radial,cap=p.half.y+radius-std::abs(d.y);
+    depth=std::min(side,cap);if(depth<=0)return false;
+    if(cap<side)normal={0,d.y>=0?1.f:-1.f,0};
+    else normal=radial>1e-6f?Vec3{d.x/radial,0,d.z/radial}:Vec3{1,0,0};
+    return true;
+}
+void Simulation::solveProps(){
+    for(auto &p:props){
+        float floor=terrainHeight(p.p.x,p.p.z)+p.half.y;
+        if(p.p.y<=floor+.001f){p.p.y=std::max(p.p.y,floor);p.contact=true;}
+        p.p.x=clamp(p.p.x,-3.6f+p.half.x,3.6f-p.half.x);
+        p.p.z=clamp(p.p.z,-3.6f+p.half.z,3.6f-p.half.z);
+        for(auto box:boxes){
+            Vec3 d=p.p-box.center,pen={box.half.x+p.half.x-std::abs(d.x),box.half.y+p.half.y-std::abs(d.y),box.half.z+p.half.z-std::abs(d.z)};
+            if(pen.x>0&&pen.y>0&&pen.z>0){
+                if(pen.y<=pen.x&&pen.y<=pen.z){p.p.y+=(d.y>=0?1:-1)*pen.y;if(d.y>0)p.contact=true;}
+                else if(pen.x<pen.z)p.p.x+=(d.x>=0?1:-1)*pen.x;
+                else p.p.z+=(d.z>=0?1:-1)*pen.z;
+            }
+        }
+    }
+    for(size_t i=0;i<props.size();i++)for(size_t j=i+1;j<props.size();j++){
+        auto &a=props[i],&b=props[j];Vec3 normal;float depth;
+        // Pairwise prop collision uses conservative shape bounds; upright boxes remain axis-aligned.
+        if(a.kind<=SteelBall&&b.kind<=SteelBall){
+            if(!propSurface(a,b.p,b.radius,normal,depth))continue;
+        }else{
+            Vec3 d=b.p-a.p,pen={a.half.x+b.half.x-std::abs(d.x),a.half.y+b.half.y-std::abs(d.y),a.half.z+b.half.z-std::abs(d.z)};
+            if(pen.x<=0||pen.y<=0||pen.z<=0)continue;
+            depth=std::min({pen.x,pen.y,pen.z});
+            if(depth==pen.y)normal={0,d.y>=0?1.f:-1.f,0};else if(depth==pen.x)normal={d.x>=0?1.f:-1.f,0,0};else normal={0,0,d.z>=0?1.f:-1.f};
+        }
+        float inv=1/a.mass+1/b.mass;
+        a.p+=normal*(-depth/(a.mass*inv));b.p+=normal*(depth/(b.mass*inv));
+    }
+}
+void Simulation::collideProps(){
+    for(int i=0;i<Count;i++)for(size_t j=0;j<props.size();j++){
+        auto &b=bodies[i];auto &p=props[j];Vec3 n;float depth;
+        if(!propSurface(p,b.p,b.radius,n,depth))continue;
+        bool recorded=false;for(auto c:propContacts)if(c.body==i&&c.prop==static_cast<int>(j)){recorded=true;break;}
+        if(!recorded)propContacts.push_back({i,static_cast<int>(j),n,std::min(0.f,(b.v-p.v).dot(n))});
+        float inv=1/b.mass+1/p.mass;
+        b.p+=n*(depth/(b.mass*inv));p.p+=n*(-depth/(p.mass*inv));
+    }
+}
+void Simulation::reactToCollision(float magnitude,Vec3 direction,Vec3 point){
+    impactDirection=direction;impactPoint=point;lastImpact=magnitude;
+    if(state==Down||state==Recovering||state==Falling)return;
+    if(magnitude>=65)transition(Falling);
+    else if(magnitude>=23)transition(Stumbling);
+    else if(state==Balanced)transition(Reacting);
 }
 void Simulation::step(){
     time+=dt;stateTime+=dt;
@@ -148,9 +233,9 @@ void Simulation::step(){
         auto &b=bodies[i];old[i]=b.p;b.contact=false;
         b.v.y-=9.81f*dt;b.v=b.v*.9985f;b.p+=b.v*dt;
     }
-    propVelocity.y-=9.81f*dt;propVelocity=propVelocity*.99f;propPosition+=propVelocity*dt;
-    if(propPosition.y<.22f){propPosition.y=.22f;propVelocity.y=0;propVelocity.x*=.97f;propVelocity.z*=.97f;}
-    propPosition.x=clamp(propPosition.x,-3.3f,3.3f);propPosition.z=clamp(propPosition.z,-3.3f,3.3f);
+    propContacts.clear();
+    std::vector<Vec3> oldProps;
+    for(auto &p:props){oldProps.push_back(p.p);p.contact=false;p.v.y-=9.81f*dt;p.v=p.v*.999f;p.p+=p.v*dt;}
     for(int iteration=0;iteration<14;iteration++){
         for(auto l:links)solveDistance(l.a,l.b,l.length,1);
         // Torso cross-braces preserve a rigid chest/pelvis frame.
@@ -171,6 +256,7 @@ void Simulation::step(){
             if(!adjacent&&(bodies[i].p-bodies[j].p).length()<r)solveDistance(i,j,r,.5f);
         }
         for(auto &b:bodies)collide(b);
+        solveProps();collideProps();
         // Capsule midpoints prevent long bones cutting through the floor.
         for(auto l:links){auto &a=bodies[l.a],&b=bodies[l.b];Vec3 mid=(a.p+b.p)*.5f;float depth=terrainHeight(mid.x,mid.z)+l.radius-mid.y;if(depth>0){a.p.y+=depth;b.p.y+=depth;}}
     }
@@ -180,6 +266,30 @@ void Simulation::step(){
         for(auto box:boxes)if(std::abs(b.p.x-box.center.x)<box.half.x+b.radius && std::abs(b.p.z-box.center.z)<box.half.z+b.radius && std::abs(b.p.y-(box.center.y+box.half.y+b.radius))<.004f)b.contact=true;
         if(b.contact){b.v.x*=.83f;b.v.z*=.83f;b.v.y=std::max(0.f,b.v.y)*.1f;}
     }
+    for(size_t i=0;i<props.size();i++){
+        auto &p=props[i];Vec3 integrated=p.v;p.v=(p.p-oldProps[i])/dt;
+        if(p.contact){
+            float floor=terrainHeight(p.p.x,p.p.z);
+            Vec3 n=(environment==2&&floor>0)?Vec3{-.3f,1,0}.normalized():Vec3{0,1,0};
+            float vn=integrated.dot(n);float desired=vn<-.65f?-vn*p.restitution:0;
+            p.v+=n*(desired-p.v.dot(n));
+            Vec3 tangent=p.v-n*p.v.dot(n);p.v=p.v-tangent*p.friction;
+        }
+        // Keep positional solver corrections from injecting unbounded energy.
+        if(p.v.length()>30)p.v=p.v.normalized()*30;
+    }
+    float strongest=0;Vec3 collisionDirection={},collisionPoint={};
+    for(auto c:propContacts){
+        auto &b=bodies[c.body];auto &p=props[c.prop];
+        float inv=1/b.mass+1/p.mass;
+        float actual=(b.v-p.v).dot(c.normal),desired=-p.restitution*c.incoming;
+        float j=std::max(0.f,(desired-actual)/inv);
+        b.v+=c.normal*(j/b.mass);p.v+=c.normal*(-j/p.mass);
+        float transferred=std::max(0.f,-c.incoming)*(1+p.restitution)/inv;
+        if(transferred>strongest){strongest=transferred;collisionDirection=c.normal;collisionPoint=b.p;}
+    }
+    if(strongest>3)reactToCollision(strongest,collisionDirection,collisionPoint);
+    if(!props.empty()){propPosition=props[0].p;propVelocity=props[0].v;}
     measure();
     if(state==Balanced||state==Reacting||state==Stumbling){
         float tilt=horizontal(bodies[Chest].p-bodies[Pelvis].p).length();

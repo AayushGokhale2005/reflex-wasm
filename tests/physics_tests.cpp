@@ -24,5 +24,21 @@ int main(){
     }
     Simulation a,b;a.reset(3);b.reset(3);a.impulse(LHand,{1,.2f,-.3f},38);b.impulse(LHand,{1,.2f,-.3f},38);
     for(int i=0;i<1000;i++){a.step();b.step();for(int j=0;j<Count;j++)require((a.bodies[j].p-b.bodies[j].p).length()==0,"repeatable fixed-step trajectory");}
-    std::cout<<"PASS: stability, contact, weak/medium/severe impacts, recovery, passive ragdoll, 60 environment stress cases, deterministic replay\n";
+    // Spawned objects carry physical momentum, collide with the character, and remain bounded.
+    for(int env=0;env<4;env++)for(int kind=0;kind<PropKindCount;kind++){
+        Simulation objectTest;objectTest.reset(env);objectTest.clearProps();
+        require(objectTest.spawnProp(kind,{0,1.43f,1.8f},{0,0,-7})==0,"spawn each prop shape");
+        float impact=0;
+        for(int i=0;i<480;i++){objectTest.step();valid(objectTest);impact=std::max(impact,objectTest.lastImpact);
+            for(auto p:objectTest.props){require(std::isfinite(p.p.length())&&std::isfinite(p.v.length()),"finite object state");require(p.p.y>=p.half.y-.03f,"object floor penetration bounded");}}
+        if(env==0)require(impact>3,"projectile physically triggers a reaction");
+    }
+    Simulation bounce;bounce.reset();bounce.spawnProp(RubberBall,{2,2,0},{});bool touched=false;float rebound=0;
+    for(int i=0;i<300;i++){bounce.step();touched|=bounce.props[0].contact;if(touched)rebound=std::max(rebound,bounce.props[0].p.y);}
+    require(rebound>.7f,"rubber restitution produces a visible bounce");
+    Simulation capacity;capacity.reset();for(int i=0;i<Simulation::maxProps;i++)require(capacity.spawnProp(i%6,{2,1+float(i)*.08f,2},{})==i,"bounded object pool allocation");
+    require(capacity.spawnProp(0,{},{})==-1,"object pool capacity enforced");capacity.clearProps();require(capacity.props.empty(),"clear objects");
+    Simulation pa,pb;pa.reset();pb.reset();for(auto sim:{&pa,&pb}){sim->spawnProp(Crate,{0,1.4f,1.8f},{0,0,-8});sim->spawnProp(SteelBall,{-2,2,0},{4,0,0});}
+    for(int i=0;i<600;i++){pa.step();pb.step();for(int j=0;j<Count;j++)require((pa.bodies[j].p-pb.bodies[j].p).length()==0,"object input replay deterministic");for(size_t j=0;j<pa.props.size();j++)require((pa.props[j].p-pb.props[j].p).length()==0,"object trajectories deterministic");}
+    std::cout<<"PASS: stability, contact, weak/medium/severe impacts, recovery, passive ragdoll, 60 environment stress cases, deterministic replay, six prop shapes, projectile reactions, restitution, capacity\n";
 }
