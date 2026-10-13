@@ -1,0 +1,119 @@
+# Reflex
+
+A browser lab for procedural humanoid reactions, implemented in **C++17 → WebAssembly**, with a dependency-free **WebGL** renderer. Apply an impulse to a joint and watch the character correct its posture, place a step, fall, and recover. All simulation and reaction decisions run in C++; JavaScript handles rendering and experiment inputs.
+
+This adapts the *Reflex: A Procedural Character Physics and Reaction System* proposal to a portable browser implementation. No Unreal Engine installation, model downloads, animation clips, backend, or runtime CDN is required.
+
+## Run the checked-in demo
+
+The compiled WebAssembly module is included. You only need Python 3 and a browser with WebGL:
+
+```sh
+git clone https://github.com/AayushGokhale2005/reflex-wasm.git
+cd reflex-wasm
+python3 -m http.server 8080 --directory web
+```
+
+Open **http://localhost:8080**. Serve over HTTP; opening `index.html` directly does not load Wasm correctly. Private-repository cloning requires GitHub access.
+
+## Experiments
+
+- **Gentle · 12:** chest impact, posture correction, return to Balanced.
+- **Stumble · 38:** chest impact, reduced stiffness, a corrective footstep.
+- **Fall · 90:** released controller, passive fall, settled Down state, automatic recovery.
+
+Presets reset the current environment and deliver a backward chest impulse at tick 120 (one second). Each experiment uses a 120 Hz fixed timestep, independent of rendering and playback speed. Settings affect the result: the preset buttons intentionally preserve your controller settings.
+
+Select one of 16 joints using the dropdown or click the character. Adjust magnitude and direction, then **Apply impulse**. Disable active control to examine the passive ragdoll. Enable control and use **Recover to standing** to recover manually. Automatic recovery is optional.
+
+Drag to orbit, scroll to zoom. With the viewport focused, arrow keys orbit and `+` / `-` zoom. `Space` applies an impulse, `P` pauses, and `R` resets when focus is outside a form control. On mobile, the persistent quick-push bar returns you to the character and applies the selected impulse. **Controls** jumps to the settings.
+
+Four environments are provided: flat ground, wall, ramp, and stairs. The last three include a movable ball. The rightward direction reaches the ramp/stairs. Use **Center view** if an impact sends the character away from the initial framing.
+
+## Record and reproduce
+
+**Save replay** exports a versioned JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
+
+**Export CSV** saves telemetry at 10 Hz: state, simulation time, center of mass, support error, speed, kinetic energy, foot contacts, corrective step count, last impulse, and pose error. The visible chart retains twelve seconds and labels each series' independent range. CSV keeps the most recent 36,000 samples (one hour).
+
+Replays contain no camera or playback-speed settings because those do not affect physics. Reproducibility is exact for a given compiled Wasm binary and input stream; floating-point differences between native compilers or rebuilt binaries are not promised to be bit-identical. Replays are bounded to one hour and 10,000 inputs when imported.
+
+## Rebuild the C++ module
+
+Install/activate [Emscripten](https://emscripten.org/docs/getting_started/downloads.html), then:
+
+```sh
+./scripts/build.sh
+```
+
+The script generates `web/wasm/reflex.mjs` and `web/wasm/reflex.wasm`. The checked-in build was compiled with Emscripten 6.0.10. CI uses the pinned `emscripten/emsdk:4.0.20` Docker image as an independent compatibility check. To use that image locally:
+
+```sh
+docker run --rm -v "$PWD:/src" -w /src emscripten/emsdk:4.0.20 bash scripts/build.sh
+```
+
+No physics library or JavaScript rendering library is required. `package.json` scripts are convenience commands; npm is only necessary for browser tests.
+
+## Validate
+
+Native C++ tests require CMake and a C++17 compiler:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Test the actual checked-in Wasm module (Node 22+):
+
+```sh
+node tests/wasm_tests.mjs
+```
+
+Browser integration tests (Node 22+, Python 3):
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+On Linux, `npx playwright install --with-deps chromium` also installs Chromium's system dependencies. The browser suite starts its own server on port 8091 and writes desktop/mobile screenshots to `test-results/`.
+
+Tests cover standing stability and grounded feet; weak/medium/severe response states; corrective stepping; falling, settling, and recovery; passive ragdoll; 60 body/direction/environment stress cases; deterministic trajectories; WebAssembly memory/ABI; WebGL initialization; actual controls; downloads; replay equality; and mobile overflow. GitHub Actions runs the native, rebuilt Wasm, and browser suites and uploads the demo and screenshots.
+
+## How it works
+
+| Layer | Implementation |
+| --- | --- |
+| Physics | `src/reflex.cpp`: 16 mass-bearing joint particles, 15 capsule-rendered links, torso braces, distance/bend constraints, 14 solver iterations, semi-implicit integration |
+| Active control | Position-space PD servos, gravity compensation, capped acceleration, separate body/foot gains, reduced stiffness during stumbles |
+| Balance | Mass-weighted center of mass projected onto a support capsule between contacting feet; single-foot support when only one foot is grounded |
+| Stepping | Velocity-aware landing target, alternating foot anchors, smooth swing interpolation and foot clearance |
+| State machine | Balanced → Reacting / Stumbling / Falling → Down → Recovering → Balanced; measured pose/velocity/contact/settling conditions supplement impact classification |
+| Recovery | Grounded pelvis establishes the new target location; crouch-to-standing targets are reached by physical servos, without resetting or teleporting particles |
+| Collision | Joint spheres against floor, bounded arena, box walls/stairs, ramp heightfield, non-adjacent joint self-collision, bone midpoint ground checks, movable ball |
+| WebAssembly ABI | `src/wasm_api.cpp`: C functions and packed position/velocity/telemetry buffers; no per-frame JSON boundary |
+| Graphics | `web/renderer.js`: procedural meshes, skeletal link transforms, directional shading, floor grid, approximate contact shadows, COM/support/impulse overlays |
+| Lab | `web/app.js`: fixed-step accumulator, UI, input recording, validated replay, CSV, keyboard/camera controls |
+
+### Deliberate simplifications
+
+This is an experimental **position-based articulated ragdoll**, not a full rotational rigid-body engine. Joint constraints preserve bone lengths, torso frames, and bend ranges; PD control acts on joint positions rather than applying quaternion joint torques. Global pose servos and gravity compensation are assists, not a mechanically complete balance policy. In particular, a severe impulse explicitly releases control before measured fall/settling checks take over.
+
+The humanoid is built from procedural capsules/spheres rather than an imported skinned asset. Its hierarchical segment transforms follow simulated joints. Recovery blends procedural crouch/standing targets, with no prerecorded get-up clips. Self-collision is between joint spheres; long links have midpoint ground checks rather than continuous capsule collision, and box collision uses conservative expanded bounds. Ramp edges are simplified heightfield boundaries. The movable ball has approximate two-way collision rather than a general rigid-body solver.
+
+These choices keep the project small, readable, and reproducible while demonstrating the proposal's core reaction loop. Optional machine learning and clip-based skeletal animation blending are not included.
+
+## Repository layout
+
+```text
+src/                 Portable C++ physics, controller, Wasm interface
+web/                 Static lab and WebGL renderer
+web/wasm/            Checked-in browser module and binary
+scripts/build.sh     Emscripten build
+tests/               Native, Wasm, and browser verification
+.github/workflows/   Rebuild and test CI
+PRODUCT.md           Product scope
+DESIGN.md            Interface design notes
+```

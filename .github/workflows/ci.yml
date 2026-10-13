@@ -1,0 +1,33 @@
+name: Build and validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Native physics tests
+        run: npm test
+      - name: Rebuild Wasm with pinned Emscripten
+        run: docker run --rm -v "$PWD:/src" -w /src emscripten/emsdk:4.0.20 bash scripts/build.sh
+      - name: Test actual Wasm ABI and trajectories
+        run: npm run test:wasm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Browser integration and screenshots
+        run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reflex-demo-and-browser-captures
+          path: |
+            web/
+            test-results/
