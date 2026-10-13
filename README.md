@@ -1,6 +1,6 @@
 # Reflex
 
-A browser lab for procedural humanoid reactions, implemented in **C++17 → WebAssembly**, with a dependency-free **WebGL** renderer. Apply an impulse to a joint and watch the character correct its posture, place a step, fall, and recover. All simulation and reaction decisions run in C++; JavaScript handles rendering and experiment inputs.
+A browser lab for procedural humanoid reactions, implemented in **C++17 → WebAssembly**, with a dependency-free **WebGL** renderer and a skeuomorphic laboratory console. Apply an impulse to a joint and watch the character correct its posture, place a step, fall, and recover. All simulation and reaction decisions run in C++; JavaScript handles rendering and experiment inputs.
 
 This adapts the *Reflex: A Procedural Character Physics and Reaction System* proposal to a portable browser implementation. No Unreal Engine installation, model downloads, animation clips, backend, or runtime CDN is required.
 
@@ -26,15 +26,25 @@ Presets reset the current environment and deliver a backward chest impulse at ti
 
 Select one of 16 joints using the dropdown or click the character. Adjust magnitude and direction, then **Apply impulse**. Disable active control to examine the passive ragdoll. Enable control and use **Recover to standing** to recover manually. Automatic recovery is optional.
 
-Drag to orbit, scroll to zoom. With the viewport focused, arrow keys orbit and `+` / `-` zoom. `Space` applies an impulse, `P` pauses, and `R` resets when focus is outside a form control. On mobile, the persistent quick-push bar returns you to the character and applies the selected impulse. **Controls** jumps to the settings.
+Drag to orbit, scroll to zoom. With the viewport focused, arrow keys orbit and `+` / `-` zoom. `Space` applies an impulse, `P` pauses, and `R` resets when focus is outside a form control. On mobile, the persistent quick-action bar returns you to the character and applies the selected impulse or throws the selected object. **Controls** jumps to the settings.
 
-Four environments are provided: flat ground, wall, ramp, and stairs. The last three include a movable ball. The rightward direction reaches the ramp/stairs. Use **Center view** if an impact sends the character away from the initial framing.
+Four environments are provided: flat ground, wall, ramp, and stairs. The last three include a rubber ball. The rightward direction reaches the ramp/stairs. Use **Center view** if an impact sends the character away from the initial framing.
+
+## Physical object bench
+
+Open the **Objects** tab to choose rubber ball, steel ball, wooden crate, barrel, traffic cone, or foam block. Adjust mass (0.5–20 kg), size (0.5–1.8×), and launch speed (2–16 m/s). **Place / drop** releases an object without an initial velocity; **Throw at character** aims it at the selected joint from the front, either side, or above. Select the target in the **Character** tab. Throws include gravity, so slow projectiles may strike below the selected joint.
+
+The bench holds up to 24 objects. **Clear objects** removes them; changing environments or resetting starts a fresh bench. Rubber has high restitution, steel has a heavier default mass, and blocks have stronger friction. Collisions exchange momentum and can trigger reaction, stepping, or falling. Non-flat environments start with a rubber ball.
+
+The interface uses local ImageGen aluminum/paper textures: metal chassis and button faces, recessed displays, tactile sliders/switches, and a ruled legal-pad experiment log. The mobile quick action follows the selected tab; object actions return the viewport into view.
 
 ## Record and reproduce
 
-**Save replay** exports a versioned JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
+**Save replay** exports a version 2 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
 
 **Export CSV** saves telemetry at 10 Hz: state, simulation time, center of mass, support error, speed, kinetic energy, foot contacts, corrective step count, last impulse, and pose error. The visible chart retains twelve seconds and labels each series' independent range. CSV keeps the most recent 36,000 samples (one hour).
+
+Version 1 replays from the earlier single-ball physics model are explicitly rejected; use that earlier repository revision to reproduce them. Version 2 identifies the new physics model.
 
 Replays contain no camera or playback-speed settings because those do not affect physics. Reproducibility is exact for a given compiled Wasm binary and input stream; floating-point differences between native compilers or rebuilt binaries are not promised to be bit-identical. Replays are bounded to one hour and 10,000 inputs when imported.
 
@@ -52,7 +62,7 @@ The script generates `web/wasm/reflex.mjs` and `web/wasm/reflex.wasm`. The check
 docker run --rm -v "$PWD:/src" -w /src emscripten/emsdk:4.0.20 bash scripts/build.sh
 ```
 
-No physics library or JavaScript rendering library is required. `package.json` scripts are convenience commands; npm is only necessary for browser tests.
+No physics library or JavaScript rendering library is required. Generated material textures are included under `web/assets/`; their exact built-in ImageGen prompts and provenance are saved in `web/assets/prompts.json` and the image sidecars. `package.json` scripts are convenience commands; npm is only necessary for browser tests.
 
 ## Validate
 
@@ -80,7 +90,7 @@ npm run test:browser
 
 On Linux, `npx playwright install --with-deps chromium` also installs Chromium's system dependencies. The browser suite starts its own server on port 8091 and writes desktop/mobile screenshots to `test-results/`.
 
-Tests cover standing stability and grounded feet; weak/medium/severe response states; corrective stepping; falling, settling, and recovery; passive ragdoll; 60 body/direction/environment stress cases; deterministic trajectories; WebAssembly memory/ABI; WebGL initialization; actual controls; downloads; replay equality; and mobile overflow. GitHub Actions runs the native, rebuilt Wasm, and browser suites and uploads the demo and screenshots.
+Tests cover standing stability and grounded feet; weak/medium/severe response states; corrective stepping; falling, settling, and recovery; passive ragdoll; 60 body/direction/environment stress cases; 24 prop/environment cases; physical projectile reactions, restitution, capacity, and prop replay; deterministic trajectories; WebAssembly memory/ABI; WebGL initialization; actual controls; downloads; replay equality; and mobile overflow. GitHub Actions runs the native, rebuilt Wasm, and browser suites and uploads the demo and screenshots.
 
 ## How it works
 
@@ -92,7 +102,7 @@ Tests cover standing stability and grounded feet; weak/medium/severe response st
 | Stepping | Velocity-aware landing target, alternating foot anchors, smooth swing interpolation and foot clearance |
 | State machine | Balanced → Reacting / Stumbling / Falling → Down → Recovering → Balanced; measured pose/velocity/contact/settling conditions supplement impact classification |
 | Recovery | Grounded pelvis establishes the new target location; crouch-to-standing targets are reached by physical servos, without resetting or teleporting particles |
-| Collision | Joint spheres against floor, bounded arena, box walls/stairs, ramp heightfield, non-adjacent joint self-collision, bone midpoint ground checks, movable ball |
+| Collision | Joint spheres against floor, bounded arena, box walls/stairs, ramp heightfield, non-adjacent joint self-collision, bone midpoint ground checks, six spawnable prop shapes with momentum transfer |
 | WebAssembly ABI | `src/wasm_api.cpp`: C functions and packed position/velocity/telemetry buffers; no per-frame JSON boundary |
 | Graphics | `web/renderer.js`: procedural meshes, skeletal link transforms, directional shading, floor grid, approximate contact shadows, COM/support/impulse overlays |
 | Lab | `web/app.js`: fixed-step accumulator, UI, input recording, validated replay, CSV, keyboard/camera controls |
@@ -101,7 +111,7 @@ Tests cover standing stability and grounded feet; weak/medium/severe response st
 
 This is an experimental **position-based articulated ragdoll**, not a full rotational rigid-body engine. Joint constraints preserve bone lengths, torso frames, and bend ranges; PD control acts on joint positions rather than applying quaternion joint torques. Global pose servos and gravity compensation are assists, not a mechanically complete balance policy. In particular, a severe impulse explicitly releases control before measured fall/settling checks take over.
 
-The humanoid is built from procedural capsules/spheres rather than an imported skinned asset. Its hierarchical segment transforms follow simulated joints. Recovery blends procedural crouch/standing targets, with no prerecorded get-up clips. Self-collision is between joint spheres; long links have midpoint ground checks rather than continuous capsule collision, and box collision uses conservative expanded bounds. Ramp edges are simplified heightfield boundaries. The movable ball has approximate two-way collision rather than a general rigid-body solver.
+The humanoid is built from procedural capsules/spheres rather than an imported skinned asset. Its hierarchical segment transforms follow simulated joints. Recovery blends procedural crouch/standing targets, with no prerecorded get-up clips. Self-collision is between joint spheres; long links have midpoint ground checks rather than continuous capsule collision, and box collision uses conservative expanded bounds. Ramp edges are simplified heightfield boundaries. Props use translational dynamics and remain upright; crates/blocks are axis-aligned, barrels/cones use radial body contacts, and prop-to-prop/environment collision uses conservative bounds. There is no angular rigid-body solver or soft-body deformation. Restitution is applied to floor and character collisions, with friction at ground contact. Contact restitution is a bounded position-based approximation rather than a full impulse solver.
 
 These choices keep the project small, readable, and reproducible while demonstrating the proposal's core reaction loop. Optional machine learning and clip-based skeletal animation blending are not included.
 
@@ -111,6 +121,7 @@ These choices keep the project small, readable, and reproducible while demonstra
 src/                 Portable C++ physics, controller, Wasm interface
 web/                 Static lab and WebGL renderer
 web/wasm/            Checked-in browser module and binary
+web/assets/          Local generated material textures and prompts
 scripts/build.sh     Emscripten build
 tests/               Native, Wasm, and browser verification
 .github/workflows/   Rebuild and test CI

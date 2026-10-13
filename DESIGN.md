@@ -1,40 +1,51 @@
 ---
 name: Reflex
-description: A daylight motion-analysis studio for procedural character experiments.
+description: A tactile physical test console for procedural character and object experiments.
 colors:
-  paper: "#f7f8f2"
-  rail: "#f1f3eb"
+  paper: "#e9e8df"
+  rail: "#cdd2c1"
   viewport: "#e8ecdf"
-  ink: "#253129"
-  muted: "#5c695f"
-  line: "#d9dfd4"
-  accent: "#455d35"
-  accent-hover: "#354b28"
-  soft: "#e8eddf"
-  orange: "#a85b20"
-  selected: "#e0e8d5"
-  selected-border: "#8d9e7b"
-  selected-ink: "#344a29"
-  control-border: "#cdd5c5"
-  preset: "#e4e9dd"
-  preset-hover: "#d5dfc7"
-  preset-ink: "#4e6045"
-  balance: "#b86d2d"
+  ink: "#292e2a"
+  muted: "#525b52"
+  line: "#b6baae"
+  accent: "#3d5638"
+  accent-hover: "#405c39"
+  soft: "#daddd1"
+  orange: "#9b4d1d"
+  selected: "#9eaf8f"
+  selected-border: "#7f9369"
+  selected-ink: "#233a21"
+  control-border: "#8a967c"
+  preset: "#d1d6c7"
+  preset-hover: "#e3e7d8"
+  preset-ink: "#394535"
+  balance: "#e6b467"
   support: "#809d51"
-  speed: "#4d6e76"
+  speed: "#91c8c0"
   ready: "#688149"
   white: "#fff"
+  bench: "#343b33"
+  bezel: "#424a40"
+  display: "#2d392c"
+  display-ink: "#daf0b7"
+  chart: "#2b382a"
+  chart-ink: "#d6e4c7"
+  pad: "#f4e6b6"
+  pad-ink: "#524a37"
+  pad-rule: "#bac0a2"
+  pad-margin: "#c88973"
+  object-selected: "#c2cead"
 typography:
   headline:
     fontFamily: "Avenir Next, Avenir, Segoe UI, sans-serif"
     fontSize: "29px"
-    fontWeight: 550
+    fontWeight: 650
     lineHeight: 1.15
     letterSpacing: "-.035em"
   title:
     fontFamily: "Avenir Next, Avenir, Segoe UI, sans-serif"
     fontSize: "15px"
-    fontWeight: 600
+    fontWeight: 700
     letterSpacing: "-.015em"
   body:
     fontFamily: "Avenir Next, Avenir, Segoe UI, sans-serif"
@@ -53,10 +64,14 @@ typography:
     fontWeight: 600
 rounded:
   key: "3px"
-  preset: "4px"
+  preset: "5px"
   direction: "5px"
-  control: "6px"
-  viewport: "12px"
+  control: "5px"
+  select: "4px"
+  tab-well: "7px"
+  diagnostics: "8px"
+  viewport: "14px"
+  legal-pad: "2px"
 spacing:
   step-6: "6px"
   step-8: "8px"
@@ -71,6 +86,9 @@ spacing:
   step-30: "30px"
   step-36: "36px"
   step-40: "40px"
+materials:
+  metal: "url('assets/brushed-aluminum.webp')"
+  notebook: "url('assets/legal-paper.webp')"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
@@ -79,159 +97,179 @@ components:
     rounded: "{rounded.control}"
     padding: "12px 14px"
     width: "100%"
+    minHeight: "35px"
+    backgroundImage: "linear-gradient(#758a6380,#152b1680), var(--metal)"
+    boxShadow: "0 3px 5px #1f291d44, inset 0 1px 0 #afbf9a8a, inset 0 -2px 0 #243e25"
   button-primary-hover:
     backgroundColor: "{colors.accent-hover}"
+    filter: "brightness(1.08)"
   button-secondary:
-    textColor: "{colors.ink}"
+    textColor: "{colors.preset-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "9px 13px"
+    backgroundImage: "linear-gradient(#f6f5ead9,#d1d6c7d1), var(--metal)"
+    boxShadow: "0 2px 3px #28342130, inset 0 1px 0 #fff, inset 0 -1px 0 #a3ad96"
   button-quiet:
-    textColor: "{colors.muted}"
+    textColor: "{colors.preset-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
     padding: "9px 10px"
+    backgroundImage: "linear-gradient(#f6f5ead9,#d1d6c7d1), var(--metal)"
   button-quiet-hover:
-    backgroundColor: "{colors.soft}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.preset-hover}"
+    filter: "brightness(1.04)"
   direction-selected:
     backgroundColor: "{colors.selected}"
     textColor: "{colors.selected-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.direction}"
     padding: "8px 5px"
+    boxShadow: "inset 0 2px 4px #3b4b3044, 0 1px 0 #fff"
   preset-button:
-    backgroundColor: "{colors.preset}"
     textColor: "{colors.preset-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.preset}"
     padding: "8px 2px"
+    backgroundImage: "linear-gradient(#f6f5ead9,#d1d6c7d1), var(--metal)"
   preset-button-hover:
     backgroundColor: "{colors.preset-hover}"
+    filter: "brightness(1.04)"
   select:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "#edeedf"
+    textColor: "#303c2b"
     typography: "{typography.label}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.select}"
     padding: "7px 30px 7px 11px"
-    height: "38px"
+    minHeight: "40px"
+    boxShadow: "inset 0 2px 4px #34462b33, 0 1px 0 #fff"
   impulse-range:
-    height: "20px"
+    height: "6px"
     width: "100%"
+    backgroundImage: "linear-gradient(#65715c,#88947a)"
+    boxShadow: "inset 0 2px 3px #1a28185c, 0 1px 0 #fff"
   masthead:
-    backgroundColor: "{colors.paper}"
+    backgroundImage: "linear-gradient(#f1f2e4ba,#dadbd0d9), var(--metal)"
     height: "80px"
     padding: "0 36px"
+    boxShadow: "inset 0 1px 1px #fff, 0 3px 7px #141a1466"
   viewport:
     backgroundColor: "{colors.viewport}"
     rounded: "{rounded.viewport}"
+    border: "9px solid #424a40"
+    boxShadow: "0 3px 8px #25302344, inset 0 3px 8px #121a12"
+  object-palette:
+    columns: 3
+    gap: "8px"
+    minHeight: "85px"
+  console-tabs:
+    backgroundColor: "#747e6b"
+    rounded: "{rounded.tab-well}"
+    padding: "4px"
+    boxShadow: "inset 0 2px 4px #1e281c55"
+  legal-pad:
+    backgroundColor: "{colors.pad}"
+    backgroundImage: "var(--notebook)"
+    textColor: "{colors.pad-ink}"
+    rounded: "{rounded.legal-pad}"
+    padding: "22px 16px 17px 26px"
+    boxShadow: "0 5px 9px #30382138, inset 0 5px 0 #977541"
+    lineHeight: "28px"
 ---
 # Design System: Reflex
 
 ## Overview
 
-**Creative North Star: "The Daylight Motion-Analysis Studio"**
+**Creative North Star: "The Physical Test Console"**
 
-The Operate surface is a daylight motion-analysis studio: warm-white paper, muted olive materials, readable instruments, and a character whose response supplies the visual interest. Simulation geometry carries the identity; the current implementation uses no raster assets.
+The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.
 
-The viewport leads the experiment. A quiet control rail supports precise disturbance, inspection, and reproduction without nested decorative cards. Controls feel restrained and direct, while amber marks measured balance and applied force.
+The viewport leads the experiment. Objects and Character tabs organize the right rail into two test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.
 
 **Key Characteristics:**
-- Warm-white surfaces and olive controls.
-- A primary simulation viewport with compact, readable diagnostics.
-- Hairline separation and restrained corners.
-- Pointer and keyboard camera control with a persistent mobile push action.
+- Brushed-aluminum chassis with textured, raised buttons and inset control wells.
+- A primary simulation viewport framed by a dark physical bezel.
+- Recessed digital clock, diagnostic readings, and independently scaled chart.
+- A yellow legal-pad experiment log with paper grain, ruled rows, and a red margin.
+- Objects and Character tabs with a mobile quick action that follows the active test tool.
 
-## Colors
+## Colors & Materials
 
-The palette combines warm-white neutrals with subdued olive action colors; the frontmatter records the implemented values.
+The frontmatter records the effective palette after `skeuomorph.css` overrides the base stylesheet. `rail` is the rail’s lower gradient tone; `preset` is the raised neutral-button lower tone. Gradients and textures define those materials, so these colors are not flat replacement fills.
 
-### Primary
-- **Studio Olive** (`accent`, `accent-hover`): primary action, range and checkbox accents, and the wordmark stroke.
-- **Selected Olive** (`selected`, `selected-border`, `selected-ink`): pressed direction controls. Soft and preset tones distinguish hover and repeatable experiment shortcuts.
+- **Console metal:** warm gray `paper`, a green-gray `rail`, and a charcoal `bench` behind the chassis. Aluminum grain tiles at 512px on the chassis and rail, with smaller tiles on controls.
+- **Action olive:** `accent` and `accent-hover` tint the primary textured buttons. `selected` and `selected-ink` mark depressed direction controls; `object-selected` and `selected-border` mark the selected specimen tile.
+- **Display glass:** `display` / `display-ink` form the clock; `chart` / `chart-ink` form the chart well. Chart balance is amber (`balance`) and speed is pale cyan (`speed`); viewport center-of-mass and foot-support markers retain their measured amber and green material colors.
+- **Legal paper:** `pad`, `pad-ink`, `pad-rule`, and `pad-margin` define the yellow log, dark handwritten-record tone, 28px rules, and red margin. The local paper asset supplies grain; CSS supplies the actual ruled rows.
+- **Readable ink:** `ink` and `muted` define functional hierarchy. `orange` remains the visible keyboard-focus outline. `ready` marks stable/balancing state indicators.
 
-### Secondary
-- **Measured Amber** (`orange`, `balance`): focus outlines and impulse/center-of-mass material use orange; the chart and its legend use the distinct balance tone.
-- **Support Green** (`support`, `ready`): foot-support legend and ready/balancing state markers.
-- **Motion Slate** (`speed`): speed chart line and matching legend marker.
-
-### Neutral
-- **Warm Paper** (`paper`): page, native selects, and the persistent mobile bar.
-- **Instrument Rail** (`rail`): full experiment controls.
-- **Studio Ground** (`viewport`): the canvas enclosure.
-- **Deep Ink / Muted Ink** (`ink`, `muted`): functional hierarchy.
-- **Hairline / Control Edge** (`line`, `control-border`): section separation and secondary/select boundaries.
-- **White** (`white`): primary-button text.
-
-**The Measured Color Rule.** Reserve amber for balance/impulse diagnostics and focus; keep ordinary actions olive.
+**The Material Color Rule.** Use olive for actions and selected controls, dark green for display wells, amber and cyan for chart series, and yellow paper for the experiment log. Amber also identifies impulse feedback and keyboard focus.
 
 ## Typography
 
-**Display and Body Font:** Avenir Next, Avenir, Segoe UI, sans-serif. The interface uses one functional family with tabular numerals for measurements rather than a separate monospace face.
+**Display and Body Font:** Avenir Next, Avenir, Segoe UI, sans-serif. Retain the compact base hierarchy: headline 29px / 650, section headings 15px / 700, body 13px, functional labels 12px, measured readouts 20px / 500, and character state 14px / 600. The headline is 25px at 1000px and 26px at 720px. Readouts are 18px at 1000px and 21px on mobile; foot-contact values retain the 17px / 14px / 20px responsive scale.
 
-### Hierarchy
-- **Headline:** compact experiment title; desktop size in the frontmatter, 25px at the 1000px breakpoint and 26px at 720px.
-- **Title:** controller and diagnostic section headings.
-- **Body:** introductory copy; hints use the label size with 1.6 line height.
-- **Label:** controls, units, legends, runtime, footer, and event log.
-- **Readout:** 20px by default, 18px at 1000px, 22px on mobile. Foot contact uses 17px, 14px, and 20px respectively.
-- **State:** character response status over the viewport.
+The clock and log timestamps use `ui-monospace, monospace`; measurements use tabular numerals. Embossed headings and buttons use small highlight shadows without changing the hierarchy or reducing text contrast.
 
-**The Readable Instruments Rule.** Functional labels and controls use at least 12px text. Measured values and the simulation clock use tabular numerals.
+**The Readable Instruments Rule.** All functional labels, controls, units, legends, runtime text, and log timestamps use at least 12px text. Measurements use tabular numerals.
 
 ## Layout
 
-The centered lab has a maximum width of 1680px. Desktop pairs a flexible workspace with a 320px right rail. At widths above 1500px the rail becomes 360px and the viewport is 620px tall; at or below 1000px the rail is 285px. Base viewport height is `clamp(360px,49vw,565px)`. Base workspace padding is 30px 30px 24px 36px, and base rail padding is 30px 26px. Controls use close 6–12px rhythms; sections use 22–30px separation.
+The centered console remains at most 1680px wide. Desktop pairs a flexible workspace with a 320px right rail; above 1500px the rail is 360px, and at or below 1000px it is 285px. The viewport is `clamp(370px,46vw,560px)` high, 610px above 1500px, and 430px on mobile. Its 9px bezel becomes 7px on mobile. Base workspace padding is 30px 30px 24px 36px with 28px top padding; the rail uses 26px top padding and the base horizontal rhythm.
 
-At or below 720px, workspace and controls stack. The viewport is 430px tall; workspace padding is 24px 16px. The controls form two columns, with impulse and experiment-log sections spanning both. Controller/environment text wraps naturally. Readouts become two columns. Direction controls become three columns, while chart scales wrap onto a full-width line.
+The rail starts with Objects / Character tabs. Objects is initially active and shows a three-column, six-specimen palette: rubber ball, steel ball, wood crate, barrel, traffic cone, and foam block. Mass, size, launch position, and launch speed lead to Place / drop and Throw at character. A count shows capacity out of 24 objects. Character exposes all 16 joints, impulse magnitude, five push directions, and repeatable presets. Shared controller, environment, and legal-pad log sections follow the selected panel.
 
-A fixed bottom quick-push bar appears at this breakpoint, with 72px body clearance. It mirrors the selected joint and force, scrolls the viewport into view before pushing, and offers a Controls action that scrolls to the full rail. Scrolling is immediate. The desktop masthead is 80px tall, mobile 65px; the source link is hidden on mobile.
+At or below 720px, workspace and rail stack. The rail becomes a single column with 24px padding, specimen tiles are at least 94px high, and readouts use two columns. Transport controls wrap into a full-width first row; chart scales wrap visibly below the legend. The masthead becomes 65px tall and hides the source link.
+
+The fixed bottom quick-action bar uses the same metal and textured action button, with 72px body clearance. It mirrors the active tab: throw the selected object in Objects, or push the selected body region with the current force in Character. Both actions return the viewport to view for feedback. Controls scrolls to the rail. Scrolling is immediate.
 
 ## Elevation & Depth
 
-Tonal layering and one-pixel boundaries establish depth. The viewport clips its simulation; the rail sits beside it as an instrument surface. The fixed mobile bar has a top rule and a higher stacking layer. No panel box shadows are defined.
+Raised aluminum keys use top highlights, lower bevels, and small cast shadows. Pressing a key moves it down 1px and replaces its raised shadow with an inset shadow. Selected specimen and direction controls stay visibly depressed. The dark viewport bezel, slider rails, tab track, clock, and chart are recessed; diagnostic readings have inset wells. The metal chassis has a broad cast shadow. The legal pad has a binding-edge shadow, a paper cast shadow, and a slight desktop rotation that is removed on mobile.
 
-**The Quiet Depth Rule.** Use tonal surfaces and hairline rules for structure; the current interface has no panel shadows.
+**The Tactile Depth Rule.** Use raised highlights and shadows for pressable controls, inset shadows for display and slider wells, and a paper shadow for the legal pad. The user-pinned skeuomorphic direction supersedes the former no-panel-shadows rule.
 
 ## Shapes
 
-Gently rounded controls and a broader viewport corner define the lab. The frontmatter holds the actual 3px keycap, 4px preset, 5px direction, 6px control, and 12px viewport radii. Status and legend dots are circular. Ordinary controls retain thin edges; the primary action and presets use filled surfaces.
+Keys and directional controls use 5px corners; selects and slider thumbs use 4px corners. The tab well is 7px, the diagnostic panel 8px, the viewport 14px, specimen tiles 6px, and paper 2px. Status and legend dots remain circular. Retain the material-specific corners instead of applying one radius to every surface.
 
 ## Components
 
-### Buttons
+### Textured Buttons
 
-Primary actions are filled olive, full-width, and left/right aligned when paired with the Space keycap. Secondary buttons are transparent with a thin control edge; quiet actions use muted text and a soft hover fill. Hover shifts color without moving controls. Disabled buttons use 0.45 opacity and the not-allowed cursor. Buttons transition background and text color over 160ms with `ease`; reduced-motion mode removes that transition. Keyboard focus is a 2px amber outline offset by 4px, shared with links, inputs, selects, and the scene canvas.
+Primary buttons use aluminum grain under olive gradients and multiply/soft-light blending. Secondary, quiet, direction, and preset buttons share a lighter aluminum texture with a bevel. Hover brightens primary keys by 1.08 and neutral keys by 1.04. Active keys move down 1px. Disabled controls use 0.5 opacity, lose active movement and filtering, and retain the not-allowed cursor. Control transitions are 140ms for filter, shadow, and transform; reduced-motion mode removes transitions. Keyboard focus remains a 2px amber outline offset by 4px, shared by links, inputs, selects, and scene canvas.
 
-### Direction and Preset Controls
+### Tabs and Specimen Palette
 
-Direction buttons expose `aria-pressed`; the selected choice uses the selected olive fill, ink, and border. Desktop uses two columns with the last direction spanning both. Presets are a compact filled row with a distinct hover tone; each resets the experiment and queues a repeatable chest impact after one second.
+Native buttons implement the Objects / Character tablist, `aria-selected`, `aria-controls`, labeled tab panels, and left/right keyboard navigation. The active tab is a raised aluminum key in a recessed track. The six specimen buttons combine shape-specific SVG illustrations and visible names; `aria-pressed` and the depressed selected appearance agree. Their actual 3D specimens distinguish rubber, steel, wood, barrel metal, cone plastic, and foam using rendered material treatment; the aluminum texture is also available in the renderer.
 
-### Inputs / Fields
+### Native Inputs and Switches
 
-Native selects use warm paper, a 1px control edge, 6px corners, and a small inline SVG chevron. Their base minimum height is 38px; the playback variant is 30px. Ranges and checkboxes retain native interaction with olive accent color. Every one of the 16 joints is available in the body-region select. Native labels and visible outputs keep values legible.
+Selects are inset warm light wells with a chevron, 4px corners, and 40px minimum height; playback keeps its compact variant. Ranges retain native interaction while presenting a 6px inset rail and a metal thumb (20×25px in WebKit, 18×23px in Firefox). Visible labels and outputs show current mass, size, speed, impulse, and stiffness. Controller checkbox inputs appear as 34×19px physical switches with 14×15px moving handles; checked state changes both handle position and track color. Debug checkboxes retain ordinary native affordances.
 
-### Navigation
+### Simulation and Recessed Diagnostics
 
-The masthead provides the Reflex home wordmark, runtime status, and source link. It shares the paper ground and lower hairline with the rest of the lab. The mobile Controls action is an in-page shortcut to the experiment rail.
+The focusable scene supports pointer orbit, scroll zoom, joint picking, arrow-key orbit, and plus/minus zoom; equals also zooms in. Center view restores the camera. Character state and legends overlay the viewport, and live announcements report state, selection, and applied impulse. Setup and context-loss errors use a visible alert. Pause enables single-frame stepping.
 
-### Simulation Viewport and Diagnostics
+The digital clock sits in a dark green well. Diagnostic values sit in pale inset displays, followed by the dark chart enclosure. The chart shows twelve seconds of balance error and speed with separate scales printed in units; amber and cyan legend marks match the chart lines. Preserve these labels at every breakpoint.
 
-The focusable canvas supports drag orbit, scroll zoom, joint picking, arrow-key orbit, and plus/minus zoom (equals also zooms in). Center view restores the default camera. State labels and diagnostic legends sit over the viewport; live announcements report state, selection, and impulse changes. Setup/recovery errors cover the viewport and use an alert role. Pause enables one-tick stepping.
+### Paper Experiment Log
 
-The trend chart shows the last twelve seconds. Balance error and speed have independent ranges, explicitly printed with units. Legends use matching line colors. Readouts and clock use tabular numerals. Experiment log rows use hairline separation rather than cards.
+The experiment log is a yellow legal pad with local paper grain, a red vertical margin at 20px, and a 5px binding edge. The event list adds an explicit 28px repeating rule; every row has a 28px minimum height and line height so wrapped entries continue on the next rule. Timestamps are 12px monospace and remain unbroken. The list scrolls at a 168px maximum height. Save replay, Export CSV, and Load replay remain semantic buttons above the event rows. Inputs are recorded by physics tick; the paper treatment does not alter replay behavior.
 
 ## Do's and Don'ts
 
 ### Do:
-- Do keep the viewport visually primary and preserve the daylight olive palette.
-- Do use native labeled controls, visible focus, pressed direction states, and live announcements.
+- Do keep the viewport primary and use the physical-console material world consistently.
+- Do preserve native labeled ranges, checkbox semantics, visible focus, pressed states, and live announcements.
+- Do align event text to the legal pad’s 28px rules and retain its paper margin.
 - Do keep chart units and both independent ranges visible when the legend wraps.
-- Do preserve the mobile quick-push bar and accessible camera instructions.
-- Do respect reduced motion for decorative transitions; simulation playback remains user-controlled with Pause and Step.
+- Do make the mobile quick action follow Objects or Character, returning to the viewport for visible feedback.
+- Do respect reduced motion for decorative transitions; Pause and Step control simulation playback.
 
 ### Don't:
-- Don't shrink functional text below 12px.
+- Don't shrink any functional text below 12px.
+- Don't replace native controls or semantic tabs with painted imitations.
+- Don't use textures as the only indication of selection, state, or interactivity.
 - Don't hide the full body-region selection behind canvas picking alone.
-- Don't introduce nested decorative cards or panel shadows into the current lab.
 - Don't imply the balance and speed chart share a numerical scale.

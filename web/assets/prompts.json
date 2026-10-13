@@ -1,0 +1,13 @@
+{
+  "mode": "built-in image_gen",
+  "assets": {
+    "brushed-aluminum.webp": {
+      "use": "UI chassis/button texture and WebGL metal material",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless material texture for a skeuomorphic laboratory instrument chassis and WebGL metal objects. Primary request: a square, flat, front-facing macro texture of lightly worn satin brushed aluminum, fine horizontal machining grain, subtle warm neutral silver, restrained natural micro scratches. Uniform diffuse illumination across the entire image. No perspective, no objects, no edges, no screws, no text, no logos, no vignetting, no highlights burned into corners. Seamless tileable appearance, low contrast enough for readable dark labels over it. Material albedo only, no dramatic lighting. 1024 square."
+    },
+    "legal-paper.webp": {
+      "use": "Experiment log legal pad",
+      "prompt": "Use case: photorealistic-natural. Asset type: seamless paper material texture for a skeuomorphic legal-pad experiment notebook in a laboratory UI. Primary request: square flat scan of pale warm yellow legal-pad paper, realistic fine cellulose fibers and tiny subtle flecks, clean lightly used stationery. Uniform diffuse illumination. No lines, no ruling, no text, no edges, no binding, no objects, no shadows, no vignette, no stains. Seamless tileable low-contrast paper albedo texture, suitable beneath crisp readable dark text. 1024 square."
+    }
+  }
+}

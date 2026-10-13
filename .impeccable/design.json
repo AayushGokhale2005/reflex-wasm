@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-13T23:34:24.551640+00:00",
+  "generatedAt": "2026-10-13T23:54:06.565679+00:00",
   "title": "Design System: Reflex",
   "extensions": {
     "colorMeta": {
@@ -8,28 +8,28 @@
         "role": "neutral",
         "displayName": "Paper",
         "tonalRamp": [
-          "oklch(15% 0.0080 114.22)",
-          "oklch(26% 0.0080 114.22)",
-          "oklch(38% 0.0080 114.22)",
-          "oklch(49% 0.0080 114.22)",
-          "oklch(61% 0.0080 114.22)",
-          "oklch(72% 0.0080 114.22)",
-          "oklch(84% 0.0080 114.22)",
-          "oklch(95% 0.0080 114.22)"
+          "oklch(15% 0.0121 101.49)",
+          "oklch(26% 0.0121 101.49)",
+          "oklch(38% 0.0121 101.49)",
+          "oklch(49% 0.0121 101.49)",
+          "oklch(61% 0.0121 101.49)",
+          "oklch(72% 0.0121 101.49)",
+          "oklch(84% 0.0121 101.49)",
+          "oklch(95% 0.0121 101.49)"
         ]
       },
       "rail": {
         "role": "neutral",
         "displayName": "Rail",
         "tonalRamp": [
-          "oklch(15% 0.0108 118.02)",
-          "oklch(26% 0.0108 118.02)",
-          "oklch(38% 0.0108 118.02)",
-          "oklch(49% 0.0108 118.02)",
-          "oklch(61% 0.0108 118.02)",
-          "oklch(72% 0.0108 118.02)",
-          "oklch(84% 0.0108 118.02)",
-          "oklch(95% 0.0108 118.02)"
+          "oklch(15% 0.0237 120.25)",
+          "oklch(26% 0.0237 120.25)",
+          "oklch(38% 0.0237 120.25)",
+          "oklch(49% 0.0237 120.25)",
+          "oklch(61% 0.0237 120.25)",
+          "oklch(72% 0.0237 120.25)",
+          "oklch(84% 0.0237 120.25)",
+          "oklch(95% 0.0237 120.25)"
         ]
       },
       "viewport": {
@@ -50,210 +50,210 @@
         "role": "neutral",
         "displayName": "Ink",
         "tonalRamp": [
-          "oklch(15% 0.0217 155.69)",
-          "oklch(26% 0.0217 155.69)",
-          "oklch(38% 0.0217 155.69)",
-          "oklch(49% 0.0217 155.69)",
-          "oklch(61% 0.0217 155.69)",
-          "oklch(72% 0.0217 155.69)",
-          "oklch(84% 0.0217 155.69)",
-          "oklch(95% 0.0217 155.69)"
+          "oklch(15% 0.0100 151.49)",
+          "oklch(26% 0.0100 151.49)",
+          "oklch(38% 0.0100 151.49)",
+          "oklch(49% 0.0100 151.49)",
+          "oklch(61% 0.0100 151.49)",
+          "oklch(72% 0.0100 151.49)",
+          "oklch(84% 0.0100 151.49)",
+          "oklch(95% 0.0100 151.49)"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Muted",
         "tonalRamp": [
-          "oklch(15% 0.0223 152.41)",
-          "oklch(26% 0.0223 152.41)",
-          "oklch(38% 0.0223 152.41)",
-          "oklch(49% 0.0223 152.41)",
-          "oklch(61% 0.0223 152.41)",
-          "oklch(72% 0.0223 152.41)",
-          "oklch(84% 0.0223 152.41)",
-          "oklch(95% 0.0223 152.41)"
+          "oklch(15% 0.0183 145.27)",
+          "oklch(26% 0.0183 145.27)",
+          "oklch(38% 0.0183 145.27)",
+          "oklch(49% 0.0183 145.27)",
+          "oklch(61% 0.0183 145.27)",
+          "oklch(72% 0.0183 145.27)",
+          "oklch(84% 0.0183 145.27)",
+          "oklch(95% 0.0183 145.27)"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Line",
         "tonalRamp": [
-          "oklch(15% 0.0161 130.43)",
-          "oklch(26% 0.0161 130.43)",
-          "oklch(38% 0.0161 130.43)",
-          "oklch(49% 0.0161 130.43)",
-          "oklch(61% 0.0161 130.43)",
-          "oklch(72% 0.0161 130.43)",
-          "oklch(84% 0.0161 130.43)",
-          "oklch(95% 0.0161 130.43)"
+          "oklch(15% 0.0173 121.85)",
+          "oklch(26% 0.0173 121.85)",
+          "oklch(38% 0.0173 121.85)",
+          "oklch(49% 0.0173 121.85)",
+          "oklch(61% 0.0173 121.85)",
+          "oklch(72% 0.0173 121.85)",
+          "oklch(84% 0.0173 121.85)",
+          "oklch(95% 0.0173 121.85)"
         ]
       },
       "accent": {
         "role": "primary",
         "displayName": "Accent",
         "tonalRamp": [
-          "oklch(15% 0.0684 133.71)",
-          "oklch(26% 0.0684 133.71)",
-          "oklch(38% 0.0684 133.71)",
-          "oklch(49% 0.0684 133.71)",
-          "oklch(61% 0.0684 133.71)",
-          "oklch(72% 0.0684 133.71)",
-          "oklch(84% 0.0684 133.71)",
-          "oklch(95% 0.0684 133.71)"
+          "oklch(15% 0.0571 140.35)",
+          "oklch(26% 0.0571 140.35)",
+          "oklch(38% 0.0571 140.35)",
+          "oklch(49% 0.0571 140.35)",
+          "oklch(61% 0.0571 140.35)",
+          "oklch(72% 0.0571 140.35)",
+          "oklch(84% 0.0571 140.35)",
+          "oklch(95% 0.0571 140.35)"
         ]
       },
       "accent-hover": {
         "role": "primary",
         "displayName": "Accent Hover",
         "tonalRamp": [
-          "oklch(15% 0.0625 134.70)",
-          "oklch(26% 0.0625 134.70)",
-          "oklch(38% 0.0625 134.70)",
-          "oklch(49% 0.0625 134.70)",
-          "oklch(61% 0.0625 134.70)",
-          "oklch(72% 0.0625 134.70)",
-          "oklch(84% 0.0625 134.70)",
-          "oklch(95% 0.0625 134.70)"
+          "oklch(15% 0.0648 139.47)",
+          "oklch(26% 0.0648 139.47)",
+          "oklch(38% 0.0648 139.47)",
+          "oklch(49% 0.0648 139.47)",
+          "oklch(61% 0.0648 139.47)",
+          "oklch(72% 0.0648 139.47)",
+          "oklch(84% 0.0648 139.47)",
+          "oklch(95% 0.0648 139.47)"
         ]
       },
       "soft": {
         "role": "primary",
         "displayName": "Soft",
         "tonalRamp": [
-          "oklch(15% 0.0193 122.84)",
-          "oklch(26% 0.0193 122.84)",
-          "oklch(38% 0.0193 122.84)",
-          "oklch(49% 0.0193 122.84)",
-          "oklch(61% 0.0193 122.84)",
-          "oklch(72% 0.0193 122.84)",
-          "oklch(84% 0.0193 122.84)",
-          "oklch(95% 0.0193 122.84)"
+          "oklch(15% 0.0165 118.15)",
+          "oklch(26% 0.0165 118.15)",
+          "oklch(38% 0.0165 118.15)",
+          "oklch(49% 0.0165 118.15)",
+          "oklch(61% 0.0165 118.15)",
+          "oklch(72% 0.0165 118.15)",
+          "oklch(84% 0.0165 118.15)",
+          "oklch(95% 0.0165 118.15)"
         ]
       },
       "orange": {
         "role": "secondary",
         "displayName": "Orange",
         "tonalRamp": [
-          "oklch(15% 0.1225 53.56)",
-          "oklch(26% 0.1225 53.56)",
-          "oklch(38% 0.1225 53.56)",
-          "oklch(49% 0.1225 53.56)",
-          "oklch(61% 0.1225 53.56)",
-          "oklch(72% 0.1225 53.56)",
-          "oklch(84% 0.1225 53.56)",
-          "oklch(95% 0.1225 53.56)"
+          "oklch(15% 0.1198 48.49)",
+          "oklch(26% 0.1198 48.49)",
+          "oklch(38% 0.1198 48.49)",
+          "oklch(49% 0.1198 48.49)",
+          "oklch(61% 0.1198 48.49)",
+          "oklch(72% 0.1198 48.49)",
+          "oklch(84% 0.1198 48.49)",
+          "oklch(95% 0.1198 48.49)"
         ]
       },
       "selected": {
         "role": "primary",
         "displayName": "Selected",
         "tonalRamp": [
-          "oklch(15% 0.0267 125.63)",
-          "oklch(26% 0.0267 125.63)",
-          "oklch(38% 0.0267 125.63)",
-          "oklch(49% 0.0267 125.63)",
-          "oklch(61% 0.0267 125.63)",
-          "oklch(72% 0.0267 125.63)",
-          "oklch(84% 0.0267 125.63)",
-          "oklch(95% 0.0267 125.63)"
+          "oklch(15% 0.0488 130.40)",
+          "oklch(26% 0.0488 130.40)",
+          "oklch(38% 0.0488 130.40)",
+          "oklch(49% 0.0488 130.40)",
+          "oklch(61% 0.0488 130.40)",
+          "oklch(72% 0.0488 130.40)",
+          "oklch(84% 0.0488 130.40)",
+          "oklch(95% 0.0488 130.40)"
         ]
       },
       "selected-border": {
         "role": "primary",
         "displayName": "Selected Border",
         "tonalRamp": [
-          "oklch(15% 0.0535 128.85)",
-          "oklch(26% 0.0535 128.85)",
-          "oklch(38% 0.0535 128.85)",
-          "oklch(49% 0.0535 128.85)",
-          "oklch(61% 0.0535 128.85)",
-          "oklch(72% 0.0535 128.85)",
-          "oklch(84% 0.0535 128.85)",
-          "oklch(95% 0.0535 128.85)"
+          "oklch(15% 0.0645 128.79)",
+          "oklch(26% 0.0645 128.79)",
+          "oklch(38% 0.0645 128.79)",
+          "oklch(49% 0.0645 128.79)",
+          "oklch(61% 0.0645 128.79)",
+          "oklch(72% 0.0645 128.79)",
+          "oklch(84% 0.0645 128.79)",
+          "oklch(95% 0.0645 128.79)"
         ]
       },
       "selected-ink": {
         "role": "primary",
         "displayName": "Selected Ink",
         "tonalRamp": [
-          "oklch(15% 0.0601 135.79)",
-          "oklch(26% 0.0601 135.79)",
-          "oklch(38% 0.0601 135.79)",
-          "oklch(49% 0.0601 135.79)",
-          "oklch(61% 0.0601 135.79)",
-          "oklch(72% 0.0601 135.79)",
-          "oklch(84% 0.0601 135.79)",
-          "oklch(95% 0.0601 135.79)"
+          "oklch(15% 0.0521 142.44)",
+          "oklch(26% 0.0521 142.44)",
+          "oklch(38% 0.0521 142.44)",
+          "oklch(49% 0.0521 142.44)",
+          "oklch(61% 0.0521 142.44)",
+          "oklch(72% 0.0521 142.44)",
+          "oklch(84% 0.0521 142.44)",
+          "oklch(95% 0.0521 142.44)"
         ]
       },
       "control-border": {
         "role": "neutral",
         "displayName": "Control Border",
         "tonalRamp": [
-          "oklch(15% 0.0234 128.77)",
-          "oklch(26% 0.0234 128.77)",
-          "oklch(38% 0.0234 128.77)",
-          "oklch(49% 0.0234 128.77)",
-          "oklch(61% 0.0234 128.77)",
-          "oklch(72% 0.0234 128.77)",
-          "oklch(84% 0.0234 128.77)",
-          "oklch(95% 0.0234 128.77)"
+          "oklch(15% 0.0400 127.68)",
+          "oklch(26% 0.0400 127.68)",
+          "oklch(38% 0.0400 127.68)",
+          "oklch(49% 0.0400 127.68)",
+          "oklch(61% 0.0400 127.68)",
+          "oklch(72% 0.0400 127.68)",
+          "oklch(84% 0.0400 127.68)",
+          "oklch(95% 0.0400 127.68)"
         ]
       },
       "preset": {
         "role": "primary",
         "displayName": "Preset",
         "tonalRamp": [
-          "oklch(15% 0.0169 125.30)",
-          "oklch(26% 0.0169 125.30)",
-          "oklch(38% 0.0169 125.30)",
-          "oklch(49% 0.0169 125.30)",
-          "oklch(61% 0.0169 125.30)",
-          "oklch(72% 0.0169 125.30)",
-          "oklch(84% 0.0169 125.30)",
-          "oklch(95% 0.0169 125.30)"
+          "oklch(15% 0.0210 121.88)",
+          "oklch(26% 0.0210 121.88)",
+          "oklch(38% 0.0210 121.88)",
+          "oklch(49% 0.0210 121.88)",
+          "oklch(61% 0.0210 121.88)",
+          "oklch(72% 0.0210 121.88)",
+          "oklch(84% 0.0210 121.88)",
+          "oklch(95% 0.0210 121.88)"
         ]
       },
       "preset-hover": {
         "role": "primary",
         "displayName": "Preset Hover",
         "tonalRamp": [
-          "oklch(15% 0.0340 125.58)",
-          "oklch(26% 0.0340 125.58)",
-          "oklch(38% 0.0340 125.58)",
-          "oklch(49% 0.0340 125.58)",
-          "oklch(61% 0.0340 125.58)",
-          "oklch(72% 0.0340 125.58)",
-          "oklch(84% 0.0340 125.58)",
-          "oklch(95% 0.0340 125.58)"
+          "oklch(15% 0.0204 118.95)",
+          "oklch(26% 0.0204 118.95)",
+          "oklch(38% 0.0204 118.95)",
+          "oklch(49% 0.0204 118.95)",
+          "oklch(61% 0.0204 118.95)",
+          "oklch(72% 0.0204 118.95)",
+          "oklch(84% 0.0204 118.95)",
+          "oklch(95% 0.0204 118.95)"
         ]
       },
       "preset-ink": {
         "role": "primary",
         "displayName": "Preset Ink",
         "tonalRamp": [
-          "oklch(15% 0.0478 135.39)",
-          "oklch(26% 0.0478 135.39)",
-          "oklch(38% 0.0478 135.39)",
-          "oklch(49% 0.0478 135.39)",
-          "oklch(61% 0.0478 135.39)",
-          "oklch(72% 0.0478 135.39)",
-          "oklch(84% 0.0478 135.39)",
-          "oklch(95% 0.0478 135.39)"
+          "oklch(15% 0.0309 137.92)",
+          "oklch(26% 0.0309 137.92)",
+          "oklch(38% 0.0309 137.92)",
+          "oklch(49% 0.0309 137.92)",
+          "oklch(61% 0.0309 137.92)",
+          "oklch(72% 0.0309 137.92)",
+          "oklch(84% 0.0309 137.92)",
+          "oklch(95% 0.0309 137.92)"
         ]
       },
       "balance": {
         "role": "secondary",
         "displayName": "Balance",
         "tonalRamp": [
-          "oklch(15% 0.1226 57.46)",
-          "oklch(26% 0.1226 57.46)",
-          "oklch(38% 0.1226 57.46)",
-          "oklch(49% 0.1226 57.46)",
-          "oklch(61% 0.1226 57.46)",
-          "oklch(72% 0.1226 57.46)",
-          "oklch(84% 0.1226 57.46)",
-          "oklch(95% 0.1226 57.46)"
+          "oklch(15% 0.1113 76.85)",
+          "oklch(26% 0.1113 76.85)",
+          "oklch(38% 0.1113 76.85)",
+          "oklch(49% 0.1113 76.85)",
+          "oklch(61% 0.1113 76.85)",
+          "oklch(72% 0.1113 76.85)",
+          "oklch(84% 0.1113 76.85)",
+          "oklch(95% 0.1113 76.85)"
         ]
       },
       "support": {
@@ -274,14 +274,14 @@
         "role": "secondary",
         "displayName": "Speed",
         "tonalRamp": [
-          "oklch(15% 0.0399 214.43)",
-          "oklch(26% 0.0399 214.43)",
-          "oklch(38% 0.0399 214.43)",
-          "oklch(49% 0.0399 214.43)",
-          "oklch(61% 0.0399 214.43)",
-          "oklch(72% 0.0399 214.43)",
-          "oklch(84% 0.0399 214.43)",
-          "oklch(95% 0.0399 214.43)"
+          "oklch(15% 0.0582 184.93)",
+          "oklch(26% 0.0582 184.93)",
+          "oklch(38% 0.0582 184.93)",
+          "oklch(49% 0.0582 184.93)",
+          "oklch(61% 0.0582 184.93)",
+          "oklch(72% 0.0582 184.93)",
+          "oklch(84% 0.0582 184.93)",
+          "oklch(95% 0.0582 184.93)"
         ]
       },
       "ready": {
@@ -302,14 +302,168 @@
         "role": "neutral",
         "displayName": "White",
         "tonalRamp": [
-          "oklch(15% 0.0000 89.88)",
-          "oklch(26% 0.0000 89.88)",
-          "oklch(38% 0.0000 89.88)",
-          "oklch(49% 0.0000 89.88)",
-          "oklch(61% 0.0000 89.88)",
-          "oklch(72% 0.0000 89.88)",
-          "oklch(84% 0.0000 89.88)",
-          "oklch(95% 0.0000 89.88)"
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "bench": {
+        "role": "neutral",
+        "displayName": "Bench",
+        "tonalRamp": [
+          "oklch(15% 0.0166 141.70)",
+          "oklch(26% 0.0166 141.70)",
+          "oklch(38% 0.0166 141.70)",
+          "oklch(49% 0.0166 141.70)",
+          "oklch(61% 0.0166 141.70)",
+          "oklch(72% 0.0166 141.70)",
+          "oklch(84% 0.0166 141.70)",
+          "oklch(95% 0.0166 141.70)"
+        ]
+      },
+      "bezel": {
+        "role": "neutral",
+        "displayName": "Bezel",
+        "tonalRamp": [
+          "oklch(15% 0.0195 139.43)",
+          "oklch(26% 0.0195 139.43)",
+          "oklch(38% 0.0195 139.43)",
+          "oklch(49% 0.0195 139.43)",
+          "oklch(61% 0.0195 139.43)",
+          "oklch(72% 0.0195 139.43)",
+          "oklch(84% 0.0195 139.43)",
+          "oklch(95% 0.0195 139.43)"
+        ]
+      },
+      "display": {
+        "role": "neutral",
+        "displayName": "Display",
+        "tonalRamp": [
+          "oklch(15% 0.0277 142.91)",
+          "oklch(26% 0.0277 142.91)",
+          "oklch(38% 0.0277 142.91)",
+          "oklch(49% 0.0277 142.91)",
+          "oklch(61% 0.0277 142.91)",
+          "oklch(72% 0.0277 142.91)",
+          "oklch(84% 0.0277 142.91)",
+          "oklch(95% 0.0277 142.91)"
+        ]
+      },
+      "display-ink": {
+        "role": "neutral",
+        "displayName": "Display Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0782 125.05)",
+          "oklch(26% 0.0782 125.05)",
+          "oklch(38% 0.0782 125.05)",
+          "oklch(49% 0.0782 125.05)",
+          "oklch(61% 0.0782 125.05)",
+          "oklch(72% 0.0782 125.05)",
+          "oklch(84% 0.0782 125.05)",
+          "oklch(95% 0.0782 125.05)"
+        ]
+      },
+      "chart": {
+        "role": "neutral",
+        "displayName": "Chart",
+        "tonalRamp": [
+          "oklch(15% 0.0299 143.01)",
+          "oklch(26% 0.0299 143.01)",
+          "oklch(38% 0.0299 143.01)",
+          "oklch(49% 0.0299 143.01)",
+          "oklch(61% 0.0299 143.01)",
+          "oklch(72% 0.0299 143.01)",
+          "oklch(84% 0.0299 143.01)",
+          "oklch(95% 0.0299 143.01)"
+        ]
+      },
+      "chart-ink": {
+        "role": "neutral",
+        "displayName": "Chart Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0416 128.32)",
+          "oklch(26% 0.0416 128.32)",
+          "oklch(38% 0.0416 128.32)",
+          "oklch(49% 0.0416 128.32)",
+          "oklch(61% 0.0416 128.32)",
+          "oklch(72% 0.0416 128.32)",
+          "oklch(84% 0.0416 128.32)",
+          "oklch(95% 0.0416 128.32)"
+        ]
+      },
+      "pad": {
+        "role": "neutral",
+        "displayName": "Pad",
+        "tonalRamp": [
+          "oklch(15% 0.0640 93.73)",
+          "oklch(26% 0.0640 93.73)",
+          "oklch(38% 0.0640 93.73)",
+          "oklch(49% 0.0640 93.73)",
+          "oklch(61% 0.0640 93.73)",
+          "oklch(72% 0.0640 93.73)",
+          "oklch(84% 0.0640 93.73)",
+          "oklch(95% 0.0640 93.73)"
+        ]
+      },
+      "pad-ink": {
+        "role": "neutral",
+        "displayName": "Pad Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0318 87.84)",
+          "oklch(26% 0.0318 87.84)",
+          "oklch(38% 0.0318 87.84)",
+          "oklch(49% 0.0318 87.84)",
+          "oklch(61% 0.0318 87.84)",
+          "oklch(72% 0.0318 87.84)",
+          "oklch(84% 0.0318 87.84)",
+          "oklch(95% 0.0318 87.84)"
+        ]
+      },
+      "pad-rule": {
+        "role": "neutral",
+        "displayName": "Pad Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0416 116.54)",
+          "oklch(26% 0.0416 116.54)",
+          "oklch(38% 0.0416 116.54)",
+          "oklch(49% 0.0416 116.54)",
+          "oklch(61% 0.0416 116.54)",
+          "oklch(72% 0.0416 116.54)",
+          "oklch(84% 0.0416 116.54)",
+          "oklch(95% 0.0416 116.54)"
+        ]
+      },
+      "pad-margin": {
+        "role": "neutral",
+        "displayName": "Pad Margin",
+        "tonalRamp": [
+          "oklch(15% 0.0841 40.04)",
+          "oklch(26% 0.0841 40.04)",
+          "oklch(38% 0.0841 40.04)",
+          "oklch(49% 0.0841 40.04)",
+          "oklch(61% 0.0841 40.04)",
+          "oklch(72% 0.0841 40.04)",
+          "oklch(84% 0.0841 40.04)",
+          "oklch(95% 0.0841 40.04)"
+        ]
+      },
+      "object-selected": {
+        "role": "primary",
+        "displayName": "Object Selected",
+        "tonalRamp": [
+          "oklch(15% 0.0466 123.67)",
+          "oklch(26% 0.0466 123.67)",
+          "oklch(38% 0.0466 123.67)",
+          "oklch(49% 0.0466 123.67)",
+          "oklch(61% 0.0466 123.67)",
+          "oklch(72% 0.0466 123.67)",
+          "oklch(84% 0.0466 123.67)",
+          "oklch(95% 0.0466 123.67)"
         ]
       }
     },
@@ -339,12 +493,38 @@
         "purpose": "Character response status."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "chassis",
+        "value": "0 12px 28px #14191466",
+        "purpose": "Cast shadow under the metal console."
+      },
+      {
+        "name": "raised-key",
+        "value": "0 2px 3px #28342130, inset 0 1px 0 #fff, inset 0 -1px 0 #a3ad96",
+        "purpose": "Raised neutral aluminum buttons."
+      },
+      {
+        "name": "display-well",
+        "value": "inset 0 2px 5px #121a12",
+        "purpose": "Recessed digital clock."
+      },
+      {
+        "name": "legal-pad",
+        "value": "0 5px 9px #30382138, inset 0 5px 0 #977541",
+        "purpose": "Paper cast shadow and binding edge."
+      }
+    ],
     "motion": [
       {
         "name": "control-transition",
-        "value": "background .16s ease, color .16s ease",
-        "purpose": "Button hover; removed under prefers-reduced-motion: reduce."
+        "value": "filter .14s, box-shadow .14s, transform .14s",
+        "purpose": "Tactile button hover and press; removed under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "key-press",
+        "value": "translateY(1px)",
+        "purpose": "Depresses raised buttons while active; disabled controls do not move."
       }
     ],
     "breakpoints": [
@@ -367,112 +547,131 @@
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary action for lab experiment controls.",
-      "html": "<button class=\"ds-primary\">Apply impulse</button>",
-      "css": ".ds-primary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;background:var(--accent,#455d35);color:#fff;border:0;border-radius:6px;padding:12px 14px;width:100%;display:flex;justify-content:space-between;align-items:center;}.ds-primary:hover{background:#354b28;}.ds-primary:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-primary:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+      "description": "Textured olive key for throwing a specimen or applying an impulse.",
+      "html": "<button class=\"ds-primary\">Throw at character</button>",
+      "css": ".ds-primary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;width:100%;padding:12px 14px;min-height:35px;border:0;border-radius:5px;background-color:#3d5638;background-image:linear-gradient(#758a6380,#152b1680),url('assets/brushed-aluminum.webp');background-blend-mode:soft-light,multiply;color:#fff;text-shadow:0 -1px 0 #263c22;box-shadow:0 3px 5px #1f291d44,inset 0 1px 0 #afbf9a8a,inset 0 -2px 0 #243e25}.ds-primary:hover{filter:brightness(1.08);background-color:#405c39}.ds-primary:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #15241388,0 1px 0 #fff}.ds-primary:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}.ds-primary:disabled{opacity:.5;transform:none;filter:none;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
     },
     {
       "name": "Secondary action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary action for lab experiment controls.",
-      "html": "<button class=\"ds-secondary\">Pause</button>",
-      "css": ".ds-secondary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;background:transparent;color:var(--ink,#253129);border:1px solid #cdd5c5;border-radius:6px;padding:9px 13px;}.ds-secondary:hover{background:var(--soft,#e8eddf);}.ds-secondary:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-secondary:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+      "description": "Raised neutral aluminum key with a depressed press state.",
+      "html": "<button class=\"ds-button-secondary\">Pause</button>",
+      "css": ".ds-button-secondary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:9px 13px}.ds-button-secondary:hover{filter:brightness(1.04);background-color:#e3e7d8}.ds-button-secondary:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #33422844,0 1px 0 #fff}.ds-button-secondary:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
     },
     {
       "name": "Quiet action",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Quiet action for lab experiment controls.",
-      "html": "<button class=\"ds-quiet\">Reset experiment</button>",
-      "css": ".ds-quiet{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;background:transparent;color:var(--muted,#5c695f);border:0;border-radius:6px;padding:9px 10px;}.ds-quiet:hover{background:var(--soft,#e8eddf);color:var(--ink,#253129);}.ds-quiet:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-quiet:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-quiet{transition:none}}"
-    },
-    {
-      "name": "Direction control",
-      "kind": "chip",
-      "refersTo": "direction-selected",
-      "description": "Pressed state for the chosen direction of push.",
-      "html": "<button class=\"ds-direction\" aria-pressed=\"true\">Backward</button>",
-      "css": ".ds-direction{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;padding:8px 5px;border:1px solid #d0d8c9;border-radius:5px;background:transparent;color:var(--muted,#5c695f)}.ds-direction:hover{background:#e3e9db}.ds-direction[aria-pressed=\"true\"]{background:#e0e8d5;border-color:#8d9e7b;color:#344a29}.ds-direction:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-direction{transition:none}}"
+      "description": "Raised neutral aluminum key with a depressed press state.",
+      "html": "<button class=\"ds-button-quiet\">Reset experiment</button>",
+      "css": ".ds-button-quiet{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:9px 10px}.ds-button-quiet:hover{filter:brightness(1.04);background-color:#e3e7d8}.ds-button-quiet:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #33422844,0 1px 0 #fff}.ds-button-quiet:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button-quiet{transition:none}}"
     },
     {
       "name": "Preset action",
       "kind": "button",
       "refersTo": "preset-button",
-      "description": "Preset action for lab experiment controls.",
-      "html": "<button class=\"ds-preset\">Gentle \u00b7 12</button>",
-      "css": ".ds-preset{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;border:0;background:#e4e9dd;padding:8px 2px;color:#4e6045;border-radius:4px;}.ds-preset:hover{background:#d5dfc7;}.ds-preset:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-preset:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-preset{transition:none}}"
+      "description": "Raised neutral aluminum key with a depressed press state.",
+      "html": "<button class=\"ds-preset-button\">Gentle · 12</button>",
+      "css": ".ds-preset-button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:8px 2px}.ds-preset-button:hover{filter:brightness(1.04);background-color:#e3e7d8}.ds-preset-button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #33422844,0 1px 0 #fff}.ds-preset-button:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-preset-button{transition:none}}"
+    },
+    {
+      "name": "Direction control",
+      "kind": "chip",
+      "refersTo": "direction-selected",
+      "description": "Depressed chosen push direction with semantic pressed state.",
+      "html": "<button class=\"ds-direction\" aria-pressed=\"true\">Backward</button>",
+      "css": ".ds-direction{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:8px 5px}.ds-direction[aria-pressed=true]{background:#9eaf8f;color:#233a21;box-shadow:inset 0 2px 4px #3b4b3044,0 1px 0 #fff}.ds-direction:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}"
     },
     {
       "name": "Native select",
       "kind": "input",
       "refersTo": "select",
-      "description": "Labeled native control for body region, environment, or playback.",
+      "description": "Inset native select for body region, launch position, environment, or playback.",
       "html": "<label class=\"ds-label\" for=\"ds-body\">Body region</label><select class=\"ds-select\" id=\"ds-body\"><option>Chest</option><option>Pelvis</option></select>",
-      "css": ".ds-label{display:block;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;color:var(--muted,#5c695f);margin-bottom:8px}.ds-select{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;appearance:none;background:var(--paper,#f7f8f2) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m4 5 3 3 3-3' fill='none' stroke='%235c695f' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 12px center;border:1px solid #cdd5c5;border-radius:6px;min-height:38px;padding:7px 30px 7px 11px;color:var(--ink,#253129);font-size:12px;cursor:pointer;width:100%}.ds-select:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}"
+      "css": ".ds-label{font:12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:block;color:#525b52;margin-bottom:8px}.ds-select{font:12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;width:100%;background:#edeedf;color:#303c2b;border:0;border-radius:4px;min-height:40px;padding:7px 30px 7px 11px;box-shadow:inset 0 2px 4px #34462b33,0 1px 0 #fff}.ds-select:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}"
     },
     {
       "name": "Impulse range",
       "kind": "input",
-      "description": "Native range with visible label and current impulse value.",
-      "html": "<label class=\"ds-range-label\" for=\"ds-force\">Impulse magnitude <span>38 N\u00b7s</span></label><input class=\"ds-range\" id=\"ds-force\" type=\"range\" min=\"1\" max=\"130\" value=\"38\">",
-      "css": ".ds-range-label{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;color:var(--muted,#5c695f);display:flex;justify-content:space-between}.ds-range-label span{color:var(--ink,#253129);font-variant-numeric:tabular-nums}.ds-range{width:100%;height:20px;margin:11px 0 3px;accent-color:var(--accent,#455d35);cursor:pointer}.ds-range:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}",
-      "refersTo": "impulse-range"
+      "refersTo": "impulse-range",
+      "description": "Native range with inset track, tactile metal thumb, and visible value.",
+      "html": "<label class=\"ds-range-label\" for=\"ds-force\">Impulse magnitude <span>38 N·s</span></label><input class=\"ds-range\" id=\"ds-force\" type=\"range\" min=\"1\" max=\"130\" value=\"38\">",
+      "css": ".ds-range-label{font:12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;color:#525b52;display:flex;justify-content:space-between}.ds-range-label span{color:#292e2a;font-variant-numeric:tabular-nums}.ds-range{appearance:none;width:100%;height:6px;margin:18px 0 10px;background:linear-gradient(#65715c,#88947a);border-radius:4px;box-shadow:inset 0 2px 3px #1a28185c,0 1px 0 #fff}.ds-range::-webkit-slider-thumb{appearance:none;width:20px;height:25px;border-radius:4px;background:linear-gradient(90deg,#c2c7b5,#faf9ec 45%,#b6bfaa);border:1px solid #8a967c;box-shadow:0 2px 3px #29372166,inset 0 1px 0 #fff}.ds-range::-moz-range-thumb{width:18px;height:23px;border-radius:4px;background:linear-gradient(90deg,#c2c7b5,#faf9ec 45%,#b6bfaa);border:1px solid #8a967c;box-shadow:0 2px 3px #29372166}.ds-range:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px;outline-offset:8px}"
     },
     {
       "name": "Viewport enclosure",
       "kind": "custom",
       "refersTo": "viewport",
-      "description": "Clipped studio ground for the runtime-rendered scene; this sample shows the enclosure and state overlay.",
-      "html": "<div class=\"ds-viewport\"><div class=\"ds-state\"><i></i><strong>Balancing</strong><span>Maintaining active posture</span></div></div>",
-      "css": ".ds-viewport{position:relative;height:220px;border-radius:12px;overflow:hidden;background:#e8ecdf}.ds-state{position:absolute;left:23px;top:23px;display:grid;grid-template-columns:9px auto;gap:6px 8px;align-items:center;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;color:var(--ink,#253129)}.ds-state i{width:7px;height:7px;background:#688149;border-radius:50%}.ds-state strong{font-size:14px;font-weight:600}.ds-state span{grid-column:2;font-size:12px;color:#596457}"
+      "description": "Dark physical bezel around the runtime scene with a readable state plate.",
+      "html": "<div class=\"ds-viewport\"><div class=\"ds-state\"><strong>Balanced</strong><span>Center of mass inside foot support</span></div></div>",
+      "css": ".ds-viewport{position:relative;height:220px;border:9px solid #424a40;border-radius:14px;overflow:hidden;background:#e8ecdf;box-shadow:0 3px 8px #25302344,inset 0 3px 8px #121a12;outline:1px solid #959c89}.ds-state{position:absolute;left:17px;top:17px;background:#eceee0;padding:10px 13px;border-radius:4px;box-shadow:0 2px 4px #2730222b;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:grid;gap:6px;color:#292e2a}.ds-state strong{font-size:14px;font-weight:600}.ds-state span{font-size:12px;color:#596457}"
     },
     {
       "name": "Masthead navigation",
       "kind": "nav",
       "refersTo": "masthead",
-      "description": "Home wordmark, runtime status, and source link above the lab.",
-      "html": "<header class=\"ds-masthead\"><a class=\"ds-wordmark\" href=\"./\" aria-label=\"Reflex home\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19V5h8a5 5 0 0 1 0 10H4m7-1 8 5\"/></svg>Reflex</a><span class=\"ds-runtime\">C++ / Wasm ready</span><a class=\"ds-source\" href=\"https://github.com/AayushGokhale2005/reflex-wasm\" target=\"_blank\" rel=\"noreferrer\">Source \u2197</a></header>",
-      "css": ".ds-masthead{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;background:var(--paper,#f7f8f2);color:var(--ink,#253129);height:80px;border-bottom:1px solid var(--line,#d9dfd4);display:flex;align-items:center;padding:0 36px;gap:30px}.ds-wordmark{font-size:25px;font-weight:650;letter-spacing:-.035em;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.ds-wordmark svg{width:26px;height:26px;fill:none;stroke:var(--accent,#455d35);stroke-width:2.2;stroke-linejoin:round}.ds-runtime{margin-left:auto;font-size:12px;color:var(--muted,#5c695f)}.ds-source{font-size:12px;text-decoration:none;color:inherit;border-left:1px solid var(--line,#d9dfd4);padding-left:24px}.ds-wordmark:focus-visible,.ds-source:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}@media(max-width:720px){.ds-masthead{height:65px;padding:0 18px;gap:15px}.ds-wordmark{font-size:23px}.ds-source{display:none}}"
+      "description": "Aluminum header with embossed wordmark and inset runtime status.",
+      "html": "<header class=\"ds-masthead\"><a href=\"./\">Reflex</a><span class=\"ds-runtime\">C++ / Wasm ready</span></header>",
+      "css": ".ds-masthead{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;background-image:linear-gradient(#f1f2e4ba,#dadbd0d9),url('assets/brushed-aluminum.webp');background-size:auto,512px;color:#303a2f;height:80px;display:flex;align-items:center;padding:0 36px;gap:30px;border-bottom:1px solid #92978a;box-shadow:inset 0 1px 1px #fff,0 3px 7px #141a1466}.ds-masthead a{font-size:25px;font-weight:700;text-shadow:0 1px 0 #fff;text-decoration:none}.ds-runtime{margin-left:auto;font-size:12px;padding:7px 10px;background:#dce2d0;border-radius:4px;box-shadow:inset 0 1px 4px #25302333,0 1px 0 #fff}@media(max-width:720px){.ds-masthead{height:65px;padding:0 16px;gap:10px}}"
+    },
+    {
+      "name": "Console tabs",
+      "kind": "nav",
+      "refersTo": "console-tabs",
+      "description": "Raised active Objects or Character tool in a recessed tab track.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Test tool\"><button role=\"tab\" aria-selected=\"false\">Character</button><button role=\"tab\" aria-selected=\"true\">Objects <span>0 / 24</span></button></div>",
+      "css": ".ds-tabs{display:flex;padding:4px;gap:4px;background:#747e6b;border-radius:7px;box-shadow:inset 0 2px 4px #1e281c55}.ds-tabs button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;flex:1;padding:10px 7px;border:0;border-radius:4px;background:transparent;color:#edf0e6;font-weight:600}.ds-tabs button[aria-selected=true]{background-image:linear-gradient(#f3f1e3d9,#cdd4c2d9),url('assets/brushed-aluminum.webp');background-size:auto,200px;color:#303b2c;box-shadow:0 2px 3px #17231555,inset 0 1px 0 #fff}.ds-tabs span{font-size:12px;font-weight:400}.ds-tabs button:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}"
+    },
+    {
+      "name": "Paper experiment log",
+      "kind": "custom",
+      "refersTo": "legal-pad",
+      "description": "Textured yellow legal pad with real 28px ruled rows and red margin.",
+      "html": "<section class=\"ds-pad\"><h2>Experiment log</h2><ol><li><time>0.00s</time> Experiment reset.</li><li><time>1.00s</time> Chest · 38 N·s</li></ol></section>",
+      "css": ".ds-pad{position:relative;background:#f4e6b6 url('assets/legal-paper.webp');background-size:512px;color:#524a37;padding:22px 16px 17px 26px;border-radius:2px;box-shadow:0 5px 9px #30382138,inset 0 5px 0 #977541;transform:rotate(-.4deg);font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif}.ds-pad:before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:#c88973;opacity:.65}.ds-pad h2{font-size:15px;color:#53442a}.ds-pad ol{list-style:none;padding:0;font-size:12px;line-height:28px;max-height:168px;overflow:auto;background:repeating-linear-gradient(transparent 0,transparent 27px,#bac0a2 27px,#bac0a2 28px)}.ds-pad li{min-height:28px;padding:0}.ds-pad time{font:12px ui-monospace,monospace;color:#74633e;white-space:nowrap;margin-right:8px}@media(max-width:720px){.ds-pad{transform:none}}"
     }
   ],
   "narrative": {
-    "northStar": "The Daylight Motion-Analysis Studio",
-    "overview": "The Operate surface is a daylight motion-analysis studio: warm-white paper, muted olive materials, readable instruments, and a character whose response supplies the visual interest. Simulation geometry carries the identity; the current implementation uses no raster assets.\n\nThe viewport leads the experiment. A quiet control rail supports precise disturbance, inspection, and reproduction without nested decorative cards. Controls feel restrained and direct, while amber marks measured balance and applied force.",
+    "northStar": "The Physical Test Console",
+    "overview": "The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.\n\nThe viewport leads the experiment. Objects and Character tabs organize the right rail into two test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.",
     "keyCharacteristics": [
-      "Warm-white surfaces and olive controls.",
-      "A primary simulation viewport with compact, readable diagnostics.",
-      "Hairline separation and restrained corners.",
-      "Pointer and keyboard camera control with a persistent mobile push action."
+      "Brushed-aluminum chassis with textured, raised buttons and inset control wells.",
+      "A primary simulation viewport framed by a dark physical bezel.",
+      "Recessed digital clock, diagnostic readings, and independently scaled chart.",
+      "A yellow legal-pad experiment log with paper grain, ruled rows, and a red margin.",
+      "Objects and Character tabs with a mobile quick action that follows the active test tool."
     ],
     "rules": [
       {
-        "name": "Measured Color",
-        "body": "Reserve amber for balance/impulse diagnostics and focus; keep ordinary actions olive.",
+        "name": "Material Color",
+        "body": "Use olive for actions and selected controls, dark green for display wells, amber and cyan for chart series, and yellow paper for the experiment log. Amber also identifies impulse feedback and keyboard focus.",
         "section": "colors"
       },
       {
         "name": "Readable Instruments",
-        "body": "Functional labels and controls use at least 12px text. Measured values and the simulation clock use tabular numerals.",
+        "body": "All functional labels, controls, units, legends, runtime text, and log timestamps use at least 12px text. Measurements use tabular numerals.",
         "section": "typography"
       },
       {
-        "name": "Quiet Depth",
-        "body": "Use tonal surfaces and hairline rules for structure; the current interface has no panel shadows.",
+        "name": "Tactile Depth",
+        "body": "Use raised highlights and shadows for pressable controls, inset shadows for display and slider wells, and a paper shadow for the legal pad. The user-pinned skeuomorphic direction supersedes the former no-panel-shadows rule.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep the viewport visually primary and preserve the daylight olive palette.",
-      "Do use native labeled controls, visible focus, pressed direction states, and live announcements.",
+      "Do keep the viewport primary and use the physical-console material world consistently.",
+      "Do preserve native labeled ranges, checkbox semantics, visible focus, pressed states, and live announcements.",
+      "Do align event text to the legal pad’s 28px rules and retain its paper margin.",
       "Do keep chart units and both independent ranges visible when the legend wraps.",
-      "Do preserve the mobile quick-push bar and accessible camera instructions.",
-      "Do respect reduced motion for decorative transitions; simulation playback remains user-controlled with Pause and Step."
+      "Do make the mobile quick action follow Objects or Character, returning to the viewport for visible feedback.",
+      "Do respect reduced motion for decorative transitions; Pause and Step control simulation playback."
     ],
     "donts": [
-      "Don't shrink functional text below 12px.",
+      "Don't shrink any functional text below 12px.",
+      "Don't replace native controls or semantic tabs with painted imitations.",
+      "Don't use textures as the only indication of selection, state, or interactivity.",
       "Don't hide the full body-region selection behind canvas picking alone.",
-      "Don't introduce nested decorative cards or panel shadows into the current lab.",
       "Don't imply the balance and speed chart share a numerical scale."
     ]
   }
