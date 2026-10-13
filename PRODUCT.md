@@ -1,0 +1,25 @@
+# Reflex
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+web
+
+## Stack
+User requested C++ compiled to WebAssembly and WebGL. Static HTML/CSS/JavaScript hosts the simulation without a frontend framework (implementation choice for reproducibility).
+
+## Users
+A computer graphics student demonstrating and investigating procedural character reactions, as described in the supplied project proposal.
+
+## Product Purpose
+Interactive humanoid physics demonstration: correct small disturbances, step after moderate disturbances, fall after severe disturbances, and recover. User selected a simulation lab with controls and live diagnostics.
+
+## Capabilities and Constraints
+Deterministic fixed-step C++ simulation, articulated humanoid, floor/environment collision, impulses by body location and direction, center of mass and support diagnostics, reaction state machine, recovery, repeatable scenarios. WebGL visualization. Optional machine learning is out of initial scope. This is an experimental controller, not a recreation of commercial Euphoria.
+
+## Evidence on Hand
+/Users/aayushgokhale/Downloads/Reflex_Project_Proposal.pdf
+
+## Product Principles
+- Simulation behavior determines the displayed state.
+- Reproduce experiments with fixed timesteps and explicit inputs.
+- Keep the physics source readable and portable.
