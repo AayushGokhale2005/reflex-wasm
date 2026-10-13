@@ -1,1 +1,479 @@
-{"schemaVersion":1,"platform":"web","mode":"operate","palette":{"paper":"#f7f8f2","rail":"#f1f3eb","ink":"#253129","muted":"#5c695f","line":"#d9dfd4","accent":"#455d35","com":"#a85b20"},"typography":{"family":"Avenir Next, Avenir, Segoe UI, sans-serif","minimumFunctionalSize":12,"headingSize":29,"sectionSize":15},"spacing":[6,12,22,26,30,36],"radii":{"viewport":12,"control":6},"responsive":{"stackBelow":720,"quickImpulseBar":true}}
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-13T23:34:24.551640+00:00",
+  "title": "Design System: Reflex",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0080 114.22)",
+          "oklch(26% 0.0080 114.22)",
+          "oklch(38% 0.0080 114.22)",
+          "oklch(49% 0.0080 114.22)",
+          "oklch(61% 0.0080 114.22)",
+          "oklch(72% 0.0080 114.22)",
+          "oklch(84% 0.0080 114.22)",
+          "oklch(95% 0.0080 114.22)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "tonalRamp": [
+          "oklch(15% 0.0108 118.02)",
+          "oklch(26% 0.0108 118.02)",
+          "oklch(38% 0.0108 118.02)",
+          "oklch(49% 0.0108 118.02)",
+          "oklch(61% 0.0108 118.02)",
+          "oklch(72% 0.0108 118.02)",
+          "oklch(84% 0.0108 118.02)",
+          "oklch(95% 0.0108 118.02)"
+        ]
+      },
+      "viewport": {
+        "role": "neutral",
+        "displayName": "Viewport",
+        "tonalRamp": [
+          "oklch(15% 0.0178 120.69)",
+          "oklch(26% 0.0178 120.69)",
+          "oklch(38% 0.0178 120.69)",
+          "oklch(49% 0.0178 120.69)",
+          "oklch(61% 0.0178 120.69)",
+          "oklch(72% 0.0178 120.69)",
+          "oklch(84% 0.0178 120.69)",
+          "oklch(95% 0.0178 120.69)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0217 155.69)",
+          "oklch(26% 0.0217 155.69)",
+          "oklch(38% 0.0217 155.69)",
+          "oklch(49% 0.0217 155.69)",
+          "oklch(61% 0.0217 155.69)",
+          "oklch(72% 0.0217 155.69)",
+          "oklch(84% 0.0217 155.69)",
+          "oklch(95% 0.0217 155.69)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0223 152.41)",
+          "oklch(26% 0.0223 152.41)",
+          "oklch(38% 0.0223 152.41)",
+          "oklch(49% 0.0223 152.41)",
+          "oklch(61% 0.0223 152.41)",
+          "oklch(72% 0.0223 152.41)",
+          "oklch(84% 0.0223 152.41)",
+          "oklch(95% 0.0223 152.41)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0161 130.43)",
+          "oklch(26% 0.0161 130.43)",
+          "oklch(38% 0.0161 130.43)",
+          "oklch(49% 0.0161 130.43)",
+          "oklch(61% 0.0161 130.43)",
+          "oklch(72% 0.0161 130.43)",
+          "oklch(84% 0.0161 130.43)",
+          "oklch(95% 0.0161 130.43)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0684 133.71)",
+          "oklch(26% 0.0684 133.71)",
+          "oklch(38% 0.0684 133.71)",
+          "oklch(49% 0.0684 133.71)",
+          "oklch(61% 0.0684 133.71)",
+          "oklch(72% 0.0684 133.71)",
+          "oklch(84% 0.0684 133.71)",
+          "oklch(95% 0.0684 133.71)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0625 134.70)",
+          "oklch(26% 0.0625 134.70)",
+          "oklch(38% 0.0625 134.70)",
+          "oklch(49% 0.0625 134.70)",
+          "oklch(61% 0.0625 134.70)",
+          "oklch(72% 0.0625 134.70)",
+          "oklch(84% 0.0625 134.70)",
+          "oklch(95% 0.0625 134.70)"
+        ]
+      },
+      "soft": {
+        "role": "primary",
+        "displayName": "Soft",
+        "tonalRamp": [
+          "oklch(15% 0.0193 122.84)",
+          "oklch(26% 0.0193 122.84)",
+          "oklch(38% 0.0193 122.84)",
+          "oklch(49% 0.0193 122.84)",
+          "oklch(61% 0.0193 122.84)",
+          "oklch(72% 0.0193 122.84)",
+          "oklch(84% 0.0193 122.84)",
+          "oklch(95% 0.0193 122.84)"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Orange",
+        "tonalRamp": [
+          "oklch(15% 0.1225 53.56)",
+          "oklch(26% 0.1225 53.56)",
+          "oklch(38% 0.1225 53.56)",
+          "oklch(49% 0.1225 53.56)",
+          "oklch(61% 0.1225 53.56)",
+          "oklch(72% 0.1225 53.56)",
+          "oklch(84% 0.1225 53.56)",
+          "oklch(95% 0.1225 53.56)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected",
+        "tonalRamp": [
+          "oklch(15% 0.0267 125.63)",
+          "oklch(26% 0.0267 125.63)",
+          "oklch(38% 0.0267 125.63)",
+          "oklch(49% 0.0267 125.63)",
+          "oklch(61% 0.0267 125.63)",
+          "oklch(72% 0.0267 125.63)",
+          "oklch(84% 0.0267 125.63)",
+          "oklch(95% 0.0267 125.63)"
+        ]
+      },
+      "selected-border": {
+        "role": "primary",
+        "displayName": "Selected Border",
+        "tonalRamp": [
+          "oklch(15% 0.0535 128.85)",
+          "oklch(26% 0.0535 128.85)",
+          "oklch(38% 0.0535 128.85)",
+          "oklch(49% 0.0535 128.85)",
+          "oklch(61% 0.0535 128.85)",
+          "oklch(72% 0.0535 128.85)",
+          "oklch(84% 0.0535 128.85)",
+          "oklch(95% 0.0535 128.85)"
+        ]
+      },
+      "selected-ink": {
+        "role": "primary",
+        "displayName": "Selected Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0601 135.79)",
+          "oklch(26% 0.0601 135.79)",
+          "oklch(38% 0.0601 135.79)",
+          "oklch(49% 0.0601 135.79)",
+          "oklch(61% 0.0601 135.79)",
+          "oklch(72% 0.0601 135.79)",
+          "oklch(84% 0.0601 135.79)",
+          "oklch(95% 0.0601 135.79)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "tonalRamp": [
+          "oklch(15% 0.0234 128.77)",
+          "oklch(26% 0.0234 128.77)",
+          "oklch(38% 0.0234 128.77)",
+          "oklch(49% 0.0234 128.77)",
+          "oklch(61% 0.0234 128.77)",
+          "oklch(72% 0.0234 128.77)",
+          "oklch(84% 0.0234 128.77)",
+          "oklch(95% 0.0234 128.77)"
+        ]
+      },
+      "preset": {
+        "role": "primary",
+        "displayName": "Preset",
+        "tonalRamp": [
+          "oklch(15% 0.0169 125.30)",
+          "oklch(26% 0.0169 125.30)",
+          "oklch(38% 0.0169 125.30)",
+          "oklch(49% 0.0169 125.30)",
+          "oklch(61% 0.0169 125.30)",
+          "oklch(72% 0.0169 125.30)",
+          "oklch(84% 0.0169 125.30)",
+          "oklch(95% 0.0169 125.30)"
+        ]
+      },
+      "preset-hover": {
+        "role": "primary",
+        "displayName": "Preset Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0340 125.58)",
+          "oklch(26% 0.0340 125.58)",
+          "oklch(38% 0.0340 125.58)",
+          "oklch(49% 0.0340 125.58)",
+          "oklch(61% 0.0340 125.58)",
+          "oklch(72% 0.0340 125.58)",
+          "oklch(84% 0.0340 125.58)",
+          "oklch(95% 0.0340 125.58)"
+        ]
+      },
+      "preset-ink": {
+        "role": "primary",
+        "displayName": "Preset Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0478 135.39)",
+          "oklch(26% 0.0478 135.39)",
+          "oklch(38% 0.0478 135.39)",
+          "oklch(49% 0.0478 135.39)",
+          "oklch(61% 0.0478 135.39)",
+          "oklch(72% 0.0478 135.39)",
+          "oklch(84% 0.0478 135.39)",
+          "oklch(95% 0.0478 135.39)"
+        ]
+      },
+      "balance": {
+        "role": "secondary",
+        "displayName": "Balance",
+        "tonalRamp": [
+          "oklch(15% 0.1226 57.46)",
+          "oklch(26% 0.1226 57.46)",
+          "oklch(38% 0.1226 57.46)",
+          "oklch(49% 0.1226 57.46)",
+          "oklch(61% 0.1226 57.46)",
+          "oklch(72% 0.1226 57.46)",
+          "oklch(84% 0.1226 57.46)",
+          "oklch(95% 0.1226 57.46)"
+        ]
+      },
+      "support": {
+        "role": "secondary",
+        "displayName": "Support",
+        "tonalRamp": [
+          "oklch(15% 0.1081 126.37)",
+          "oklch(26% 0.1081 126.37)",
+          "oklch(38% 0.1081 126.37)",
+          "oklch(49% 0.1081 126.37)",
+          "oklch(61% 0.1081 126.37)",
+          "oklch(72% 0.1081 126.37)",
+          "oklch(84% 0.1081 126.37)",
+          "oklch(95% 0.1081 126.37)"
+        ]
+      },
+      "speed": {
+        "role": "secondary",
+        "displayName": "Speed",
+        "tonalRamp": [
+          "oklch(15% 0.0399 214.43)",
+          "oklch(26% 0.0399 214.43)",
+          "oklch(38% 0.0399 214.43)",
+          "oklch(49% 0.0399 214.43)",
+          "oklch(61% 0.0399 214.43)",
+          "oklch(72% 0.0399 214.43)",
+          "oklch(84% 0.0399 214.43)",
+          "oklch(95% 0.0399 214.43)"
+        ]
+      },
+      "ready": {
+        "role": "secondary",
+        "displayName": "Ready",
+        "tonalRamp": [
+          "oklch(15% 0.0855 128.48)",
+          "oklch(26% 0.0855 128.48)",
+          "oklch(38% 0.0855 128.48)",
+          "oklch(49% 0.0855 128.48)",
+          "oklch(61% 0.0855 128.48)",
+          "oklch(72% 0.0855 128.48)",
+          "oklch(84% 0.0855 128.48)",
+          "oklch(95% 0.0855 128.48)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Experiment title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Introductory copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Functional controls and captions."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Measured diagnostic values."
+      },
+      "state": {
+        "displayName": "State",
+        "purpose": "Character response status."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "background .16s ease, color .16s ease",
+        "purpose": "Button hover; removed under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1500px"
+      },
+      {
+        "name": "compact",
+        "value": "1000px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action for lab experiment controls.",
+      "html": "<button class=\"ds-primary\">Apply impulse</button>",
+      "css": ".ds-primary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;background:var(--accent,#455d35);color:#fff;border:0;border-radius:6px;padding:12px 14px;width:100%;display:flex;justify-content:space-between;align-items:center;}.ds-primary:hover{background:#354b28;}.ds-primary:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-primary:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action for lab experiment controls.",
+      "html": "<button class=\"ds-secondary\">Pause</button>",
+      "css": ".ds-secondary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;background:transparent;color:var(--ink,#253129);border:1px solid #cdd5c5;border-radius:6px;padding:9px 13px;}.ds-secondary:hover{background:var(--soft,#e8eddf);}.ds-secondary:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-secondary:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name": "Quiet action",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Quiet action for lab experiment controls.",
+      "html": "<button class=\"ds-quiet\">Reset experiment</button>",
+      "css": ".ds-quiet{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;background:transparent;color:var(--muted,#5c695f);border:0;border-radius:6px;padding:9px 10px;}.ds-quiet:hover{background:var(--soft,#e8eddf);color:var(--ink,#253129);}.ds-quiet:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-quiet:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-quiet{transition:none}}"
+    },
+    {
+      "name": "Direction control",
+      "kind": "chip",
+      "refersTo": "direction-selected",
+      "description": "Pressed state for the chosen direction of push.",
+      "html": "<button class=\"ds-direction\" aria-pressed=\"true\">Backward</button>",
+      "css": ".ds-direction{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;padding:8px 5px;border:1px solid #d0d8c9;border-radius:5px;background:transparent;color:var(--muted,#5c695f)}.ds-direction:hover{background:#e3e9db}.ds-direction[aria-pressed=\"true\"]{background:#e0e8d5;border-color:#8d9e7b;color:#344a29}.ds-direction:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-direction{transition:none}}"
+    },
+    {
+      "name": "Preset action",
+      "kind": "button",
+      "refersTo": "preset-button",
+      "description": "Preset action for lab experiment controls.",
+      "html": "<button class=\"ds-preset\">Gentle \u00b7 12</button>",
+      "css": ".ds-preset{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:background .16s ease,color .16s ease;border:0;background:#e4e9dd;padding:8px 2px;color:#4e6045;border-radius:4px;}.ds-preset:hover{background:#d5dfc7;}.ds-preset:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}.ds-preset:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-preset{transition:none}}"
+    },
+    {
+      "name": "Native select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Labeled native control for body region, environment, or playback.",
+      "html": "<label class=\"ds-label\" for=\"ds-body\">Body region</label><select class=\"ds-select\" id=\"ds-body\"><option>Chest</option><option>Pelvis</option></select>",
+      "css": ".ds-label{display:block;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;color:var(--muted,#5c695f);margin-bottom:8px}.ds-select{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;appearance:none;background:var(--paper,#f7f8f2) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m4 5 3 3 3-3' fill='none' stroke='%235c695f' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 12px center;border:1px solid #cdd5c5;border-radius:6px;min-height:38px;padding:7px 30px 7px 11px;color:var(--ink,#253129);font-size:12px;cursor:pointer;width:100%}.ds-select:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}"
+    },
+    {
+      "name": "Impulse range",
+      "kind": "input",
+      "description": "Native range with visible label and current impulse value.",
+      "html": "<label class=\"ds-range-label\" for=\"ds-force\">Impulse magnitude <span>38 N\u00b7s</span></label><input class=\"ds-range\" id=\"ds-force\" type=\"range\" min=\"1\" max=\"130\" value=\"38\">",
+      "css": ".ds-range-label{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;color:var(--muted,#5c695f);display:flex;justify-content:space-between}.ds-range-label span{color:var(--ink,#253129);font-variant-numeric:tabular-nums}.ds-range{width:100%;height:20px;margin:11px 0 3px;accent-color:var(--accent,#455d35);cursor:pointer}.ds-range:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}",
+      "refersTo": "impulse-range"
+    },
+    {
+      "name": "Viewport enclosure",
+      "kind": "custom",
+      "refersTo": "viewport",
+      "description": "Clipped studio ground for the runtime-rendered scene; this sample shows the enclosure and state overlay.",
+      "html": "<div class=\"ds-viewport\"><div class=\"ds-state\"><i></i><strong>Balancing</strong><span>Maintaining active posture</span></div></div>",
+      "css": ".ds-viewport{position:relative;height:220px;border-radius:12px;overflow:hidden;background:#e8ecdf}.ds-state{position:absolute;left:23px;top:23px;display:grid;grid-template-columns:9px auto;gap:6px 8px;align-items:center;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;color:var(--ink,#253129)}.ds-state i{width:7px;height:7px;background:#688149;border-radius:50%}.ds-state strong{font-size:14px;font-weight:600}.ds-state span{grid-column:2;font-size:12px;color:#596457}"
+    },
+    {
+      "name": "Masthead navigation",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Home wordmark, runtime status, and source link above the lab.",
+      "html": "<header class=\"ds-masthead\"><a class=\"ds-wordmark\" href=\"./\" aria-label=\"Reflex home\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19V5h8a5 5 0 0 1 0 10H4m7-1 8 5\"/></svg>Reflex</a><span class=\"ds-runtime\">C++ / Wasm ready</span><a class=\"ds-source\" href=\"https://github.com/AayushGokhale2005/reflex-wasm\" target=\"_blank\" rel=\"noreferrer\">Source \u2197</a></header>",
+      "css": ".ds-masthead{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;background:var(--paper,#f7f8f2);color:var(--ink,#253129);height:80px;border-bottom:1px solid var(--line,#d9dfd4);display:flex;align-items:center;padding:0 36px;gap:30px}.ds-wordmark{font-size:25px;font-weight:650;letter-spacing:-.035em;display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.ds-wordmark svg{width:26px;height:26px;fill:none;stroke:var(--accent,#455d35);stroke-width:2.2;stroke-linejoin:round}.ds-runtime{margin-left:auto;font-size:12px;color:var(--muted,#5c695f)}.ds-source{font-size:12px;text-decoration:none;color:inherit;border-left:1px solid var(--line,#d9dfd4);padding-left:24px}.ds-wordmark:focus-visible,.ds-source:focus-visible{outline:2px solid var(--orange,#a85b20);outline-offset:4px}@media(max-width:720px){.ds-masthead{height:65px;padding:0 18px;gap:15px}.ds-wordmark{font-size:23px}.ds-source{display:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daylight Motion-Analysis Studio",
+    "overview": "The Operate surface is a daylight motion-analysis studio: warm-white paper, muted olive materials, readable instruments, and a character whose response supplies the visual interest. Simulation geometry carries the identity; the current implementation uses no raster assets.\n\nThe viewport leads the experiment. A quiet control rail supports precise disturbance, inspection, and reproduction without nested decorative cards. Controls feel restrained and direct, while amber marks measured balance and applied force.",
+    "keyCharacteristics": [
+      "Warm-white surfaces and olive controls.",
+      "A primary simulation viewport with compact, readable diagnostics.",
+      "Hairline separation and restrained corners.",
+      "Pointer and keyboard camera control with a persistent mobile push action."
+    ],
+    "rules": [
+      {
+        "name": "Measured Color",
+        "body": "Reserve amber for balance/impulse diagnostics and focus; keep ordinary actions olive.",
+        "section": "colors"
+      },
+      {
+        "name": "Readable Instruments",
+        "body": "Functional labels and controls use at least 12px text. Measured values and the simulation clock use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "Quiet Depth",
+        "body": "Use tonal surfaces and hairline rules for structure; the current interface has no panel shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the viewport visually primary and preserve the daylight olive palette.",
+      "Do use native labeled controls, visible focus, pressed direction states, and live announcements.",
+      "Do keep chart units and both independent ranges visible when the legend wraps.",
+      "Do preserve the mobile quick-push bar and accessible camera instructions.",
+      "Do respect reduced motion for decorative transitions; simulation playback remains user-controlled with Pause and Step."
+    ],
+    "donts": [
+      "Don't shrink functional text below 12px.",
+      "Don't hide the full body-region selection behind canvas picking alone.",
+      "Don't introduce nested decorative cards or panel shadows into the current lab.",
+      "Don't imply the balance and speed chart share a numerical scale."
+    ]
+  }
+}
