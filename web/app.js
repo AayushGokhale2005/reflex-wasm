@@ -39,7 +39,7 @@ function step(){
  if(replaying&&tick>=replayEnd){drainQueue();replaying=false;paused=true;log('Replay complete.');announce('Replay complete.');}
 }
 function update(){
- if(!ready)return;const state=Math.round(stats[0]);$('state').textContent=STATES[state];$('state-detail').textContent=DETAILS[state];$('state-dot').style.background=state===3||state===4?'#a55729':'#688149';
+ if(!ready)return;const state=Math.round(stats[0]);$('state').textContent=STATES[state];$('state-detail').textContent=DETAILS[state];
  if(state!==previousState){log(STATES[state]);announce(`Character is ${STATES[state].toLowerCase()}.`);previousState=state;}
  $('balance').textContent=stats[5].toFixed(3);$('velocity').textContent=stats[6].toFixed(2);$('contact').textContent=stats[8]===2?'Both feet':stats[8]===1?(stats[15]?'Left foot':'Right foot'):'No contact';$('steps').textContent=Math.round(stats[9]);
  const seconds=tick/120;$('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+(seconds%60).toFixed(2).padStart(5,'0');$('fps').textContent=Math.round(fps)+' fps';
@@ -112,8 +112,8 @@ function animate(now){
 }
 document.addEventListener('visibilitychange',()=>{accumulator=0;last=performance.now();});
 try{
- renderer=new Renderer($('scene'));const {default:createReflex}=await import('./wasm/reflex.mjs');wasm=await createReflex();ready=true;reset();for(let id of ['push','pause','mobile-push','place-object','throw-object'])$(id).disabled=false;$('runtime').textContent='C++ / Wasm ready';
+ renderer=new Renderer($('scene'));const {default:createReflex}=await import('./wasm/reflex.mjs');wasm=await createReflex();ready=true;reset();for(let id of ['push','pause','mobile-push','place-object','throw-object'])$(id).disabled=false;
  // Small explicit API for browser integration tests and reproducible experiments.
  window.reflexLab={snapshot:()=>({tick,state:STATES[stats[0]],positions:Array.from(frame),props:Array.from(props),stats:Array.from(stats),inputs:structuredClone(inputs)}),reset,loadReplay,validateReplay:validReplay,advance:n=>{paused=true;for(let i=0;i<n;i++)step();update();},push,selectJoint,spawnObject};
  requestAnimationFrame(animate);
-}catch(error){$('runtime').textContent='Initialization failed';$('error').hidden=false;$('error').textContent=error.message+' Serve the web directory over HTTP; see README.md for setup.';console.error(error);}
+}catch(error){$('error').hidden=false;$('error').textContent=error.message+' Serve the web directory over HTTP; see README.md for setup.';console.error(error);}

@@ -201,7 +201,7 @@ The frontmatter records the effective palette after `skeuomorph.css` overrides t
 - **Action olive:** `accent` and `accent-hover` tint the primary textured buttons. `selected` and `selected-ink` mark depressed direction controls; `object-selected` and `selected-border` mark the selected specimen tile.
 - **Display glass:** `display` / `display-ink` form the clock; `chart` / `chart-ink` form the chart well. Chart balance is amber (`balance`) and speed is pale cyan (`speed`); viewport center-of-mass and foot-support markers retain their measured amber and green material colors.
 - **Legal paper:** `pad`, `pad-ink`, `pad-rule`, and `pad-margin` define the yellow log, dark handwritten-record tone, 28px rules, and red margin. The local paper asset supplies grain; CSS supplies the actual ruled rows.
-- **Readable ink:** `ink` and `muted` define functional hierarchy. `orange` remains the visible keyboard-focus outline. `ready` marks stable/balancing state indicators.
+- **Readable ink:** `ink` and `muted` define functional hierarchy. `orange` remains the visible keyboard-focus outline. Character state is expressed in text, without circular status markers.
 
 **The Material Color Rule.** Use olive for actions and selected controls, dark green for display wells, amber and cyan for chart series, and yellow paper for the experiment log. Amber also identifies impulse feedback and keyboard focus.
 
@@ -211,7 +211,7 @@ The frontmatter records the effective palette after `skeuomorph.css` overrides t
 
 The clock and log timestamps use `ui-monospace, monospace`; measurements use tabular numerals. Embossed headings and buttons use small highlight shadows without changing the hierarchy or reducing text contrast.
 
-**The Readable Instruments Rule.** All functional labels, controls, units, legends, runtime text, and log timestamps use at least 12px text. Measurements use tabular numerals.
+**The Readable Instruments Rule.** All functional labels, controls, units, legends and log timestamps use at least 12px text. Measurements use tabular numerals.
 
 ## Layout
 
@@ -273,3 +273,5 @@ The experiment log is a yellow legal pad with local paper grain, a red vertical 
 - Don't use textures as the only indication of selection, state, or interactivity.
 - Don't hide the full body-region selection behind canvas picking alone.
 - Don't imply the balance and speed chart share a numerical scale.
+
+The masthead omits the Wasm runtime badge. Source uses the Lucide external-link SVG. State and viewport legends use text without circular markers; chart keys use short strokes.
