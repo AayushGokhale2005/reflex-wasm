@@ -73,12 +73,14 @@ export class Renderer {
   this.vp=multiply(perspective(.68,w/h,.05,50),lookAt(this.eye,this.target));gl.uniformMatrix4fv(this.loc.vp,false,this.vp);gl.uniform3fv(this.loc.eye,this.eye);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.uniform1i(this.loc.metal,0);
   this.draw('cube',model([0,-.085,0],[3.6,.085,3.6]),[.78,.82,.74,1],1,6);
   const p=i=>Array.from(frame.slice(i*7,i*7+3));
+  const floor=(x,z)=>options.scene===4?.5+Math.sin(options.time*.9)*.12*x:options.scene===6?.18+Math.sin(options.time*4)*.055:options.scene===7?.5+Math.sin(options.time*1.4)*.10*z:options.scene===2&&x>.85&&x<2.85&&Math.abs(z)<.9?(x-.85)*.3:0;
   if(options.scene===1)this.draw('cube',model([0,.8,-1.25],[1.7,.8,.12]),[.67,.71,.66,1]);
   if(options.scene===2){ // Wedge matches C++ terrain height exactly.
    let data=[];let pts=[[.85,0,-.9],[2.85,0,-.9],[2.85,.6,-.9],[.85,0,.9],[2.85,0,.9],[2.85,.6,.9]];
    for(let [ids,n] of [[[0,2,5,0,5,3],[-.3,1,0]],[[0,1,2],[0,0,-1]],[[3,5,4],[0,0,1]],[[1,4,5,1,5,2],[1,0,0]]])for(let i of ids)data.push(...pts[i],...norm(n));
    if(!this.meshes.ramp){let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);this.meshes.ramp={buffer,count:data.length/6};}this.draw('ramp',model([0,0,0],[1,1,1]),[.68,.72,.66,1]);
   }
+  if(options.scene>=4){let sy=options.scene===4?Math.sin(options.time*.9)*.12:0,sz=options.scene===7?Math.sin(options.time*1.4)*.10:0,height=options.scene===5?0:options.scene===6?.18+Math.sin(options.time*4)*.055:.5;let data=[];const corners=[[-3.6,-3.6],[3.6,-3.6],[3.6,3.6],[-3.6,3.6]];for(let index of [0,2,1,0,3,2]){let [x,z]=corners[index];data.push(x,height+sy*x+sz*z,z,...norm([-sy,1,-sz]));}if(!this.meshes.platform){let buffer=gl.createBuffer();this.meshes.platform={buffer,count:0};}this.updateMesh('platform',data);this.draw('platform',model([0,0,0],[1,1,1]),options.scene===5?[.57,.68,.68,1]:[.55,.60,.51,1],1,2);}
   if(options.scene===3)for(let i=0;i<4;i++)this.draw('cube',model([1.15+i*.35,(i+1)*.09,0],[.175,(i+1)*.09,.9]),[.67,.72,.65,1]);
   for(let i=0;i<options.props.length;i+=12){
    let kind=options.props[i],pos=Array.from(options.props.slice(i+1,i+4)),half=Array.from(options.props.slice(i+4,i+7)),r=options.props[i+7];
@@ -91,10 +93,12 @@ export class Renderer {
    gl.depthMask(false);this.draw('sphere',model([pos[0],.008,pos[2]],[half[0]*1.15,.002,half[2]*1.15]),[.2,.27,.18,.14]);gl.depthMask(true);
   }
   // Contact shadows: transparent flattened geometry, no texture dependencies.
-  gl.depthMask(false);for(let i=0;i<16;i++){let b=p(i);this.draw('sphere',model([b[0],.006,b[2]],[.16+b[1]*.08,.001,.16+b[1]*.08]),[.22,.29,.22,.045]);}gl.depthMask(true);
-  if(options.support){let l=p(12),r=p(15);l[1]=r[1]=.012;let col=[.47,.62,.24,.35];gl.depthMask(false);if(stats[15]&&stats[16])this.line(l,r,.14,col,true);for(let [point,contact] of [[l,stats[15]],[r,stats[16]]])if(contact)this.draw('sphere',model(point,[.14,.009,.14]),col);gl.depthMask(true);}
+  gl.depthMask(false);for(let i=0;i<16;i++){let b=p(i);this.draw('sphere',model([b[0],floor(b[0],b[2])+.006,b[2]],[.16+b[1]*.08,.001,.16+b[1]*.08]),[.22,.29,.22,.045]);}gl.depthMask(true);
+  if(options.support){let l=p(12),r=p(15);l[1]=floor(l[0],l[2])+.012;r[1]=floor(r[0],r[2])+.012;let col=[.47,.62,.24,.35];gl.depthMask(false);if(stats[15]&&stats[16])this.line(l,r,.14,col,true);for(let [point,contact] of [[l,stats[15]],[r,stats[16]]])if(contact)this.draw('sphere',model(point,[.14,.009,.14]),col);gl.depthMask(true);}
   drawCharacter(this,frame,options);
-  if(options.com){let com=Array.from(stats.slice(2,5)),ground=[com[0],.02,com[2]];this.line(ground,com,.009,[.77,.40,.13,.8]);this.ball(com,.055,[.86,.48,.17,1]);this.ball(ground,.035,[.86,.48,.17,1]);}
+  for(let i=0;i<(options.others?.length||0);i+=112){drawCharacter(this,options.others.subarray(i,i+112),{...options,selected:-1,injury:new Float32Array(16)});}
+  if(options.held){this.ball(options.held.target,.08,[.85,.50,.19,.7]);this.line(p(options.held.body),options.held.target,.012,[.85,.50,.19,1]);}
+  if(options.com){let com=Array.from(stats.slice(2,5)),ground=[com[0],floor(com[0],com[2])+.02,com[2]];this.line(ground,com,.009,[.77,.40,.13,.8]);this.ball(com,.055,[.86,.48,.17,1]);this.ball(ground,.035,[.86,.48,.17,1]);}
   if(options.joints){gl.disable(gl.DEPTH_TEST);for(let [a,b] of LINKS)this.line(p(a),p(b),.009,[.92,.89,.70,.85]);gl.enable(gl.DEPTH_TEST);}
   if(options.impact&&options.impact.age<1.5){let {point,direction,age}=options.impact,tip=add(point,mul(direction,.65));this.line(point,tip,.018,[.80,.26,.14,1-age/1.5]);this.ball(tip,.04,[.80,.26,.14,1-age/1.5]);}
   for(let i=0;i<options.projectiles.length;i+=12){let q=options.projectiles,pos=Array.from(q.slice(i,i+3)),previous=Array.from(q.slice(i+3,i+6));if(q[i+8]){this.line(previous,pos,.009,[1,.79,.28,1]);this.ball(pos,.017,[1,.88,.42,1]);}else{const alpha=Math.max(0,1-q[i+7]/.3);this.ball(pos,.035,[.83,.50,.20,alpha]);}}

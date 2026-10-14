@@ -19,15 +19,15 @@ try{
  // Inputs at the saved final tick (including zero-duration replays) must run.
  await page.evaluate(()=>{reflexLab.reset();reflexLab.advance(0);reflexLab.push();});
  const zeroOriginal=await page.evaluate(()=>reflexLab.snapshot());
- await page.evaluate(inputs=>reflexLab.loadReplay({version:3,engine:'reflex-reactive-v3',ticks:0,initial:{environment:0,gain:1,active:true,recovery:true},inputs}),zeroOriginal.inputs);
+ await page.evaluate(inputs=>reflexLab.loadReplay({version:4,engine:'reflex-lab-v4',ticks:0,initial:{environment:0,gain:1,active:true,recovery:true,personality:0,gravity:9.81,protective:true,persistent:false,population:1},inputs}),zeroOriginal.inputs);
  assert.equal((await page.evaluate(()=>reflexLab.snapshot())).state,zeroOriginal.state);
  await page.evaluate(()=>{reflexLab.reset();reflexLab.advance(20);reflexLab.push();});
  const finalOriginal=await page.evaluate(()=>reflexLab.snapshot());
- await page.evaluate(inputs=>{reflexLab.loadReplay({version:3,engine:'reflex-reactive-v3',ticks:20,initial:{environment:0,gain:1,active:true,recovery:true},inputs});reflexLab.advance(20);},finalOriginal.inputs);
+ await page.evaluate(inputs=>{reflexLab.loadReplay({version:4,engine:'reflex-lab-v4',ticks:20,initial:{environment:0,gain:1,active:true,recovery:true,personality:0,gravity:9.81,protective:true,persistent:false,population:1},inputs});reflexLab.advance(20);},finalOriginal.inputs);
  const finalReplay=await page.evaluate(()=>reflexLab.snapshot());assert.equal(finalReplay.state,finalOriginal.state);assert.deepEqual(finalReplay.positions,finalOriginal.positions);
  const csvPromise=page.waitForEvent('download');await page.locator('#csv').click();const csv=await csvPromise;assert.ok((await readFile(await csv.path(),'utf8')).includes('kinetic_energy'));
  assert.equal(await page.evaluate(()=>{try{reflexLab.validateReplay({version:1});return false;}catch{return true;}}),true);
- for(let scene of ['1','2','3','0']){await page.locator('#environment').selectOption(scene);await page.evaluate(()=>reflexLab.advance(120));assert.equal(await page.evaluate(()=>document.querySelector('#scene').getContext('webgl').getError()),0);}
+ for(let scene of ['1','2','3','4','5','6','7','0']){await page.locator('#environment').selectOption(scene);await page.evaluate(()=>reflexLab.advance(120));assert.equal(await page.evaluate(()=>document.querySelector('#scene').getContext('webgl').getError()),0);}
  await page.locator('#active').uncheck();await page.evaluate(()=>reflexLab.advance(720));assert.equal(await page.locator('#state').textContent(),'Down');await page.locator('#active').check();await page.locator('#recover').click();await page.evaluate(()=>reflexLab.advance(600));assert.equal(await page.locator('#state').textContent(),'Balanced');
  await page.locator('#tab-objects').click();
  for(let kind=0;kind<6;kind++){await page.locator(`[data-kind="${kind}"]`).click();await page.locator('#place-object').click();}
@@ -54,7 +54,7 @@ try{
  await page.evaluate(()=>{reflexLab.reset();reflexLab.advance(0);});
  // Place six specimens around the bench for material and object coverage.
  const positions=[[-1.35,.25,.6],[-.7,.2,1.2],[.8,.24,.6],[1.4,.3,-.4],[-1.2,.28,-.7],[.65,.18,-1]];
- for(let kind=0;kind<6;kind++)await page.evaluate(({kind,position})=>{reflexLab.loadReplay({version:3,engine:'reflex-reactive-v3',ticks:0,initial:{environment:0,gain:1,active:true,recovery:true},inputs:[...reflexLab.snapshot().inputs,{tick:0,type:'spawn',kind,position,velocity:[0,0,0],scale:1,mass:4}]});},{kind,position:positions[kind]});
+ for(let kind=0;kind<6;kind++)await page.evaluate(({kind,position})=>{reflexLab.loadReplay({version:4,engine:'reflex-lab-v4',ticks:0,initial:{environment:0,gain:1,active:true,recovery:true,personality:0,gravity:9.81,protective:true,persistent:false,population:1},inputs:[...reflexLab.snapshot().inputs,{tick:0,type:'spawn',kind,position,velocity:[0,0,0],scale:1,mass:4}]});},{kind,position:positions[kind]});
  await page.screenshot({path:'test-results/objects-desktop.png',fullPage:true});
  await page.evaluate(()=>{reflexLab.reset();reflexLab.advance(120);});await page.screenshot({path:'test-results/desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});await page.locator('#mobile-settings').click();await page.locator('#mobile-push').click();assert.ok(await page.evaluate(()=>{const r=document.querySelector('#scene').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));await page.evaluate(()=>{reflexLab.reset();reflexLab.advance(120);});await page.screenshot({path:'test-results/mobile.png',fullPage:true});await page.screenshot({path:'test-results/mobile-viewport.png'});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);

@@ -44,17 +44,17 @@ Select **Gun** to activate the shooting tool. Click/tap the viewport to fire alo
 
 Impact strength is a simulation impulse from 5–95 N·s. Projectiles use swept collision along their flight segment, with overlapping sphere proxies for bones. The first character/object/wall/terrain intersection stops the projectile. A selected region is an aiming target; another surface can intercept the shot.
 
-A hit gives the struck joint temporary injury, visible through the injury readout and warm material tint. Injury reduces that joint's posture gain, fades with simulation time, and never introduces a death state. The character braces, counters measured motion, steps, and attempts to stand again. Strong new hits can interrupt a get-up attempt; it then tries again.
+A hit gives the struck joint local injury, visible through the injury readout and warm material tint. Injury reduces that joint's posture gain, fades with simulation time, and never introduces a death state. The character braces, counters measured motion, steps, and attempts to stand again. Strong new hits can interrupt a get-up attempt; it then tries again.
 
 Object reactions use measured momentum and downward loading. A heavy overhead drop can knock the character down. Recovery searches for support clear of nearby objects and progresses according to pose error and velocity rather than a timed animation. Recovery is physical servo control, with no clips or pose teleportation. Existing Active posture control and Automatic recovery switches still govern autonomous behavior.
 
 ## Record and reproduce
 
-**Save replay** exports a version 3 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear/shot inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
+**Save replay** exports a version 4 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear/shot inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
 
 **Export CSV** saves telemetry at 10 Hz: state, simulation time, center of mass, support error, speed, kinetic energy, foot contacts, corrective step count, last impulse, and pose error. The visible chart retains twelve seconds and labels each series' independent range. CSV keeps the most recent 36,000 samples (one hour).
 
-Earlier replay versions require their earlier repository revision. Version 3 identifies the reactive controller/projectile model and records shot origins, directions, and impact strength.
+Earlier replay versions require their earlier repository revision. Version 4 identifies the extended lab controller, population, gravity, injury/reflex settings, grabs/releases, healing, and projectile model. Earlier replays remain tied to their earlier revision.
 
 Replays contain no camera or playback-speed settings because those do not affect physics. Reproducibility is exact for a given compiled Wasm binary and input stream; floating-point differences between native compilers or rebuilt binaries are not promised to be bit-identical. Replays are bounded to one hour and 10,000 inputs when imported.
 
@@ -116,6 +116,20 @@ Tests cover standing stability and grounded feet; weak/medium/severe response st
 | WebAssembly ABI | `src/wasm_api.cpp`: C functions and packed position/velocity/telemetry buffers; no per-frame JSON boundary |
 | Graphics | `web/renderer.js`: procedural mannequin meshes, deforming torso, pose-driven segment transforms, directional shading, floor grid, approximate contact shadows, COM/support/impulse overlays |
 | Lab | `web/app.js`: fixed-step accumulator, UI, input recording, validated replay, CSV, keyboard/camera controls |
+
+### Extended experiments
+
+- **Grab and drag:** enable “Grab limbs in viewport,” drag a joint, and set its height. “Hold selected joint” provides keyboard access: arrows move it, Escape releases it. A capped spring applies force; there is no position teleport. Pause/step still controls physics.
+- **Personalities:** cautious, athletic, stiff, and exhausted change servo strength, capture prediction, and step timing.
+- **Protective reflexes:** optional falling-state hand/head protection and knee flexion respond to actual motion.
+- **Persistent injuries:** keep shot injuries until “Heal all injuries.” Injured legs change weight shift, step timing and clearance; injured hands alter get-up support.
+- **Terrain:** tilting and rocking heightfields, a vertically shaking table, and a slippery floor join the wall, ramp, and stairs. Motion uses simulation time, so it pauses and replays deterministically.
+- **Population:** one to four independent articulated simulations share joint-sphere contacts, with positional separation and momentum transfer. The front character is the controlled and instrumented subject; rear characters react to mannequin contact. Props and shots target the front subject, and companions retain their own scene props.
+- **Replay inspection:** capture the current run, scrub any recorded tick, and return to its end. Seek reconstructs the initial scene and recorded inputs; the physics diagnostics and injury readouts show the selected moment. Playback offers 0.25× and 0.5× slow motion.
+- **Challenges:** seeded 12-second shove, shaking-table recovery, and mannequin chain-reaction trials. A 0–100 score rewards the primary subject's upright time and low balance error; identical seed and settings reproduce the result. Settings affect difficulty; scores are local experiments, not a global leaderboard.
+- **Bench instruments:** an analog last-impact gauge, a gravity knob with accessible range control, and paper challenge slips reuse the local material textures.
+
+Run `npm run test:lab` after building Wasm for the additional ABI and browser interaction checks.
 
 ### Deliberate simplifications
 
