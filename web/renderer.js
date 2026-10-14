@@ -52,6 +52,19 @@ export class Renderer {
  ball(p,r,c,material=0){this.draw('sphere',model(p,[r,r,r]),c,0,material);}
  line(a,b,r,c,flat=false){let d=sub(b,a),length=Math.hypot(...d);if(length<1e-5)return;let y=norm(d),x=norm(cross(Math.abs(y[1])>.95?[1,0,0]:[0,1,0],y)),z=cross(x,y);let p=mul(add(a,b),.5);let matrix=new Float32Array([...mul(x,r),0,...mul(y,length),0,...mul(z,r),0,...p,1]);if(flat)for(let i of [1,5,9])matrix[i]*=.04;this.draw('cylinder',matrix,c);}
  project(p){let v=this.vp;if(!v)return null;let q=[...p,1],r=[0,0,0,0];for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[i]+=v[j*4+i]*q[j];if(r[3]<=0)return null;return [(r[0]/r[3]+1)*this.canvas.clientWidth/2,(1-r[1]/r[3])*this.canvas.clientHeight/2];}
+ cameraBasis(){const forward=norm(sub(this.target,this.eye)),right=norm(cross(forward,[0,1,0])),up=cross(right,forward);return {forward,right,up};}
+ muzzle(){if(!this.eye)return [0,1.4,3];const {forward,right,up}=this.cameraBasis();return add(this.eye,add(mul(forward,.72),add(mul(right,.16*Math.min(1.8,this.canvas.clientWidth/this.canvas.clientHeight)),mul(up,-.19))));}
+ ray(x,y){const {forward,right,up}=this.cameraBasis(),h=this.canvas.clientHeight,w=this.canvas.clientWidth,tan=Math.tan(.34);const dir=norm(add(forward,add(mul(right,(2*x/w-1)*tan*w/h),mul(up,(1-2*y/h)*tan))));return {origin:Array.from(this.eye),direction:dir};}
+ drawGun(age){
+  const {forward,right,up}=this.cameraBasis(),muzzle=this.muzzle(),kick=age<.18?.065*Math.exp(-age*24):0;
+  const base=add(muzzle,mul(forward,-.28-kick));
+  const part=(offset,scale,color,material=2)=>{let p=add(base,add(mul(right,offset[0]),add(mul(up,offset[1]),mul(forward,offset[2]))));this.draw('cube',new Float32Array([...mul(right,scale[0]),0,...mul(up,scale[1]),0,...mul(forward,scale[2]),0,...p,1]),color,0,material);};
+  part([0,.018,0],[.058,.055,.18],[.25,.29,.24,1]);
+  part([0,-.12,-.105],[.048,.105,.055],[.17,.21,.15,1],1);
+  part([0,.016,.205],[.032,.032,.085],[.46,.49,.44,1]);
+  part([0,.079,-.13],[.01,.015,.018],[.16,.21,.13,1]);part([0,.079,.13],[.01,.015,.018],[.16,.21,.13,1]);
+  if(age<.055){this.ball(muzzle,.032,[1,.80,.29,1]);this.line(muzzle,add(muzzle,mul(forward,.11)),.015,[1,.70,.21,.75]);}
+ }
  render(frame,stats,options){
   let c=this.canvas,gl=this.gl,w=Math.round(c.clientWidth*Math.min(devicePixelRatio,2)),h=Math.round(c.clientHeight*Math.min(devicePixelRatio,2));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}gl.viewport(0,0,w,h);gl.clearColor(.91,.925,.895,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   this.eye=add(this.target,[Math.sin(this.yaw)*Math.cos(this.pitch)*this.distance,Math.sin(this.pitch)*this.distance,Math.cos(this.yaw)*Math.cos(this.pitch)*this.distance]);
@@ -79,14 +92,18 @@ export class Renderer {
   gl.depthMask(false);for(let i=0;i<16;i++){let b=p(i);this.draw('sphere',model([b[0],.006,b[2]],[.16+b[1]*.08,.001,.16+b[1]*.08]),[.22,.29,.22,.045]);}gl.depthMask(true);
   if(options.support){let l=p(12),r=p(15);l[1]=r[1]=.012;let col=[.47,.62,.24,.35];gl.depthMask(false);if(stats[15]&&stats[16])this.line(l,r,.14,col,true);for(let [point,contact] of [[l,stats[15]],[r,stats[16]]])if(contact)this.draw('sphere',model(point,[.14,.009,.14]),col);gl.depthMask(true);}
   let body=[.42,.50,.36,1],joint=[.29,.34,.26,1];
-  for(let [a,b,r] of LINKS)this.line(p(a),p(b),r,body);
-  for(let i=0;i<16;i++){let r=frame[i*7+3];this.ball(p(i),r,i===options.selected?[.79,.50,.20,1]:joint);}
+  const wounded=(color,amount)=>color.map((v,i)=>i===3?v:v*(1-amount*.6)+[.57,.24,.14][i]*amount*.6);
+  for(let [a,b,r] of LINKS)this.line(p(a),p(b),r,wounded(body,Math.max(options.injury[a]||0,options.injury[b]||0)));
+  for(let i=0;i<16;i++){let r=frame[i*7+3];this.ball(p(i),r,wounded(i===options.selected?[.79,.50,.20,1]:joint,options.injury[i]||0));}
   // A small face marker establishes character orientation (+Z).
   let forward=norm(cross(sub(p(7),p(4)),sub(p(1),p(0))));let face=add(p(3),mul(forward,.135));this.ball(face,.037,[.16,.22,.17,1]);
   for(let i of [12,15])this.draw('cube',model(add(p(i),[0,-.025,.045]),[.105,.075,.16]),body);
   if(options.com){let com=Array.from(stats.slice(2,5)),ground=[com[0],.02,com[2]];this.line(ground,com,.009,[.77,.40,.13,.8]);this.ball(com,.055,[.86,.48,.17,1]);this.ball(ground,.035,[.86,.48,.17,1]);}
   if(options.joints)for(let [a,b] of LINKS)this.line(p(a),p(b),.012,[.89,.91,.77,1]);
   if(options.impact&&options.impact.age<1.5){let {point,direction,age}=options.impact,tip=add(point,mul(direction,.65));this.line(point,tip,.018,[.80,.26,.14,1-age/1.5]);this.ball(tip,.04,[.80,.26,.14,1-age/1.5]);}
+  for(let i=0;i<options.projectiles.length;i+=12){let q=options.projectiles,pos=Array.from(q.slice(i,i+3)),previous=Array.from(q.slice(i+3,i+6));if(q[i+8]){this.line(previous,pos,.009,[1,.79,.28,1]);this.ball(pos,.017,[1,.88,.42,1]);}else{const alpha=Math.max(0,1-q[i+7]/.3);this.ball(pos,.035,[.83,.50,.20,alpha]);}}
+  if(options.gun){gl.clear(gl.DEPTH_BUFFER_BIT);this.drawGun(options.gunAge);}
+
  }
 }
 export {LINKS};

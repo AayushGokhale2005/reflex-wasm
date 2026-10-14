@@ -547,7 +547,7 @@
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Textured olive key for throwing a specimen or applying an impulse.",
+      "description": "Textured olive key for throwing a specimen, applying an impulse, or firing at the selected region.",
       "html": "<button class=\"ds-primary\">Throw at character</button>",
       "css": ".ds-primary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;width:100%;padding:12px 14px;min-height:35px;border:0;border-radius:5px;background-color:#3d5638;background-image:linear-gradient(#758a6380,#152b1680),url('assets/brushed-aluminum.webp');background-blend-mode:soft-light,multiply;color:#fff;text-shadow:0 -1px 0 #263c22;box-shadow:0 3px 5px #1f291d44,inset 0 1px 0 #afbf9a8a,inset 0 -2px 0 #243e25}.ds-primary:hover{filter:brightness(1.08);background-color:#405c39}.ds-primary:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #15241388,0 1px 0 #fff}.ds-primary:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}.ds-primary:disabled{opacity:.5;transform:none;filter:none;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
     },
@@ -603,7 +603,7 @@
       "name": "Viewport enclosure",
       "kind": "custom",
       "refersTo": "viewport",
-      "description": "Dark physical bezel around the runtime scene with a readable state plate.",
+      "description": "Dark physical bezel with a text state plate. Gun adds a procedural first-person weapon, recoil, muzzle flash, tracers, and fading joint injury tint. Recovery text reports preparation and percent upright without circular markers.",
       "html": "<div class=\"ds-viewport\"><div class=\"ds-state\"><strong>Balanced</strong><span>Center of mass inside foot support</span></div></div>",
       "css": ".ds-viewport{position:relative;height:220px;border:9px solid #424a40;border-radius:14px;overflow:hidden;background:#e8ecdf;box-shadow:0 3px 8px #25302344,inset 0 3px 8px #121a12;outline:1px solid #959c89}.ds-state{position:absolute;left:17px;top:17px;background:#eceee0;padding:10px 13px;border-radius:4px;box-shadow:0 2px 4px #2730222b;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:grid;gap:6px;color:#292e2a}.ds-state strong{font-size:14px;font-weight:600}.ds-state span{font-size:12px;color:#596457}"
     },
@@ -619,9 +619,25 @@
       "name": "Console tabs",
       "kind": "nav",
       "refersTo": "console-tabs",
-      "description": "Raised active Objects or Character tool in a recessed tab track.",
-      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Test tool\"><button role=\"tab\" aria-selected=\"false\">Character</button><button role=\"tab\" aria-selected=\"true\">Objects <span>0 / 24</span></button></div>",
-      "css": ".ds-tabs{display:flex;padding:4px;gap:4px;background:#747e6b;border-radius:7px;box-shadow:inset 0 2px 4px #1e281c55}.ds-tabs button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;flex:1;padding:10px 7px;border:0;border-radius:4px;background:transparent;color:#edf0e6;font-weight:600}.ds-tabs button[aria-selected=true]{background-image:linear-gradient(#f3f1e3d9,#cdd4c2d9),url('assets/brushed-aluminum.webp');background-size:auto,200px;color:#303b2c;box-shadow:0 2px 3px #17231555,inset 0 1px 0 #fff}.ds-tabs span{font-size:12px;font-weight:400}.ds-tabs button:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}"
+      "description": "Character, Objects, and Gun tools with a raised active key in a recessed track; Objects starts selected.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Test tool\"><button role=\"tab\" aria-selected=\"false\">Character</button><button role=\"tab\" aria-selected=\"true\">Objects <span>0 / 24</span></button><button class=\"ds-tab-gun\" role=\"tab\" aria-selected=\"false\">Gun</button></div>",
+      "css": ".ds-tabs{display:flex;padding:4px;gap:4px;background:#747e6b;border-radius:7px;box-shadow:inset 0 2px 4px #1e281c55}.ds-tabs button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;flex:1;padding:10px 7px;border:0;border-radius:4px;background:transparent;color:#edf0e6;font-weight:600}.ds-tabs button[aria-selected=true]{background-image:linear-gradient(#f3f1e3d9,#cdd4c2d9),url('assets/brushed-aluminum.webp');background-size:auto,200px;color:#303b2c;box-shadow:0 2px 3px #17231555,inset 0 1px 0 #fff}.ds-tabs span{font-size:12px;font-weight:400}.ds-tabs button:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px} .ds-tabs button{min-width:0}.ds-tabs .ds-tab-gun{flex:.65}"
+    },
+    {
+      "name": "Gun instrument",
+      "kind": "custom",
+      "refersTo": "gun-instrument",
+      "description": "Decorative gun illustration in the existing inset aluminum material. The Gun tool shares the 16-joint target selection; native Impact strength is 5\u201395 N\u00b7s in steps of 5, initially 30. Fire or F targets the selected region; viewport click/tap shoots along the view ray, while dragging orbits. The mobile quick action follows Gun.",
+      "html": "<div class=\"ds-gun-instrument\" aria-hidden=\"true\"><svg viewBox=\"0 0 240 92\"><path class=\"ds-gun-slide\" d=\"M33 18h152l19 8v21H80L65 74H39l10-30H33Z\"/><path class=\"ds-gun-grip\" d=\"m49 47 28 2-12 31H37Z\"/><path class=\"ds-gun-detail\" d=\"M43 26h145M178 19v26M64 50l-5 19M77 53h21v12H72M94 48v8M197 28h21v11h-21M54 18v-5h6v5M153 18v-5h6v5\"/></svg></div>",
+      "css": ".ds-gun-instrument{background-image:linear-gradient(#cbd2bed9,#e8eadddd),url('assets/brushed-aluminum.webp');background-size:auto,220px;padding:18px 9px;margin:17px 0 19px;border-radius:6px;box-shadow:inset 0 2px 5px #28392144,0 1px 0 #fff}.ds-gun-instrument svg{width:100%;height:94px;display:block;filter:drop-shadow(0 3px 2px #25321e44)}.ds-gun-slide{fill:#455041;stroke:#253023;stroke-width:2;stroke-linejoin:round}.ds-gun-grip{fill:#293426;stroke:#182215;stroke-width:2}.ds-gun-detail{fill:none;stroke:#9ca88d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Gun response readouts",
+      "kind": "custom",
+      "refersTo": "gun-readouts",
+      "description": "Last hit, Hits / shots, Injury response, and Get-up attempts in pale inset wells. Temporary injury weakens the struck joint while the controller braces, steps, and attempts to stand as injury fades; Automatic recovery governs autonomous get-up.",
+      "html": "<div class=\"ds-gun-readouts\"><div><span>Last hit</span><strong>No hits</strong></div><div><span>Hits / shots</span><strong>0 / 0</strong></div><div><span>Injury response</span><strong>None</strong></div><div><span>Get-up attempts</span><strong>0</strong></div></div>",
+      "css": ".ds-gun-readouts{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:24px}.ds-gun-readouts>div{display:flex;flex-direction:column;gap:7px;min-width:0}.ds-gun-readouts span{font-size:12px;color:#525b52}.ds-gun-readouts strong{font-size:13px;font-weight:600;background:#d4dcc7;padding:9px 8px;box-shadow:inset 0 2px 4px #354b2433,0 1px 0 #fff;border-radius:3px;min-height:35px}"
     },
     {
       "name": "Paper experiment log",
@@ -634,13 +650,14 @@
   ],
   "narrative": {
     "northStar": "The Physical Test Console",
-    "overview": "The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.\n\nThe viewport leads the experiment. Objects and Character tabs organize the right rail into two test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.",
+    "overview": "The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.\n\nThe viewport leads the experiment. Character, Objects, and Gun tabs organize the right rail into three test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.",
     "keyCharacteristics": [
       "Brushed-aluminum chassis with textured, raised buttons and inset control wells.",
       "A primary simulation viewport framed by a dark physical bezel.",
       "Recessed digital clock, diagnostic readings, and independently scaled chart.",
       "A yellow legal-pad experiment log with paper grain, ruled rows, and a red margin.",
-      "Objects and Character tabs with a mobile quick action that follows the active test tool."
+      "Character, Objects, and Gun tabs with a mobile quick action that follows the active test tool.",
+      "Physics-driven impacts, temporary joint injury, and autonomous get-up attempts with readable text progress."
     ],
     "rules": [
       {
@@ -664,15 +681,17 @@
       "Do preserve native labeled ranges, checkbox semantics, visible focus, pressed states, and live announcements.",
       "Do align event text to the legal pad\u2019s 28px rules and retain its paper margin.",
       "Do keep chart units and both independent ranges visible when the legend wraps.",
-      "Do make the mobile quick action follow Objects or Character, returning to the viewport for visible feedback.",
-      "Do respect reduced motion for decorative transitions; Pause and Step control simulation playback."
+      "Do make the mobile quick action follow Character, Objects, or Gun, returning to the viewport for visible feedback.",
+      "Do respect reduced motion for decorative transitions; Pause and Step control simulation playback.",
+      "Do show injury and recovery through temporary joint tint, labeled readouts, and text state plates; retain the Lucide Source link and omitted runtime badge."
     ],
     "donts": [
       "Don't shrink any functional text below 12px.",
       "Don't replace native controls or semantic tabs with painted imitations.",
       "Don't use textures as the only indication of selection, state, or interactivity.",
       "Don't hide the full body-region selection behind canvas picking alone.",
-      "Don't imply the balance and speed chart share a numerical scale."
+      "Don't imply the balance and speed chart share a numerical scale.",
+      "Don't add circular status markers, blood, or death imagery."
     ]
   }
 }

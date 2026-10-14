@@ -167,6 +167,18 @@ components:
     rounded: "{rounded.tab-well}"
     padding: "4px"
     boxShadow: "inset 0 2px 4px #1e281c55"
+  gun-instrument:
+    rounded: "6px"
+    padding: "18px 9px"
+    backgroundImage: "linear-gradient(#cbd2bed9,#e8eadddd), var(--metal)"
+    boxShadow: "inset 0 2px 5px #28392144, 0 1px 0 #fff"
+  gun-readouts:
+    columns: 2
+    gap: "18px 12px"
+    backgroundColor: "#d4dcc7"
+    rounded: "{rounded.key}"
+    padding: "9px 8px"
+    boxShadow: "inset 0 2px 4px #354b2433, 0 1px 0 #fff"
   legal-pad:
     backgroundColor: "{colors.pad}"
     backgroundImage: "var(--notebook)"
@@ -184,14 +196,15 @@ components:
 
 The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.
 
-The viewport leads the experiment. Objects and Character tabs organize the right rail into two test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.
+The viewport leads the experiment. Character, Objects, and Gun tabs organize the right rail into three test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.
 
 **Key Characteristics:**
 - Brushed-aluminum chassis with textured, raised buttons and inset control wells.
 - A primary simulation viewport framed by a dark physical bezel.
 - Recessed digital clock, diagnostic readings, and independently scaled chart.
 - A yellow legal-pad experiment log with paper grain, ruled rows, and a red margin.
-- Objects and Character tabs with a mobile quick action that follows the active test tool.
+- Character, Objects, and Gun tabs with a mobile quick action that follows the active test tool.
+- Physics-driven impacts, temporary joint injury, and autonomous get-up attempts with readable text progress.
 
 ## Colors & Materials
 
@@ -217,11 +230,11 @@ The clock and log timestamps use `ui-monospace, monospace`; measurements use tab
 
 The centered console remains at most 1680px wide. Desktop pairs a flexible workspace with a 320px right rail; above 1500px the rail is 360px, and at or below 1000px it is 285px. The viewport is `clamp(370px,46vw,560px)` high, 610px above 1500px, and 430px on mobile. Its 9px bezel becomes 7px on mobile. Base workspace padding is 30px 30px 24px 36px with 28px top padding; the rail uses 26px top padding and the base horizontal rhythm.
 
-The rail starts with Objects / Character tabs. Objects is initially active and shows a three-column, six-specimen palette: rubber ball, steel ball, wood crate, barrel, traffic cone, and foam block. Mass, size, launch position, and launch speed lead to Place / drop and Throw at character. A count shows capacity out of 24 objects. Character exposes all 16 joints, impulse magnitude, five push directions, and repeatable presets. Shared controller, environment, and legal-pad log sections follow the selected panel.
+The rail starts with Character / Objects / Gun tabs. Objects is initially active and shows a three-column, six-specimen palette: rubber ball, steel ball, wood crate, barrel, traffic cone, and foam block. Mass, size, launch position, and launch speed lead to Place / drop and Throw at character. A count shows capacity out of 24 objects. Character exposes all 16 joints, impulse magnitude, five push directions, and repeatable presets. Gun exposes the shared 16-joint target selection, Impact strength from 5–95 N·s in 5 N·s steps (30 N·s initially), and Fire at selected region. Shared controller, environment, and legal-pad log sections follow the selected panel.
 
 At or below 720px, workspace and rail stack. The rail becomes a single column with 24px padding, specimen tiles are at least 94px high, and readouts use two columns. Transport controls wrap into a full-width first row; chart scales wrap visibly below the legend. The masthead becomes 65px tall and hides the source link.
 
-The fixed bottom quick-action bar uses the same metal and textured action button, with 72px body clearance. It mirrors the active tab: throw the selected object in Objects, or push the selected body region with the current force in Character. Both actions return the viewport to view for feedback. Controls scrolls to the rail. Scrolling is immediate.
+The fixed bottom quick-action bar uses the same metal and textured action button, with 72px body clearance. It mirrors the active tab: throw the selected object in Objects, push the selected body region with the current force in Character, or fire at that region with the current impact strength in Gun. These actions return the viewport to view for feedback. Controls scrolls to the rail. Scrolling is immediate.
 
 ## Elevation & Depth
 
@@ -231,7 +244,7 @@ Raised aluminum keys use top highlights, lower bevels, and small cast shadows. P
 
 ## Shapes
 
-Keys and directional controls use 5px corners; selects and slider thumbs use 4px corners. The tab well is 7px, the diagnostic panel 8px, the viewport 14px, specimen tiles 6px, and paper 2px. Status and legend dots remain circular. Retain the material-specific corners instead of applying one radius to every surface.
+Keys and directional controls use 5px corners; selects and slider thumbs use 4px corners. The tab well is 7px, the diagnostic panel 8px, the viewport 14px, specimen tiles 6px, and paper 2px. State plates and viewport legends use text without circular status markers; chart keys use short strokes. Retain the material-specific corners instead of applying one radius to every surface.
 
 ## Components
 
@@ -241,15 +254,21 @@ Primary buttons use aluminum grain under olive gradients and multiply/soft-light
 
 ### Tabs and Specimen Palette
 
-Native buttons implement the Objects / Character tablist, `aria-selected`, `aria-controls`, labeled tab panels, and left/right keyboard navigation. The active tab is a raised aluminum key in a recessed track. The six specimen buttons combine shape-specific SVG illustrations and visible names; `aria-pressed` and the depressed selected appearance agree. Their actual 3D specimens distinguish rubber, steel, wood, barrel metal, cone plastic, and foam using rendered material treatment; the aluminum texture is also available in the renderer.
+Native buttons implement the Character / Objects / Gun tablist, `aria-selected`, `aria-controls`, labeled tab panels, and left/right keyboard navigation. The active tab is a raised aluminum key in a recessed track. The six specimen buttons combine shape-specific SVG illustrations and visible names; `aria-pressed` and the depressed selected appearance agree. Their actual 3D specimens distinguish rubber, steel, wood, barrel metal, cone plastic, and foam using rendered material treatment; the aluminum texture is also available in the renderer.
+
+### Gun Tool
+
+The Gun panel keeps the console’s metal and olive controls. A decorative SVG gun sits in a 6px inset aluminum well; Last hit, Hits / shots, Injury response, and Get-up attempts use a two-column grid of pale recessed displays with 12px labels and 13px values. The native target select stays synchronized with Character and viewport joint selection.
+
+With Gun active, a viewport click or tap fires along the view ray; a drag still orbits. The Fire button and F key aim at the selected region. The viewport gains a crosshair cursor and a procedural first-person WebGL gun with brief recoil, muzzle flash, and yellow projectile tracers. Hits add a temporary rust tint to affected joints and links as injury weakens the struck joint and fades. Recovery uses bracing, corrective steps, and autonomous get-up attempts when Automatic recovery is enabled; the text state plate reports preparation and percent upright. Keep this feedback free of blood or death imagery.
 
 ### Native Inputs and Switches
 
-Selects are inset warm light wells with a chevron, 4px corners, and 40px minimum height; playback keeps its compact variant. Ranges retain native interaction while presenting a 6px inset rail and a metal thumb (20×25px in WebKit, 18×23px in Firefox). Visible labels and outputs show current mass, size, speed, impulse, and stiffness. Controller checkbox inputs appear as 34×19px physical switches with 14×15px moving handles; checked state changes both handle position and track color. Debug checkboxes retain ordinary native affordances.
+Selects are inset warm light wells with a chevron, 4px corners, and 40px minimum height; playback keeps its compact variant. Ranges retain native interaction while presenting a 6px inset rail and a metal thumb (20×25px in WebKit, 18×23px in Firefox). Visible labels and outputs show current mass, size, speed, impulse, impact strength, and stiffness. Controller checkbox inputs appear as 34×19px physical switches with 14×15px moving handles; checked state changes both handle position and track color. Debug checkboxes retain ordinary native affordances.
 
 ### Simulation and Recessed Diagnostics
 
-The focusable scene supports pointer orbit, scroll zoom, joint picking, arrow-key orbit, and plus/minus zoom; equals also zooms in. Center view restores the camera. Character state and legends overlay the viewport, and live announcements report state, selection, and applied impulse. Setup and context-loss errors use a visible alert. Pause enables single-frame stepping.
+The focusable scene supports pointer orbit, scroll zoom, joint picking, arrow-key orbit, and plus/minus zoom; equals also zooms in. Center view restores the camera. Character state and legends overlay the viewport, and live announcements report state, selection, and applied impulse. Setup and context-loss errors use a visible alert. Pause enables single-frame stepping. Dropped and thrown objects disturb the character through physical impacts; with Automatic recovery enabled, a fallen character attempts to get up autonomously.
 
 The digital clock sits in a dark green well. Diagnostic values sit in pale inset displays, followed by the dark chart enclosure. The chart shows twelve seconds of balance error and speed with separate scales printed in units; amber and cyan legend marks match the chart lines. Preserve these labels at every breakpoint.
 
@@ -264,7 +283,7 @@ The experiment log is a yellow legal pad with local paper grain, a red vertical 
 - Do preserve native labeled ranges, checkbox semantics, visible focus, pressed states, and live announcements.
 - Do align event text to the legal pad’s 28px rules and retain its paper margin.
 - Do keep chart units and both independent ranges visible when the legend wraps.
-- Do make the mobile quick action follow Objects or Character, returning to the viewport for visible feedback.
+- Do make the mobile quick action follow Character, Objects, or Gun, returning to the viewport for visible feedback.
 - Do respect reduced motion for decorative transitions; Pause and Step control simulation playback.
 
 ### Don't:

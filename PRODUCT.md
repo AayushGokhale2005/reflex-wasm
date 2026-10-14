@@ -14,7 +14,7 @@ A computer graphics student demonstrating and investigating procedural character
 Interactive humanoid physics demonstration: correct small disturbances, step after moderate disturbances, fall after severe disturbances, and recover. User selected a simulation lab with controls and live diagnostics.
 
 ## Capabilities and Constraints
-Deterministic fixed-step C++ simulation, articulated humanoid, floor/environment collision, impulses by body location and direction, center of mass and support diagnostics, reaction state machine, recovery, repeatable scenarios, six spawnable physical objects (rubber ball, steel ball, crate, barrel, cone, foam block), placement/drop/throw controls, mass and size settings, object collisions and replay recording. WebGL visualization. Optional machine learning is out of initial scope. This is an experimental controller, not a recreation of commercial Euphoria.
+Deterministic fixed-step C++ simulation, articulated humanoid, floor/environment collision, impulses by body location and direction, center of mass and support diagnostics, reaction state machine, recovery, repeatable scenarios, six spawnable physical objects (rubber ball, steel ball, crate, barrel, cone, foam block), placement/drop/throw controls, mass and size settings, object collisions, shooting with swept projectile contacts, temporary local injury, motion-dependent bracing, obstruction-aware recovery retries, and replay recording. WebGL visualization. Optional machine learning is out of initial scope. This is an experimental controller, not a recreation of commercial Euphoria.
 
 ## Evidence on Hand
 /Users/aayushgokhale/Downloads/Reflex_Project_Proposal.pdf
