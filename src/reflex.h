@@ -27,6 +27,7 @@ struct Prop {
     float radius,mass,restitution,friction;
     bool contact=false;
 };
+struct Projectile {Vec3 p,previous,velocity;float power=0,age=0;int hit=-1;bool flying=true;};
 struct Telemetry {Vec3 com; float speed=0,balanceError=0,energy=0,poseError=0; int contacts=0;};
 class Simulation {
 public:
@@ -35,12 +36,16 @@ public:
     std::vector<Link> links;
     std::vector<Box> boxes;
     std::vector<Prop> props;
+    std::vector<Projectile> projectiles;
+    std::array<float,Count> injury{};
+    static constexpr int maxProjectiles=64;
     static constexpr int maxProps=24;
     State state=Balanced;
     Telemetry telemetry;
     Vec3 anchor, impactDirection, impactPoint, propPosition, propVelocity;
     float time=0,stateTime=0,lastImpact=0,gain=1,settleTime=0;
-    int environment=0,stepCount=0;
+    int environment=0,stepCount=0,shotCount=0,hitCount=0,lastHit=-1,recoveryAttempts=0;
+    float recoveryProgress=0,disturbance=0;
     bool active=true,autoRecover=true;
     void reset(int scene=0);
     void step();
@@ -49,6 +54,7 @@ public:
     int spawnProp(int kind,Vec3 position,Vec3 velocity,float scale=1,float mass=0);
     void clearProps(){props.clear();}
     void solveProps();
+    bool shoot(Vec3 origin,Vec3 direction,float power);
     float terrainHeight(float x,float z) const;
 private:
     Vec3 footAnchor[2],stepStart,stepEnd;
@@ -64,5 +70,7 @@ private:
     bool propSurface(const Prop& p,Vec3 point,float radius,Vec3& normal,float& depth) const;
     void collideProps();
     void reactToCollision(float magnitude,Vec3 direction,Vec3 point);
+    void chooseRecoverySupport();
+    void advanceProjectiles();
 };
 }

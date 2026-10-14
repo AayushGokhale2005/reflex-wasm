@@ -6,6 +6,7 @@ static float clamp(float x,float lo,float hi){return std::max(lo,std::min(x,hi))
 static Vec3 horizontal(Vec3 v){return {v.x,0,v.z};}
 void Simulation::reset(int scene){
     environment=std::clamp(scene,0,3); time=0; stateTime=0; state=Balanced; lastImpact=0;
+    projectiles.clear();injury.fill(0);shotCount=hitCount=recoveryAttempts=0;lastHit=-1;recoveryProgress=disturbance=0;
     settleTime=0; stepCount=0; stepPhase=1; anchor={}; impactDirection={};
     const Vec3 rest[Count]={{0,1.04f,0},{0,1.43f,0},{0,1.65f,0},{0,1.82f,0},
         {-.25f,1.48f,0},{-.38f,1.17f,0},{-.40f,.88f,.03f},
@@ -56,12 +57,14 @@ void Simulation::measure(){
 void Simulation::impulse(int index,Vec3 direction,float magnitude){
     if(index<0||index>=Count||!std::isfinite(magnitude)||!std::isfinite(direction.length()))return;
     magnitude=clamp(magnitude,0,160);if(magnitude==0||direction.length()<1e-5f)return;
+    disturbance=std::max(disturbance,std::min(1.f,magnitude/65.f));
     direction=direction.normalized();impactDirection=direction;impactPoint=bodies[index].p;lastImpact=magnitude;
     // An impact is shared with the adjoining skeleton; constraints transfer the rest.
     bodies[index].v+=direction*(magnitude*.65f/bodies[index].mass);
     int neighbours=0;for(auto l:links)if(l.a==index||l.b==index)neighbours++;
     for(auto l:links){int n=l.a==index?l.b:(l.b==index?l.a:-1);if(n>=0)bodies[n].v+=direction*(magnitude*.35f/(neighbours*bodies[n].mass));}
-    if(state!=Down&&state!=Recovering){
+    if(state==Recovering){recoveryProgress=std::max(0.f,recoveryProgress-magnitude/200.f);if(magnitude>=65)transition(Falling);}
+    else if(state!=Down){
         if(magnitude>=65||!active)transition(Falling);
         else if(magnitude>=23)transition(Stumbling);
         else transition(Reacting);
@@ -69,19 +72,38 @@ void Simulation::impulse(int index,Vec3 direction,float magnitude){
 }
 void Simulation::recover(){
     if(state!=Down&&state!=Falling)return;
-    anchor=horizontal(bodies[Pelvis].p);
-    // Recovery targets start at the grounded pelvis location, never reset the bodies.
-    footAnchor[0]=anchor+bodies[LFoot].rest;footAnchor[1]=anchor+bodies[RFoot].rest;
+    chooseRecoverySupport();
+    recoveryProgress=0;recoveryAttempts++;
     stepPhase=1;transition(Recovering);
+}
+void Simulation::chooseRecoverySupport(){
+    Vec3 origin=horizontal(bodies[Pelvis].p),best=origin;float bestCost=1e9f;
+    for(int ring=0;ring<4;ring++)for(int direction=0;direction<(ring?8:1);direction++){
+        float angle=direction*3.14159265f/4;Vec3 candidate=origin+Vec3{std::cos(angle),0,std::sin(angle)}*(ring*.38f);
+        candidate.x=clamp(candidate.x,-3.1f,3.1f);candidate.z=clamp(candidate.z,-3.1f,3.1f);
+        float floor=terrainHeight(candidate.x,candidate.z),cost=(candidate-origin).length()*.8f;
+        for(int node:{Pelvis,Chest,Head,LFoot,RFoot})for(float height:{.35f,.65f,1.f}){
+            Vec3 point=candidate+bodies[node].rest;point.y=floor+.1f+(point.y-.1f)*height;
+            for(auto p:props){Vec3 normal;float depth;if(propSurface(p,point,bodies[node].radius+.06f,normal,depth))cost+=5+depth*15;}
+            for(auto box:boxes){Vec3 d=point-box.center;if(std::abs(d.x)<box.half.x+.18f&&std::abs(d.y)<box.half.y+.18f&&std::abs(d.z)<box.half.z+.18f)cost+=8;}
+        }
+        if(cost<bestCost){bestCost=cost;best=candidate;}
+    }
+    anchor=best;footAnchor[0]=anchor+bodies[LFoot].rest;footAnchor[1]=anchor+bodies[RFoot].rest;
 }
 void Simulation::controller(){
     if(!active||state==Falling||state==Down)return;
     float strength=state==Stumbling?.48f:1.f;
-    if(state==Recovering) strength=.15f+.85f*clamp(stateTime/2.0f,0,1);
+    if(state==Recovering) strength=.3f+.7f*recoveryProgress;
     Vec3 comVel={};float mass=0;
     for(auto b:bodies){comVel+=b.v*b.mass;mass+=b.mass;}comVel=comVel/mass;
-    if(state==Stumbling&&stepPhase>=1 && stateTime<2.5f){
+    if((state==Stumbling||(state==Reacting&&telemetry.balanceError>.035f))&&stepPhase>=1){
         Vec3 desired=horizontal(telemetry.com)+horizontal(comVel)*.25f;
+        // Step out from underneath a load resting on the upper body.
+        for(auto p:props)if(p.mass>6&&p.p.y>bodies[Chest].p.y+.08f){
+            Vec3 away=horizontal(telemetry.com-p.p);
+            if(away.length()<p.radius+.25f){if(away.length()<.04f)away={0,0,1};desired+=away.normalized()*.26f;}
+        }
         Vec3 delta=desired-horizontal((footAnchor[0]+footAnchor[1])*.5f);
         if(delta.length()>.035f){
             steppingFoot=stepCount%2;stepStart=footAnchor[steppingFoot];
@@ -97,17 +119,33 @@ void Simulation::controller(){
     }
     anchor=horizontal((footAnchor[0]+footAnchor[1])*.5f)-horizontal((bodies[LFoot].rest+bodies[RFoot].rest)*.5f);
     float floor=terrainHeight(anchor.x,anchor.z);
-    float lean=state==Reacting?std::exp(-stateTime*3)*std::min(lastImpact*.006f,.12f):0;
+    // Capture-point correction follows measured motion, rather than a replayed lean.
+    Vec3 correction=horizontal(telemetry.com)-(footAnchor[0]+footAnchor[1])*.5f;
+    correction.y=0;correction+=horizontal(comVel)*.16f;
+    if(correction.length()>.22f)correction=correction.normalized()*.22f;
+    float compression=std::max(0.f,-impactDirection.y)*disturbance*.19f;
+    if(state==Recovering){
+        float pose=telemetry.poseError;
+        float rate=.36f*clamp(1-pose*.6f,.25f,1.f)*clamp(1-telemetry.speed*.12f,.25f,1.f);
+        recoveryProgress=clamp(recoveryProgress+dt*rate,0,1);
+    }
     for(int i=0;i<Count;i++){
         auto &b=bodies[i];Vec3 target=b.rest+anchor;target.y+=floor;
-        target+=impactDirection*(lean*std::max(0.f,b.rest.y-.5f));
+        if(state!=Recovering){
+            target+=correction*(-std::max(0.f,b.rest.y-.35f)*.5f);
+            if(i!=LFoot&&i!=RFoot)target.y-=compression*std::min(1.f,b.rest.y);
+            if((i==LHand||i==RHand)&&disturbance>.08f){
+                target.y+=disturbance*.35f;target+=impactDirection*(-disturbance*.15f);
+            }
+        }
         if(i==LFoot||i==RFoot){target=footAnchor[i==LFoot?0:1];target.y+=terrainHeight(target.x,target.z);}
         if(state==Recovering){
             // Crouch then extend. Physical servos lift the body; no pose teleport.
-            float height=.25f+.75f*clamp(stateTime/2.f,0,1);
-            if(i!=LFoot&&i!=RFoot)target.y=floor+.1f+(b.rest.y-.1f)*height;
+            float height=.30f+.70f*recoveryProgress;
+            if(i==LHand||i==RHand){target.x=anchor.x+(i==LHand?-.32f:.32f);target.z=anchor.z+.22f*(1-recoveryProgress);target.y=floor+.1f+(b.rest.y-.1f)*recoveryProgress;}
+            if(i!=LFoot&&i!=RFoot&&i!=LHand&&i!=RHand)target.y=floor+.1f+(b.rest.y-.1f)*height;
         }
-        const float kp=(i==LFoot||i==RFoot?260.f:(i==Pelvis||i==Chest?140.f:75.f))*gain*strength;
+        const float kp=(i==LFoot||i==RFoot?260.f:(i==Pelvis||i==Chest?140.f:75.f))*gain*strength*(1-injury[i]*.38f);
         const float kd=2*std::sqrt(kp)*.85f;
         Vec3 acceleration=(target-b.p)*kp-b.v*kd;
         acceleration.y+=9.81f*strength;
@@ -218,13 +256,22 @@ void Simulation::collideProps(){
 }
 void Simulation::reactToCollision(float magnitude,Vec3 direction,Vec3 point){
     impactDirection=direction;impactPoint=point;lastImpact=magnitude;
-    if(state==Down||state==Recovering||state==Falling)return;
+    disturbance=std::max(disturbance,std::min(1.f,magnitude/65.f));
+    if(state==Recovering){
+        recoveryProgress=std::max(0.f,recoveryProgress-magnitude/230.f);
+        if(magnitude>35){chooseRecoverySupport();if(magnitude>75)transition(Falling);}
+        return;
+    }
+    if(state==Down||state==Falling)return;
     if(magnitude>=65)transition(Falling);
     else if(magnitude>=23)transition(Stumbling);
     else if(state==Balanced)transition(Reacting);
 }
 void Simulation::step(){
     time+=dt;stateTime+=dt;
+    disturbance=std::max(0.f,disturbance-dt*.55f);
+    for(auto &h:injury)h=std::max(0.f,h-dt*.16f);
+    advanceProjectiles();
     measure();
     if(!active&&state!=Down)transition(Falling);
     controller();
@@ -286,6 +333,9 @@ void Simulation::step(){
         float j=std::max(0.f,(desired-actual)/inv);
         b.v+=c.normal*(j/b.mass);p.v+=c.normal*(-j/p.mass);
         float transferred=std::max(0.f,-c.incoming)*(1+p.restitution)/inv;
+        // Downward loading is carried by the whole skeleton, not only the small head particle.
+        float downwardMomentum=std::max(0.f,-c.normal.y)*p.mass*std::max(0.f,-c.incoming);
+        transferred=std::max(transferred,downwardMomentum*.85f);
         if(transferred>strongest){strongest=transferred;collisionDirection=c.normal;collisionPoint=b.p;}
     }
     if(strongest>3)reactToCollision(strongest,collisionDirection,collisionPoint);
@@ -298,11 +348,13 @@ void Simulation::step(){
         else if(state==Stumbling&&stateTime>1.4f&&telemetry.speed<.35f&&telemetry.balanceError<.12f)transition(Balanced);
     }else if(state==Falling){
         if(telemetry.energy<4&&bodies[Pelvis].p.y<.5f)settleTime+=dt;else settleTime=0;
-        if(settleTime>.6f)transition(Down);
-    }else if(state==Down){if(autoRecover&&active&&stateTime>1.3f)recover();}
+        if(settleTime>.35f)transition(Down);
+    }else if(state==Down){if(autoRecover&&active&&stateTime>.65f)recover();}
     else if(state==Recovering){
-        if(stateTime>2.5f&&bodies[Pelvis].p.y>.85f&&telemetry.speed<.4f)transition(Balanced);
-        if(stateTime>7)transition(Down);
+        if(recoveryProgress>.92f&&bodies[Pelvis].p.y>terrainHeight(anchor.x,anchor.z)+.85f&&telemetry.speed<.45f)transition(Balanced);
+        // If pinned or knocked off the support plan, find another foothold and keep trying.
+        if(stateTime>6&&telemetry.poseError>.3f){chooseRecoverySupport();recoveryProgress=std::min(recoveryProgress,.45f);stateTime=0;recoveryAttempts++;}
+        if(stateTime>9&&bodies[Pelvis].p.y<.5f)transition(Down);
     }
 }
 }

@@ -40,5 +40,21 @@ int main(){
     require(capacity.spawnProp(0,{},{})==-1,"object pool capacity enforced");capacity.clearProps();require(capacity.props.empty(),"clear objects");
     Simulation pa,pb;pa.reset();pb.reset();for(auto sim:{&pa,&pb}){sim->spawnProp(Crate,{0,1.4f,1.8f},{0,0,-8});sim->spawnProp(SteelBall,{-2,2,0},{4,0,0});}
     for(int i=0;i<600;i++){pa.step();pb.step();for(int j=0;j<Count;j++)require((pa.bodies[j].p-pb.bodies[j].p).length()==0,"object input replay deterministic");for(size_t j=0;j<pa.props.size();j++)require((pa.props[j].p-pb.props[j].p).length()==0,"object trajectories deterministic");}
+    // Heavy overhead impacts must produce a physical fall and a get-up attempt around the load.
+    Simulation dropped;dropped.reset();dropped.spawnProp(Crate,{0,3.3f,0},{},1,20);bool fell=false,gettingUp=false;
+    for(int i=0;i<2400;i++){dropped.step();fell|=dropped.state==Falling;gettingUp|=dropped.state==Recovering;valid(dropped);}
+    require(fell&&gettingUp&&dropped.recoveryAttempts>0,"heavy drop triggers fall and autonomous get-up");
+    require(dropped.state==Balanced,"character gets up with dropped object still present");
+    for(float power:{15.f,38.f,90.f}){
+        Simulation shot;shot.reset();require(shot.shoot({0,1.43f,3},{0,0,-1},power),"fire projectile");
+        advance(shot,12);require(shot.hitCount==1&&shot.lastHit>=0,"swept projectile reaches character");require(shot.injury[shot.lastHit]>0,"struck joint is hurt");
+        advance(shot,1440);require(shot.state==Balanced,"shot reaction recovers balance");require(shot.projectiles.empty(),"projectile expires");valid(shot);
+    }
+    Simulation blocked;blocked.reset(1);blocked.clearProps();blocked.shoot({0,1.43f,-3},{0,0,1},90);advance(blocked,60);require(blocked.hitCount==0,"wall blocks gunshots");
+    Simulation miss;miss.reset();miss.shoot({2,2,3},{0,0,1},38);advance(miss,360);require(miss.hitCount==0&&miss.state==Balanced&&miss.projectiles.empty(),"miss has no injury and expires");
+    Simulation interrupted;interrupted.reset();interrupted.impulse(Chest,{0,0,-1},90);int ticks=0;while(interrupted.state!=Recovering&&ticks++<1200)interrupted.step();require(interrupted.state==Recovering,"get-up begins before interruption");
+    interrupted.impulse(Chest,{1,0,0},90);require(interrupted.state==Falling,"severe new hit interrupts get-up physically");advance(interrupted,1800);require(interrupted.recoveryAttempts>=2&&interrupted.state==Balanced,"interrupted character tries again and stands");
+    Simulation sa,sb;sa.reset();sb.reset();for(auto sim:{&sa,&sb})sim->shoot({0,1.43f,3},{0,0,-1},38);
+    for(int i=0;i<600;i++){sa.step();sb.step();for(int j=0;j<Count;j++)require((sa.bodies[j].p-sb.bodies[j].p).length()==0&&sa.injury[j]==sb.injury[j],"shots and injury replay deterministically");}
     std::cout<<"PASS: stability, contact, weak/medium/severe impacts, recovery, passive ragdoll, 60 environment stress cases, deterministic replay, six prop shapes, projectile reactions, restitution, capacity\n";
 }
