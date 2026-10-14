@@ -7,16 +7,31 @@
 #define API
 #endif
 static reflex::Simulation sim;
+static std::array<reflex::Simulation,3> companions;
+static int population=1;
+static float others[3*reflex::Count*7];
+static void contacts(reflex::Simulation &a,reflex::Simulation &b){
+ for(auto &p:a.bodies)for(auto &q:b.bodies){auto d=q.p-p.p;float n=d.length(),r=p.radius+q.radius;if(n>=r||n<1e-6f)continue;auto normal=d/n;float inv=1/p.mass+1/q.mass;auto correction=normal*((r-n)/inv);p.p+=correction*(-1/p.mass);q.p+=correction/q.mass;
+ float speed=(p.v-q.v).dot(normal);if(speed>0){float j=speed*1.1f/inv;p.v+=normal*(-j/p.mass);q.v+=normal*(j/q.mass);if(j>2){a.impulse(reflex::Chest,normal*-1,std::min(50.f,j));b.impulse(reflex::Chest,normal,std::min(50.f,j));}}
+ }
+}
 static float frame[reflex::Count*7];
 static float stats[32];
 static float projectileFrame[reflex::Simulation::maxProjectiles*12];
 static float hurtFrame[reflex::Count];
 static float propFrame[reflex::Simulation::maxProps*12];
 extern "C" {
-API void reflex_reset(int scene){sim.reset(scene);}
-API void reflex_step(){sim.step();}
+API void reflex_reset(int scene){sim.reset(scene);for(int i=0;i<3;i++){companions[i].reset(scene);companions[i].offset({0,0,-(i+1)*.72f});}}
+API void reflex_population(int count){population=std::clamp(count,1,4);}
+API int reflex_population_count(){return population;}
+API void reflex_lab(int personality,float gravity,int protective,int persistent){for(auto *s:{&sim,&companions[0],&companions[1],&companions[2]}){s->personality=std::clamp(personality,0,3);s->gravity=std::clamp(gravity,1.f,20.f);s->protective=protective!=0;s->persistent=persistent!=0;}}
+API void reflex_heal(){sim.injury.fill(0);for(auto &s:companions)s.injury.fill(0);}
+API void reflex_grab(int joint,float x,float y,float z){sim.grab(joint,{x,y,z});}
+API void reflex_release(){sim.release();}
+API float* reflex_others(){for(int j=0;j<population-1;j++)for(int i=0;i<reflex::Count;i++){auto b=companions[j].bodies[i];int k=j*112+i*7;others[k]=b.p.x;others[k+1]=b.p.y;others[k+2]=b.p.z;others[k+3]=b.radius;others[k+4]=b.v.x;others[k+5]=b.v.y;others[k+6]=b.v.z;}return others;}
+API void reflex_step(){sim.step();for(int i=0;i<population-1;i++)companions[i].step();for(int i=0;i<population;i++)for(int j=i+1;j<population;j++)contacts(i==0?sim:companions[i-1],j==0?sim:companions[j-1]);}
 API void reflex_impulse(int body,float x,float y,float z,float magnitude){sim.impulse(body,{x,y,z},magnitude);}
-API void reflex_config(float gain,int active,int recovery){sim.gain=std::fmax(.1f,std::fmin(gain,2.f));sim.active=active!=0;sim.autoRecover=recovery!=0;}
+API void reflex_config(float gain,int active,int recovery){sim.gain=std::fmax(.1f,std::fmin(gain,2.f));sim.active=active!=0;sim.autoRecover=recovery!=0;for(auto &s:companions){s.gain=sim.gain;s.active=sim.active;s.autoRecover=sim.autoRecover;}}
 API int reflex_spawn(int kind,float x,float y,float z,float vx,float vy,float vz,float scale,float mass){return sim.spawnProp(kind,{x,y,z},{vx,vy,vz},scale,mass);}
 API void reflex_clear_props(){sim.clearProps();}
 API int reflex_prop_count(){return static_cast<int>(sim.props.size());}

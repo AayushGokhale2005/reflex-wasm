@@ -5,9 +5,9 @@ namespace reflex {
 static float clamp(float x,float lo,float hi){return std::max(lo,std::min(x,hi));}
 static Vec3 horizontal(Vec3 v){return {v.x,0,v.z};}
 void Simulation::reset(int scene){
-    environment=std::clamp(scene,0,3); time=0; stateTime=0; state=Balanced; lastImpact=0;
+    environment=std::clamp(scene,0,7); time=0; stateTime=0; state=Balanced; lastImpact=0;
     projectiles.clear();injury.fill(0);shotCount=hitCount=recoveryAttempts=0;lastHit=-1;recoveryProgress=disturbance=0;
-    settleTime=0; stepCount=0; stepPhase=1; anchor={}; impactDirection={};
+    grabbed=-1;settleTime=0; stepCount=0; stepPhase=1; anchor={}; impactDirection={};
     const Vec3 rest[Count]={{0,1.04f,0},{0,1.43f,0},{0,1.65f,0},{0,1.82f,0},
         {-.25f,1.48f,0},{-.38f,1.17f,0},{-.40f,.88f,.03f},
         {.25f,1.48f,0},{.38f,1.17f,0},{.40f,.88f,.03f},
@@ -15,6 +15,7 @@ void Simulation::reset(int scene){
         {.14f,1.02f,0},{.16f,.56f,.035f},{.18f,.10f,.04f}};
     const float masses[Count]={12,18,2,5,2,2,1,2,2,1,4,6,2,4,6,2};
     for(int i=0;i<Count;i++) bodies[i]={rest[i],{},rest[i],masses[i],i==Head?.14f:(i==Pelvis||i==Chest?.16f:.075f),false};
+    if(environment>=4&&environment!=5)for(auto &b:bodies)b.p.y+=terrainHeight(b.p.x,b.p.z);
     bodies[LFoot].radius=bodies[RFoot].radius=.1f;
     bodies[LFoot].contact=bodies[RFoot].contact=true;
     links.clear();
@@ -34,6 +35,9 @@ void Simulation::reset(int scene){
 }
 float Simulation::terrainHeight(float x,float z) const {
     if(environment==2 && x> .85f && x<2.85f && std::abs(z)<.9f) return (x-.85f)*.3f;
+    if(environment==4)return .5f+std::sin(time*.9f)*.12f*x;
+    if(environment==6)return .18f+std::sin(time*4.f)*.055f;
+    if(environment==7)return .5f+std::sin(time*1.4f)*.10f*z;
     return 0;
 }
 void Simulation::transition(State next){if(state!=next){state=next;stateTime=0;settleTime=0;}}
@@ -91,14 +95,26 @@ void Simulation::chooseRecoverySupport(){
     }
     anchor=best;footAnchor[0]=anchor+bodies[LFoot].rest;footAnchor[1]=anchor+bodies[RFoot].rest;
 }
+void Simulation::offset(Vec3 delta){for(auto &b:bodies)b.p+=delta;for(auto &f:footAnchor)f+=delta;anchor+=delta;measure();}
+void Simulation::grab(int joint,Vec3 target){if(joint<0||joint>=Count||!std::isfinite(target.length()))return;grabbed=joint;grabTarget={clamp(target.x,-3.4f,3.4f),clamp(target.y,.05f,4.f),clamp(target.z,-3.4f,3.4f)};}
 void Simulation::controller(){
-    if(!active||state==Falling||state==Down)return;
+    if(!active||state==Down)return;
+    if(state==Falling){
+        if(protective){
+            Vec3 velocity=bodies[Head].v;Vec3 ahead=horizontal(velocity)*.12f;
+            for(int hand:{LHand,RHand}){Vec3 target=bodies[Chest].p+ahead+Vec3{hand==LHand?-.28f:.28f,-.20f,.22f};
+                if(bodies[Head].p.y<.65f)target=bodies[Head].p+Vec3{hand==LHand?-.18f:.18f,.08f,.15f};
+                Vec3 a=(target-bodies[hand].p)*55-bodies[hand].v*5;if(a.length()>40)a=a.normalized()*40;bodies[hand].v+=a*dt;
+            }
+            for(int knee:{LKnee,RKnee})bodies[knee].v+=(bodies[Pelvis].p+Vec3{knee==LKnee?-.17f:.17f,-.25f,.18f}-bodies[knee].p)*(dt*8);
+        }return;
+    }
     float strength=state==Stumbling?.48f:1.f;
     if(state==Recovering) strength=.3f+.7f*recoveryProgress;
     Vec3 comVel={};float mass=0;
     for(auto b:bodies){comVel+=b.v*b.mass;mass+=b.mass;}comVel=comVel/mass;
     if((state==Stumbling||(state==Reacting&&telemetry.balanceError>.035f))&&stepPhase>=1){
-        Vec3 desired=horizontal(telemetry.com)+horizontal(comVel)*.25f;
+        Vec3 desired=horizontal(telemetry.com)+horizontal(comVel)*(personality==1?.38f:personality==0?.25f:.18f);
         // Step out from underneath a load resting on the upper body.
         for(auto p:props)if(p.mass>6&&p.p.y>bodies[Chest].p.y+.08f){
             Vec3 away=horizontal(telemetry.com-p.p);
@@ -106,16 +122,16 @@ void Simulation::controller(){
         }
         Vec3 delta=desired-horizontal((footAnchor[0]+footAnchor[1])*.5f);
         if(delta.length()>.035f){
-            steppingFoot=stepCount%2;stepStart=footAnchor[steppingFoot];
+            steppingFoot=stepCount%2;if(persistent){float left=std::max({injury[LHip],injury[LKnee],injury[LFoot]}),right=std::max({injury[RHip],injury[RKnee],injury[RFoot]});if(std::abs(left-right)>.2f)steppingFoot=left>right?0:1;}stepStart=footAnchor[steppingFoot];
             stepEnd=stepStart+delta.normalized()*std::min(.42f,delta.length()+.06f);
             stepPhase=0;stepCount++;
         }
     }
     if(stepPhase<1){
-        stepPhase=std::min(1.f,stepPhase+dt/.30f);
+        stepPhase=std::min(1.f,stepPhase+dt/((personality==1?.22f:personality==3?.46f:.30f)*(1+injury[steppingFoot==0?LKnee:RKnee]*.65f)));
         float s=stepPhase*stepPhase*(3-2*stepPhase);
         footAnchor[steppingFoot]=stepStart*(1-s)+stepEnd*s;
-        footAnchor[steppingFoot].y=.1f+std::sin(stepPhase*3.14159265f)*.14f;
+        footAnchor[steppingFoot].y=.1f+std::sin(stepPhase*3.14159265f)*.14f*(1-injury[steppingFoot==0?LKnee:RKnee]*.45f);
     }
     anchor=horizontal((footAnchor[0]+footAnchor[1])*.5f)-horizontal((bodies[LFoot].rest+bodies[RFoot].rest)*.5f);
     float floor=terrainHeight(anchor.x,anchor.z);
@@ -142,13 +158,15 @@ void Simulation::controller(){
         if(state==Recovering){
             // Crouch then extend. Physical servos lift the body; no pose teleport.
             float height=.30f+.70f*recoveryProgress;
-            if(i==LHand||i==RHand){target.x=anchor.x+(i==LHand?-.32f:.32f);target.z=anchor.z+.22f*(1-recoveryProgress);target.y=floor+.1f+(b.rest.y-.1f)*recoveryProgress;}
+            if(i==LHand||i==RHand){target.x=anchor.x+(i==LHand?-.32f:.32f);target.z=anchor.z+.22f*(1-recoveryProgress);target.y=floor+.1f+(b.rest.y-.1f)*recoveryProgress;if(persistent&&injury[i]>.3f){target.y+=.25f*(1-recoveryProgress);target.x=anchor.x+(i==LHand?-.2f:.2f);}}
             if(i!=LFoot&&i!=RFoot&&i!=LHand&&i!=RHand)target.y=floor+.1f+(b.rest.y-.1f)*height;
         }
-        const float kp=(i==LFoot||i==RFoot?260.f:(i==Pelvis||i==Chest?140.f:75.f))*gain*strength*(1-injury[i]*.38f);
+        if(persistent){float leg=std::max({injury[LHip],injury[LKnee],injury[LFoot],injury[RHip],injury[RKnee],injury[RFoot]});if(i==Pelvis||i==Chest)target.x+=(injury[LKnee]-injury[RKnee])*.12f;if(i==LKnee||i==RKnee)target.y-=injury[i]*.09f;strength*=i==Pelvis?1-leg*.06f:1;}
+        const float temperament=personality==0?1.f:personality==1?1.3f:personality==2?1.65f:.62f;
+        const float kp=(i==LFoot||i==RFoot?260.f:(i==Pelvis||i==Chest?140.f:75.f))*gain*strength*temperament*(1-injury[i]*.55f);
         const float kd=2*std::sqrt(kp)*.85f;
         Vec3 acceleration=(target-b.p)*kp-b.v*kd;
-        acceleration.y+=9.81f*strength;
+        acceleration.y+=gravity*strength;
         float limit=state==Recovering?65:95;if(acceleration.length()>limit)acceleration=acceleration.normalized()*limit;
         b.v+=acceleration*dt;
     }
@@ -270,19 +288,22 @@ void Simulation::reactToCollision(float magnitude,Vec3 direction,Vec3 point){
 void Simulation::step(){
     time+=dt;stateTime+=dt;
     disturbance=std::max(0.f,disturbance-dt*.55f);
-    for(auto &h:injury)h=std::max(0.f,h-dt*.16f);
+    for(auto &h:injury)h=std::max(0.f,h-dt*(persistent?0.f:.16f));
     advanceProjectiles();
     measure();
     if(!active&&state!=Down)transition(Falling);
     controller();
+    if(grabbed>=0){auto &b=bodies[grabbed];Vec3 a=(grabTarget-b.p)*180-b.v*18;if(a.length()>120)a=a.normalized()*120;b.v+=a*dt;if((grabTarget-b.p).length()>.3f&&state==Balanced)transition(Stumbling);}
+    if(environment==4||environment==6||environment==7){for(auto &b:bodies)if(b.contact){float previous=environment==4?.5f+std::sin((time-dt)*.9f)*.12f*b.p.x:environment==6?.18f+std::sin((time-dt)*4.f)*.055f:.5f+std::sin((time-dt)*1.4f)*.10f*b.p.z;b.p.y+=terrainHeight(b.p.x,b.p.z)-previous;}}
+
     std::array<Vec3,Count> old;
     for(int i=0;i<Count;i++){
         auto &b=bodies[i];old[i]=b.p;b.contact=false;
-        b.v.y-=9.81f*dt;b.v=b.v*.9985f;b.p+=b.v*dt;
+        b.v.y-=gravity*dt;b.v=b.v*.9985f;b.p+=b.v*dt;
     }
     propContacts.clear();
     std::vector<Vec3> oldProps;
-    for(auto &p:props){oldProps.push_back(p.p);p.contact=false;p.v.y-=9.81f*dt;p.v=p.v*.999f;p.p+=p.v*dt;}
+    for(auto &p:props){oldProps.push_back(p.p);p.contact=false;p.v.y-=gravity*dt;p.v=p.v*.999f;p.p+=p.v*dt;}
     for(int iteration=0;iteration<14;iteration++){
         for(auto l:links)solveDistance(l.a,l.b,l.length,1);
         // Torso cross-braces preserve a rigid chest/pelvis frame.
@@ -311,7 +332,7 @@ void Simulation::step(){
         auto &b=bodies[i];b.v=(b.p-old[i])/dt;
         if(b.p.y<=terrainHeight(b.p.x,b.p.z)+b.radius+.004f)b.contact=true;
         for(auto box:boxes)if(std::abs(b.p.x-box.center.x)<box.half.x+b.radius && std::abs(b.p.z-box.center.z)<box.half.z+b.radius && std::abs(b.p.y-(box.center.y+box.half.y+b.radius))<.004f)b.contact=true;
-        if(b.contact){b.v.x*=.83f;b.v.z*=.83f;b.v.y=std::max(0.f,b.v.y)*.1f;}
+        if(b.contact){b.v.x*=environment==5?.995f:.83f;b.v.z*=environment==5?.995f:.83f;b.v.y=std::max(0.f,b.v.y)*.1f;}
     }
     for(size_t i=0;i<props.size();i++){
         auto &p=props[i];Vec3 integrated=p.v;p.v=(p.p-oldProps[i])/dt;

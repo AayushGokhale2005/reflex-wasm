@@ -46,7 +46,13 @@ public:
     float time=0,stateTime=0,lastImpact=0,gain=1,settleTime=0;
     int environment=0,stepCount=0,shotCount=0,hitCount=0,lastHit=-1,recoveryAttempts=0;
     float recoveryProgress=0,disturbance=0;
-    bool active=true,autoRecover=true;
+    bool active=true,autoRecover=true,protective=true,persistent=false;
+    int personality=0,grabbed=-1;
+    float gravity=9.81f;
+    Vec3 grabTarget;
+    void offset(Vec3 delta);
+    void grab(int joint,Vec3 target);
+    void release(){grabbed=-1;}
     void reset(int scene=0);
     void step();
     void impulse(int body,Vec3 direction,float magnitude);
