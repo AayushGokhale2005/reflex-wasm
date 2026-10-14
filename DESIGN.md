@@ -246,6 +246,8 @@ Raised aluminum keys use top highlights, lower bevels, and small cast shadows. P
 
 Keys and directional controls use 5px corners; selects and slider thumbs use 4px corners. The tab well is 7px, the diagnostic panel 8px, the viewport 14px, specimen tiles 6px, and paper 2px. State plates and viewport legends use text without circular status markers; chart keys use short strokes. Retain the material-specific corners instead of applying one radius to every surface.
 
+The viewport character is an articulated crash-test mannequin, with a matte warm-polymer shell, dark rubber seals, metal hinge pins, sculpted head/face, tapered limb silhouettes, modeled fingers, and boots. The torso surface follows the pelvis, chest, and neck together; head and boots track their local joint frames. Selection and injury tint the relevant surfaces. Skeleton mode draws its bone lines over the shell for inspection. These are reproducible WebGL meshes, not external assets or animation clips.
+
 ## Components
 
 ### Textured Buttons

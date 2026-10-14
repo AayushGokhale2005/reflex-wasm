@@ -1,3 +1,4 @@
+import {characterMeshes,drawCharacter} from './character.js';
 // Dependency-free WebGL renderer. Physics arrives only through Wasm buffers.
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s);
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -43,11 +44,12 @@ export class Renderer {
   this.program=gl.createProgram();gl.attachShader(this.program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(this.program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(this.program);if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(this.program));gl.useProgram(this.program);
   this.loc={};for(let x of ['model','vp','color','grid','material','eye','metal','normalMatrix'])this.loc[x]=gl.getUniformLocation(this.program,x);
   this.pos=gl.getAttribLocation(this.program,'position');this.normal=gl.getAttribLocation(this.program,'normal');gl.enableVertexAttribArray(this.pos);gl.enableVertexAttribArray(this.normal);
-  this.meshes={};for(let [name,data] of Object.entries({sphere:sphere(),cylinder:cylinder(),cube:cube(),drum:solidCylinder(),cone:solidCylinder(0,1),coneBand:solidCylinder(.46,.70)})){let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);this.meshes[name]={buffer,count:data.length/6};}
+  this.meshes={};for(let [name,data] of Object.entries({sphere:sphere(),cylinder:cylinder(),cube:cube(),drum:solidCylinder(),cone:solidCylinder(0,1),coneBand:solidCylinder(.46,.70),...characterMeshes})){let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);this.meshes[name]={buffer,count:data.length/6};}
   this.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([195,195,183,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const image=new Image();image.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);};image.src='assets/brushed-aluminum.webp';
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);this.yaw=.48;this.pitch=.30;this.distance=4.8;this.target=[0,.87,0];
  }
+ updateMesh(name,data){const gl=this.gl,mesh=this.meshes[name],vertices=new Float32Array(data);gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);if(mesh.count!==data.length/6){gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.DYNAMIC_DRAW);mesh.count=data.length/6;}else gl.bufferSubData(gl.ARRAY_BUFFER,0,vertices);}
  draw(mesh,m,color,grid=0,material=0){let gl=this.gl,x=this.meshes[mesh];gl.bindBuffer(gl.ARRAY_BUFFER,x.buffer);gl.vertexAttribPointer(this.pos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(this.normal,3,gl.FLOAT,false,24,12);gl.uniformMatrix4fv(this.loc.model,false,m);gl.uniform4fv(this.loc.color,color);gl.uniform1f(this.loc.grid,grid);gl.uniform1f(this.loc.material,material);let nm=[];for(let c=0;c<3;c++){const d=m[c*4]**2+m[c*4+1]**2+m[c*4+2]**2||1;nm.push(m[c*4]/d,m[c*4+1]/d,m[c*4+2]/d);}gl.uniformMatrix3fv(this.loc.normalMatrix,false,nm);gl.drawArrays(gl.TRIANGLES,0,x.count);}
  ball(p,r,c,material=0){this.draw('sphere',model(p,[r,r,r]),c,0,material);}
  line(a,b,r,c,flat=false){let d=sub(b,a),length=Math.hypot(...d);if(length<1e-5)return;let y=norm(d),x=norm(cross(Math.abs(y[1])>.95?[1,0,0]:[0,1,0],y)),z=cross(x,y);let p=mul(add(a,b),.5);let matrix=new Float32Array([...mul(x,r),0,...mul(y,length),0,...mul(z,r),0,...p,1]);if(flat)for(let i of [1,5,9])matrix[i]*=.04;this.draw('cylinder',matrix,c);}
@@ -91,15 +93,9 @@ export class Renderer {
   // Contact shadows: transparent flattened geometry, no texture dependencies.
   gl.depthMask(false);for(let i=0;i<16;i++){let b=p(i);this.draw('sphere',model([b[0],.006,b[2]],[.16+b[1]*.08,.001,.16+b[1]*.08]),[.22,.29,.22,.045]);}gl.depthMask(true);
   if(options.support){let l=p(12),r=p(15);l[1]=r[1]=.012;let col=[.47,.62,.24,.35];gl.depthMask(false);if(stats[15]&&stats[16])this.line(l,r,.14,col,true);for(let [point,contact] of [[l,stats[15]],[r,stats[16]]])if(contact)this.draw('sphere',model(point,[.14,.009,.14]),col);gl.depthMask(true);}
-  let body=[.42,.50,.36,1],joint=[.29,.34,.26,1];
-  const wounded=(color,amount)=>color.map((v,i)=>i===3?v:v*(1-amount*.6)+[.57,.24,.14][i]*amount*.6);
-  for(let [a,b,r] of LINKS)this.line(p(a),p(b),r,wounded(body,Math.max(options.injury[a]||0,options.injury[b]||0)));
-  for(let i=0;i<16;i++){let r=frame[i*7+3];this.ball(p(i),r,wounded(i===options.selected?[.79,.50,.20,1]:joint,options.injury[i]||0));}
-  // A small face marker establishes character orientation (+Z).
-  let forward=norm(cross(sub(p(7),p(4)),sub(p(1),p(0))));let face=add(p(3),mul(forward,.135));this.ball(face,.037,[.16,.22,.17,1]);
-  for(let i of [12,15])this.draw('cube',model(add(p(i),[0,-.025,.045]),[.105,.075,.16]),body);
+  drawCharacter(this,frame,options);
   if(options.com){let com=Array.from(stats.slice(2,5)),ground=[com[0],.02,com[2]];this.line(ground,com,.009,[.77,.40,.13,.8]);this.ball(com,.055,[.86,.48,.17,1]);this.ball(ground,.035,[.86,.48,.17,1]);}
-  if(options.joints)for(let [a,b] of LINKS)this.line(p(a),p(b),.012,[.89,.91,.77,1]);
+  if(options.joints){gl.disable(gl.DEPTH_TEST);for(let [a,b] of LINKS)this.line(p(a),p(b),.009,[.92,.89,.70,.85]);gl.enable(gl.DEPTH_TEST);}
   if(options.impact&&options.impact.age<1.5){let {point,direction,age}=options.impact,tip=add(point,mul(direction,.65));this.line(point,tip,.018,[.80,.26,.14,1-age/1.5]);this.ball(tip,.04,[.80,.26,.14,1-age/1.5]);}
   for(let i=0;i<options.projectiles.length;i+=12){let q=options.projectiles,pos=Array.from(q.slice(i,i+3)),previous=Array.from(q.slice(i+3,i+6));if(q[i+8]){this.line(previous,pos,.009,[1,.79,.28,1]);this.ball(pos,.017,[1,.88,.42,1]);}else{const alpha=Math.max(0,1-q[i+7]/.3);this.ball(pos,.035,[.83,.50,.20,alpha]);}}
   if(options.gun){gl.clear(gl.DEPTH_BUFFER_BIT);this.drawGun(options.gunAge);}
