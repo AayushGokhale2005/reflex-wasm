@@ -15,12 +15,22 @@ static void contacts(reflex::Simulation &a,reflex::Simulation &b){
  float speed=(p.v-q.v).dot(normal);if(speed>0){float j=speed*1.1f/inv;p.v+=normal*(-j/p.mass);q.v+=normal*(j/q.mass);if(j>2){a.impulse(reflex::Chest,normal*-1,std::min(50.f,j));b.impulse(reflex::Chest,normal,std::min(50.f,j));}}
  }
 }
+static float adviceFrame[48];
 static float frame[reflex::Count*7];
 static float stats[32];
 static float projectileFrame[reflex::Simulation::maxProjectiles*12];
 static float hurtFrame[reflex::Count];
 static float propFrame[reflex::Simulation::maxProps*12];
 extern "C" {
+API float* reflex_brain_weights(){return sim.brainWeights.data();}
+API int reflex_brain_weight_count(){return sim.weightCount;}
+API void reflex_brain_mode(int enabled){sim.neural=enabled!=0;sim.brainTick=0;sim.motors.fill(0);}
+API void reflex_goal_clear(){sim.goalTracking=false;sim.goal={};}
+API void reflex_goal(float x,float z){sim.goalTracking=true;sim.goal={std::isfinite(x)?std::clamp(x,-3.f,3.f):0,0,std::isfinite(z)?std::clamp(z,-3.f,3.f):0};}
+API float* reflex_observe(){sim.observe();return sim.observation.data();}
+API float* reflex_motors(){return sim.motors.data();}
+API float* reflex_advice(){auto a=sim.advice();std::copy(a.begin(),a.end(),adviceFrame);return adviceFrame;}
+API float* reflex_neurons(){return sim.neurons.data();}
 API void reflex_reset(int scene){sim.reset(scene);for(int i=0;i<3;i++){companions[i].reset(scene);companions[i].offset({0,0,-(i+1)*.72f});}}
 API void reflex_population(int count){population=std::clamp(count,1,4);}
 API int reflex_population_count(){return population;}

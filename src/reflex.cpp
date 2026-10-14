@@ -7,7 +7,7 @@ static Vec3 horizontal(Vec3 v){return {v.x,0,v.z};}
 void Simulation::reset(int scene){
     environment=std::clamp(scene,0,7); time=0; stateTime=0; state=Balanced; lastImpact=0;
     projectiles.clear();injury.fill(0);shotCount=hitCount=recoveryAttempts=0;lastHit=-1;recoveryProgress=disturbance=0;
-    grabbed=-1;settleTime=0; stepCount=0; stepPhase=1; anchor={}; impactDirection={};
+    goal={};goalTracking=false;brainTick=0;motors.fill(0);neurons.fill(0);grabbed=-1;settleTime=0; stepCount=0; stepPhase=1; anchor={}; impactDirection={};
     const Vec3 rest[Count]={{0,1.04f,0},{0,1.43f,0},{0,1.65f,0},{0,1.82f,0},
         {-.25f,1.48f,0},{-.38f,1.17f,0},{-.40f,.88f,.03f},
         {.25f,1.48f,0},{.38f,1.17f,0},{.40f,.88f,.03f},
@@ -97,14 +97,21 @@ void Simulation::chooseRecoverySupport(){
 }
 void Simulation::offset(Vec3 delta){for(auto &b:bodies)b.p+=delta;for(auto &f:footAnchor)f+=delta;anchor+=delta;measure();}
 void Simulation::grab(int joint,Vec3 target){if(joint<0||joint>=Count||!std::isfinite(target.length()))return;grabbed=joint;grabTarget={clamp(target.x,-3.4f,3.4f),clamp(target.y,.05f,4.f),clamp(target.z,-3.4f,3.4f)};}
+std::array<float,Simulation::actions> Simulation::advice() const {
+ Simulation teacher=*this;teacher.neural=false;
+ if(teacher.state>=Falling){teacher.state=Down;teacher.recover();teacher.recoveryProgress=std::clamp((teacher.bodies[Pelvis].p.y-teacher.terrainHeight(teacher.anchor.x,teacher.anchor.z)-.2f)/.84f,0.f,1.f);}
+ else{teacher.footAnchor[0]=teacher.bodies[LFoot].p;teacher.footAnchor[1]=teacher.bodies[RFoot].p;teacher.footAnchor[0].y=teacher.footAnchor[1].y=.1f;}
+ teacher.controller();return teacher.motors;
+}
 void Simulation::controller(){
+    motors.fill(0);
     if(!active||state==Down)return;
     if(state==Falling){
         if(protective){
             Vec3 velocity=bodies[Head].v;Vec3 ahead=horizontal(velocity)*.12f;
             for(int hand:{LHand,RHand}){Vec3 target=bodies[Chest].p+ahead+Vec3{hand==LHand?-.28f:.28f,-.20f,.22f};
                 if(bodies[Head].p.y<.65f)target=bodies[Head].p+Vec3{hand==LHand?-.18f:.18f,.08f,.15f};
-                Vec3 a=(target-bodies[hand].p)*55-bodies[hand].v*5;if(a.length()>40)a=a.normalized()*40;bodies[hand].v+=a*dt;
+                Vec3 a=(target-bodies[hand].p)*55-bodies[hand].v*5;if(a.length()>40)a=a.normalized()*40;bodies[hand].v+=a*dt;motors[hand*3]=a.x/100;motors[hand*3+1]=a.y/100;motors[hand*3+2]=a.z/100;
             }
             for(int knee:{LKnee,RKnee})bodies[knee].v+=(bodies[Pelvis].p+Vec3{knee==LKnee?-.17f:.17f,-.25f,.18f}-bodies[knee].p)*(dt*8);
         }return;
@@ -113,13 +120,14 @@ void Simulation::controller(){
     if(state==Recovering) strength=.3f+.7f*recoveryProgress;
     Vec3 comVel={};float mass=0;
     for(auto b:bodies){comVel+=b.v*b.mass;mass+=b.mass;}comVel=comVel/mass;
-    if((state==Stumbling||(state==Reacting&&telemetry.balanceError>.035f))&&stepPhase>=1){
+    if((state==Stumbling||(state==Reacting&&telemetry.balanceError>.035f)||(goalTracking&&horizontal(goal-bodies[Pelvis].p).length()>.25f))&&stepPhase>=1){
         Vec3 desired=horizontal(telemetry.com)+horizontal(comVel)*(personality==1?.38f:personality==0?.25f:.18f);
         // Step out from underneath a load resting on the upper body.
         for(auto p:props)if(p.mass>6&&p.p.y>bodies[Chest].p.y+.08f){
             Vec3 away=horizontal(telemetry.com-p.p);
             if(away.length()<p.radius+.25f){if(away.length()<.04f)away={0,0,1};desired+=away.normalized()*.26f;}
         }
+        if(goalTracking&&horizontal(goal-bodies[Pelvis].p).length()>.25f){Vec3 travel=horizontal(goal-bodies[Pelvis].p);desired+=travel.normalized()*.22f;}
         Vec3 delta=desired-horizontal((footAnchor[0]+footAnchor[1])*.5f);
         if(delta.length()>.035f){
             steppingFoot=stepCount%2;if(persistent){float left=std::max({injury[LHip],injury[LKnee],injury[LFoot]}),right=std::max({injury[RHip],injury[RKnee],injury[RFoot]});if(std::abs(left-right)>.2f)steppingFoot=left>right?0:1;}stepStart=footAnchor[steppingFoot];
@@ -168,6 +176,7 @@ void Simulation::controller(){
         Vec3 acceleration=(target-b.p)*kp-b.v*kd;
         acceleration.y+=gravity*strength;
         float limit=state==Recovering?65:95;if(acceleration.length()>limit)acceleration=acceleration.normalized()*limit;
+        motors[i*3]=acceleration.x/100;motors[i*3+1]=acceleration.y/100;motors[i*3+2]=acceleration.z/100;
         b.v+=acceleration*dt;
     }
 }
@@ -292,7 +301,7 @@ void Simulation::step(){
     advanceProjectiles();
     measure();
     if(!active&&state!=Down)transition(Falling);
-    controller();
+    if(neural){brainTick++;think();if(active)for(int i=0;i<Count;i++){Vec3 a={motors[i*3]*100,motors[i*3+1]*100,motors[i*3+2]*100};if(a.length()>100)a=a.normalized()*100;bodies[i].v+=a*dt;}}else controller();
     if(grabbed>=0){auto &b=bodies[grabbed];Vec3 a=(grabTarget-b.p)*180-b.v*18;if(a.length()>120)a=a.normalized()*120;b.v+=a*dt;if((grabTarget-b.p).length()>.3f&&state==Balanced)transition(Stumbling);}
     if(environment==4||environment==6||environment==7){for(auto &b:bodies)if(b.contact){float previous=environment==4?.5f+std::sin((time-dt)*.9f)*.12f*b.p.x:environment==6?.18f+std::sin((time-dt)*4.f)*.055f:.5f+std::sin((time-dt)*1.4f)*.10f*b.p.z;b.p.y+=terrainHeight(b.p.x,b.p.z)-previous;}}
 
@@ -362,6 +371,7 @@ void Simulation::step(){
     if(strongest>3)reactToCollision(strongest,collisionDirection,collisionPoint);
     if(!props.empty()){propPosition=props[0].p;propVelocity=props[0].v;}
     measure();
+    if(neural){float floor=terrainHeight(bodies[Pelvis].p.x,bodies[Pelvis].p.z);recoveryProgress=clamp((bodies[Pelvis].p.y-floor-.2f)/.84f,0,1);float tilt=horizontal(bodies[Chest].p-bodies[Pelvis].p).length();transition(bodies[Pelvis].p.y-floor<.5f?Down:bodies[Pelvis].p.y-floor<.8f||tilt>.3f?Falling:telemetry.balanceError>.08f||telemetry.speed>.5f?Reacting:Balanced);return;}
     if(state==Balanced||state==Reacting||state==Stumbling){
         float tilt=horizontal(bodies[Chest].p-bodies[Pelvis].p).length();
         if(bodies[Pelvis].p.y<.62f||tilt>.36f||telemetry.balanceError>.65f)transition(Falling);

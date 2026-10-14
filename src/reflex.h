@@ -49,6 +49,17 @@ public:
     bool active=true,autoRecover=true,protective=true,persistent=false;
     int personality=0,grabbed=-1;
     float gravity=9.81f;
+    static constexpr int observations=120,hidden=32,actions=48,weightCount=hidden*(observations+1)+actions*(hidden+1);
+    std::array<float,weightCount> brainWeights{};
+    std::array<float,observations> observation{};
+    std::array<float,actions> motors{};
+    std::array<float,hidden> neurons{};
+    bool neural=false,goalTracking=false;
+    int brainTick=0;
+    Vec3 goal;
+    void observe();
+    void think();
+    std::array<float,actions> advice() const;
     Vec3 grabTarget;
     void offset(Vec3 delta);
     void grab(int joint,Vec3 target);
