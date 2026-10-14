@@ -8,6 +8,7 @@
     "dev": "python3 -m http.server 8080 --directory web",
     "test": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure",
     "test:wasm": "node tests/wasm_tests.mjs",
+    "test:brain": "node tests/brain_tests.mjs && node tests/brain_browser_tests.mjs",
     "test:lab": "node tests/lab_tests.mjs && node tests/lab_browser_tests.mjs",
     "test:browser": "node tests/browser_tests.mjs"
   },

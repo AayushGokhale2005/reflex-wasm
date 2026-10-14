@@ -50,11 +50,11 @@ Object reactions use measured momentum and downward loading. A heavy overhead dr
 
 ## Record and reproduce
 
-**Save replay** exports a version 4 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear/shot inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
+**Save replay** exports a version 5 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear/shot inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
 
 **Export CSV** saves telemetry at 10 Hz: state, simulation time, center of mass, support error, speed, kinetic energy, foot contacts, corrective step count, last impulse, and pose error. The visible chart retains twelve seconds and labels each series' independent range. CSV keeps the most recent 36,000 samples (one hour).
 
-Earlier replay versions require their earlier repository revision. Version 4 identifies the extended lab controller, population, gravity, injury/reflex settings, grabs/releases, healing, and projectile model. Earlier replays remain tied to their earlier revision.
+Earlier replay versions require their earlier repository revision. Version 5 adds neural model weights, enabled mode, autonomy, model replacements and goal assignments to the extended lab experiment. Earlier replays remain tied to their earlier revision. Neural runs replay their saved weights and goals without retraining.
 
 Replays contain no camera or playback-speed settings because those do not affect physics. Reproducibility is exact for a given compiled Wasm binary and input stream; floating-point differences between native compilers or rebuilt binaries are not promised to be bit-identical. Replays are bounded to one hour and 10,000 inputs when imported.
 
@@ -131,13 +131,27 @@ Tests cover standing stability and grounded feet; weak/medium/severe response st
 
 Run `npm run test:lab` after building Wasm for the additional ABI and browser interaction checks.
 
+### Train a neural movement controller
+
+Open **Neural movement lab** in the console. Select balance, fall recovery, or movement toward a goal. Start with the example-learning checkbox enabled; choose a seed and reward-search budget, then press **Train network**. Training runs locally in a Web Worker with its own Wasm simulation, so the visible experiment is not used as a training environment. Stop preserves the partial result. Repeated training continues from the loaded model unless “Start with fresh random weights” is selected. Models are saved to browser local storage when possible and can be exported/imported as JSON.
+
+The model is a real 120 → 32 → 48 tanh network with 5,456 trainable parameters. Observations include normalized body positions/velocities, injuries, goal displacement, foot contacts, gravity, center-of-mass height and speed. Forty-eight outputs command capped XYZ motor accelerations at sixteen joints. C++ performs inference every physics tick. Neural mode **bypasses** the test subject's scripted posture, stepping, protective and get-up controller; gravity, collision and skeleton constraints still apply. Motor power can be switched off; posture stiffness is disabled while neural mode is active. These are assisted positional motors within the existing physics model, not a rotational muscle/torque simulation.
+
+Warm-up uses actual scripted-controller motor examples with backpropagation and Adam, then aggregates advice on the learner's own poses. Advice is collected only during training; it is not a hidden runtime fallback. Reward-based neuroevolution subsequently evaluates weight mutations and keeps candidates that improve mean episode reward. Rewards favor height/uprightness and low balance error while penalizing speed and motor effort; the movement task also penalizes goal distance. This is a small local imitation-plus-reward-search experiment, not PPO or a pretrained foundation model. See [RL concepts](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html) and [neuroevolution](https://arxiv.org/abs/1712.06567) for the underlying ideas.
+
+Use **Evaluate on separate seeds** before enabling neural control. It reports upright time on short flat/shaking-ground episodes with separate disturbances; reward is the evaluated objective, not a guarantee of generalization. The untrained zero policy falls despite the scripted controller being enabled, which is covered by the inference test. A seeded balance training run stayed upright throughout the short evaluation suite; walking and fall recovery remain experimental and may need additional training. New terrain, heavy impacts and injuries can fail. The network is feed-forward: it has no recurrent memory, consciousness, language model or persistent identity.
+
+Enable **Neural control of test subject** to see its motor decisions. Assign an X/Z goal or choose roaming; the simple goal scheduler selects waypoints every four seconds, while the learned network chooses movements. A model trained only for balance may not reach those waypoints. Hidden-activation bars display actual network activity. The other mannequins retain their scripted controllers.
+
+Run `npm run test:brain` after rebuilding Wasm. Tests compare C++ inference with the exported JS network, verify no scripted assist in neural mode, train/evaluate an actual worker, check exact replay, download models, exercise autonomous goals and stop, and inspect desktop/mobile controls.
+
 ### Deliberate simplifications
 
 This is an experimental **position-based articulated ragdoll**, not a full rotational rigid-body engine. Joint constraints preserve bone lengths, torso frames, and bend ranges; PD control acts on joint positions rather than applying quaternion joint torques. Global pose servos and gravity compensation are assists, not a mechanically complete balance policy. In particular, a severe impulse explicitly releases control before measured fall/settling checks take over.
 
 The character is a detailed procedural crash-test mannequin: lofted torso and limb surfaces, a shaped head with facial geometry, articulated hands/fingers, boots, flexible joint seals, and metal hinge pins. Its torso surface deforms along the simulated pelvis/chest/neck; head and limbs follow their own joint frames. The visual mesh is richer than the simplified particle/capsule collision proxies and uses no downloaded model or animation clips. `web/character.js` contains the reproducible geometry and pose mapping. Recovery uses feedback-driven bracing and crouch/standing targets, with no prerecorded get-up clips. Self-collision is between joint spheres; long links have midpoint ground checks rather than continuous capsule collision, and box collision uses conservative expanded bounds. Ramp edges are simplified heightfield boundaries. Props use translational dynamics and remain upright; crates/blocks are axis-aligned, barrels/cones use radial body contacts, and prop-to-prop/environment collision uses conservative bounds. There is no angular rigid-body solver or soft-body deformation. Restitution is applied to floor and character collisions, with friction at ground contact. Contact restitution is a bounded position-based approximation rather than a full impulse solver.
 
-These choices keep the project small, readable, and reproducible while demonstrating the proposal's core reaction loop. Optional machine learning and clip-based skeletal animation blending are not included.
+These choices keep the project small, readable, and reproducible while demonstrating the proposal's core reaction loop. Neural movement training is optional; clip-based skeletal animation blending is not included.
 
 ## Repository layout
 
