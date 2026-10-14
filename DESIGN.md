@@ -196,14 +196,14 @@ components:
 
 The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.
 
-The viewport leads the experiment. Character, Objects, and Gun tabs organize the right rail into three test tools, while shared controller, environment, and experiment-log controls remain available below. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.
+The viewport leads a wide workspace, with compact diagnostic readings directly below the simulation. Four bench views—Experiments, Neural training, Body & world, and Recordings—give controls room across the console. Character, Objects, and Gun remain the test tools within Experiments. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.
 
 **Key Characteristics:**
 - Brushed-aluminum chassis with textured, raised buttons and inset control wells.
 - A primary simulation viewport framed by a dark physical bezel.
 - Recessed digital clock, diagnostic readings, and independently scaled chart.
 - A yellow legal-pad experiment log with paper grain, ruled rows, and a red margin.
-- Character, Objects, and Gun tabs with a mobile quick action that follows the active test tool.
+- Four wide bench views, with Character, Objects, and Gun tabs inside Experiments and a mobile quick action that follows the active test tool.
 - Physics-driven impacts, temporary joint injury, and autonomous get-up attempts with readable text progress.
 
 ## Colors & Materials
@@ -228,13 +228,17 @@ The clock and log timestamps use `ui-monospace, monospace`; measurements use tab
 
 ## Layout
 
-The centered console remains at most 1680px wide. Desktop pairs a flexible workspace with a 320px right rail; above 1500px the rail is 360px, and at or below 1000px it is 285px. The viewport is `clamp(370px,46vw,560px)` high, 610px above 1500px, and 430px on mobile. Its 9px bezel becomes 7px on mobile. Base workspace padding is 30px 30px 24px 36px with 28px top padding; the rail uses 26px top padding and the base horizontal rhythm.
+The centered console is a wide workspace at most 1600px across, with 32px horizontal padding on desktop, 24px at or below 1099px, and 16px at or below 720px. The simulation spans the workspace; transport controls and compact inline diagnostic readings follow it. At desktop widths of 1100px and above, the Experiments viewport is `clamp(300px,34vh,430px)` high; Neural training, Body & world, and Recordings use a compact 260px viewport. Tablet uses `clamp(300px,40vh,480px)` and mobile uses 390px. The existing 9px bezel becomes 7px on mobile.
 
-The rail starts with Character / Objects / Gun tabs. Objects is initially active and shows a three-column, six-specimen palette: rubber ball, steel ball, wood crate, barrel, traffic cone, and foam block. Mass, size, launch position, and launch speed lead to Place / drop and Throw at character. A count shows capacity out of 24 objects. Character exposes all 16 joints, impulse magnitude, five push directions, and repeatable presets. Gun exposes the shared 16-joint target selection, Impact strength from 5–95 N·s in 5 N·s steps (30 N·s initially), and Fire at selected region. Shared controller, environment, and legal-pad log sections follow the selected panel.
+Four bench views organize controls below the simulation: Experiments, Neural training, Body & world, and Recordings. Desktop panels use three columns with 32px gaps. Experiments gives the selected Character / Objects / Gun tool a wider first column, followed by physical instruments and experiment challenges. Body & world places character behavior, controller, and test environment side by side. Recordings places replay controls, the independently scaled chart, and the legal-pad experiment log side by side. Neural training has three columns for the training form, training results, and autonomous control, with 40px column gaps and restrained dividers between columns. Panes remain in normal document flow without sticky positioning.
 
-At or below 720px, workspace and rail stack. The rail becomes a single column with 24px padding, specimen tiles are at least 94px high, and readouts use two columns. Transport controls wrap into a full-width first row; chart scales wrap visibly below the legend. The masthead becomes 65px tall and hides the source link.
+Character, Objects, and Gun keep their shared target selection and existing interactions within Experiments. Objects starts active, with a three-column palette of six specimens and capacity out of 24; mass, size, launch position, and launch speed lead to Place / drop and Throw at character. Character exposes all 16 joints, impulse magnitude, five push directions, and repeatable presets. Gun exposes the shared 16-joint target selection, Impact strength from 5–95 N·s in 5 N·s steps (30 N·s initially), and Fire at selected region.
 
-The fixed bottom quick-action bar uses the same metal and textured action button, with 72px body clearance. It mirrors the active tab: throw the selected object in Objects, push the selected body region with the current force in Character, or fire at that region with the current impact strength in Gun. These actions return the viewport to view for feedback. Controls scrolls to the rail. Scrolling is immediate.
+At or below 1099px, Experiments uses two columns: the tool occupies the left column, while physical instruments and experiment challenges share the right. Neural training uses two columns for training and results, with autonomous control spanning the next row. Body & world and Recordings also use two columns, with their final section spanning the next row. Diagnostics place their heading above the readings, and workspace navigation shares the available width.
+
+At or below 720px, all bench content stacks into a single column with generous separation between sections. Workspace navigation becomes a two-by-two grid; Character / Objects / Gun tabs remain together inside Experiments. Diagnostic readings stay compact below the viewport. Transport controls wrap into a full-width first row, chart scales wrap visibly below the legend, and the masthead becomes 65px tall. The Source link remains visible.
+
+The fixed bottom quick-action bar uses the same metal and textured action button, with 72px body clearance. It mirrors the active test tool: throw the selected object in Objects, push the selected body region with the current force in Character, or fire at that region with the current impact strength in Gun. These actions return the viewport to view for feedback. Controls scrolls to the bench controls. Scrolling is immediate.
 
 ## Elevation & Depth
 

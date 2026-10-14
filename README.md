@@ -38,6 +38,12 @@ The bench holds up to 24 objects. **Clear objects** removes them; changing envir
 
 The interface uses local ImageGen aluminum/paper textures: metal chassis and button faces, recessed displays, tactile sliders/switches, and a ruled legal-pad experiment log. The mobile quick action follows the selected tab; object actions return the viewport into view.
 
+## Workbench layout
+
+The simulation and compact balance readings span the page. Controls live in four workbench views below it: **Experiments** for objects, shooting, impulses, instruments and challenges; **Neural training** for learning setup, measured results and autonomous operation; **Body & world** for character behavior, motor settings and terrain; **Recordings** for replay scrubbing, trends and the legal-pad log. On desktop, related controls use separate columns; on tablet they use two columns, and on mobile they stack. Workspace tabs support arrow keys and Home/End. Switching views retains experiment, model and field state. There is no accumulated narrow sidebar or content-covering sticky layer.
+
+Run `npm run test:layout` for responsive layout, tab navigation and control wiring checks.
+
 ## Shooting and reactive get-up
 
 Select **Gun** to activate the shooting tool. Click/tap the viewport to fire along that view ray, or choose a body region and use **Fire at selected region** / **F**. Dragging still orbits the camera. A procedural first-person gun, recoil, muzzle flash, and tracer show each shot; the mobile quick action becomes Fire.
