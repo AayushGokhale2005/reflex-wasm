@@ -23,6 +23,8 @@ colors:
   button-quiet: "#30333a"
   control-border: "#42464e"
   field-border: "#454952"
+  viewport-state: "#242d36e6"
+  viewport-help: "#242d36d9"
   white: "#fff"
 typography:
   title:
@@ -96,7 +98,7 @@ components:
 
 Reflex is a full-window dynamics editor in the conventional Unity / Blender tool world chosen by the user. Charcoal panels, recessed numeric fields, compact system typography, and a large perspective viewport make the simulation the working surface. Blue identifies controls and selected interface rows; orange identifies world selection and transform feedback.
 
-This explicitly replaces the earlier brushed-aluminum console and yellow legal-pad identity. The interface is live HTML, CSS, SVG, and WebGL, with Blender-authored scene meshes rather than raster UI mockups. State, diagnostics, and recorded ticks remain connected to the simulation.
+This explicitly replaces the earlier brushed-aluminum console and yellow legal-pad identity. The interface is live HTML, CSS, SVG, and WebGL, with Blender-authored scene meshes rather than raster UI mockups. State, diagnostics, and recorded ticks remain connected to the simulation. A Lighting workspace extends the same docked editor with material studies and scene illumination; changes affect rendering while the simulation and recorded physics inputs remain independent.
 
 **Key Characteristics:**
 - A full-window scene editor with a hierarchy, object library, inspector, and console dock.
@@ -121,6 +123,7 @@ A cool charcoal palette separates the scene, dock, fields, and panel chrome with
 
 - **Charcoal frame:** `bg` and `edge` anchor the application; `panel` and `panel-raised` separate working regions.
 - **Recessed field:** `field` distinguishes editable values from surrounding panel chrome.
+- **Viewport backings:** `viewport-state` and `viewport-help` protect overlay text against bright illuminated geometry.
 - **Text and dividers:** `text`, `subtle`, and `line` support hierarchy; control and field borders retain their own observed strokes.
 
 **The Selection Roles Rule.** Keep interface selection blue, world selection orange, and XYZ axes independently labeled.
@@ -139,11 +142,11 @@ Above 1100px, the user can resize browser width, inspector width, and dock heigh
 
 At 1100px and below the grid uses 185px / flexible scene / 270px and a 180px dock; resizers disappear. At 820px and below it uses 155px / flexible scene / 238px and a 150px dock, and header workspace tabs disappear. At 600px and below the browser remains as a 120px left rail, the scene occupies the adjoining column at 55dvh, and the dock is below the scene (150px). The inspector spans both columns below them in normal page flow. The object library becomes one column, and optional viewport hints and compass disappear to preserve room.
 
-The right inspector begins with selection and Transform, then Tools, Body & world, Brain, and Replay pages. Top-level Scene / Neural training / Replay navigation reveals those inspector pages without replacing the main scene. The bottom dock provides Console / Telemetry, a recorded-tick strip, event rows, diagnostics, and playback status. Telemetry reveals the chart; the narrowest layout suppresses that chart. Inspectors and long lists scroll within their regions on desktop.
+The right inspector begins with selection and Transform, then Tools, Body & world, Brain, Render, and Replay pages. Top-level Scene / Lighting / Neural training / Replay navigation reveals those inspector pages without replacing the main scene. The bottom dock provides Console / Telemetry, a recorded-tick strip, event rows, diagnostics, and playback status. Telemetry reveals the chart; the narrowest layout suppresses that chart. Inspectors and long lists scroll within their regions on desktop.
 
 ## Elevation & Depth
 
-Depth comes primarily from tonal layers and thin dividers. Panels and viewport have square edges and no broad cast shadows. Controls use only a subtle top inset highlight; fields have a restrained inset shadow. The viewport toolbar alone has a small ambient shadow. Active buttons gain a shallow inset press treatment without translation. Blue focus outlines are used on buttons, inputs, selects, and disclosure summaries; the canvas retains the base amber outline with an inset offset.
+Depth comes primarily from tonal layers and thin dividers. Panels and viewport have square edges and no broad cast shadows. Controls use only a subtle top inset highlight; fields have a restrained inset shadow. The viewport toolbar alone has a small ambient shadow. State text and viewport help sit on dark translucent backings so daylight scenes retain readable overlay contrast; these use the existing small control corners rather than introducing floating cards. Active buttons gain a shallow inset press treatment without translation. Blue focus outlines are used on buttons, inputs, selects, and disclosure summaries; the canvas retains the base amber outline with an inset offset.
 
 **The Docked Surface Rule.** Use tonal layers and dividers for structural depth; reserve small shadows for controls and viewport overlays.
 
@@ -164,6 +167,14 @@ Native numeric, text, select, range, and checkbox controls remain functional. Te
 ### Navigation and Scene Browser
 
 Workspace tabs and inspector tabs use flat rectangular chrome, brighter selected text, and a blue rule. Inspector pages retain tab roles and keyboard navigation. Tool tabs expose Impulse, Objects, and Gun. Hierarchy rows combine a line icon, object name, and compact type label, with blue selected fill. The scene search filters rows. Library category tabs expose Structures, Props, and Vehicles; asset tiles combine an SVG symbol, visible name, and add affordance.
+
+### Rendering and Lighting
+
+The Lighting workspace opens the Render inspector using the same native selects, labeled sliders and output values, checkbox toggles, disclosure sections, and compact restore action. PBR materials, Clay study, Surface normals, and Unlit albedo provide distinct viewing modes. Daylight studio, Warm sunset, and Moonlight rigs set directional light and sky character. Global illumination starts enabled; software ray tracing starts disabled. Keep both states explicit, with concise explanatory hints.
+
+Exposure, bloom, fog, shadow quality, and directional-light azimuth, elevation, and intensity control scene appearance. The lit pipeline includes filmic tone mapping and FXAA-style edge filtering; normals and unlit modes bypass the filmic and bloom treatment for inspection. Default filtered raster shadows use 1024px maps; High uses 2048px maps and softer traced shadows when tracing is enabled. Probe illumination samples sky and diffuse bounce; optional ray-traced shadows and reflections use simplified scene proxies, not triangle-exact or hardware path tracing.
+
+A recessed status message reports GI and ray-tracing state or capability limits. Unsupported ray tracing is visibly disabled while raster lighting and packed-probe GI remain available. Rendering preferences are validated and saved in this browser; restoring defaults resets them without changing physics inputs. On mobile this inspector follows the existing full-width region below the scene.
 
 ### Viewport and Diagnostics
 

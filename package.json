@@ -11,7 +11,10 @@
     "test:layout": "node tests/layout_tests.mjs",
     "test:brain": "node tests/brain_tests.mjs && node tests/brain_browser_tests.mjs",
     "test:lab": "node tests/lab_tests.mjs && node tests/lab_browser_tests.mjs",
-    "test:browser": "node tests/browser_tests.mjs"
+    "test:browser": "node tests/browser_tests.mjs",
+    "test:lighting": "node tests/lighting_tests.mjs && node tests/lighting_browser_tests.mjs"
   },
-  "devDependencies": {"@playwright/test": "^1.56.0"}
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
 }

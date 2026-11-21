@@ -24,3 +24,7 @@
 .editor .diag-header{margin:0 0 5px}.editor .readouts>div{gap:1px}.editor #directions button{color:#c2cede}.editor #directions button.selected{color:#f0f5ff}.editor #fps{color:#b3c3d8}.editor .state-label{align-items:start;text-align:left}.editor .scale-row input{width:52px!important}.editor .tree-search input{padding-left:27px!important}.editor .timeline-strip #scrub-time{min-width:0}.editor .hierarchy{border-bottom:0}.editor .asset-browser{border-top:3px solid #111317}
 
 .editor input::placeholder{color:#9ba8bb;opacity:1}
+
+.editor .render-feature{padding:8px 0 12px;border-bottom:1px solid var(--line);margin-bottom:5px}.editor .render-feature .toggle{margin:3px 0}.editor .render-feature .hint{margin-top:4px}.editor .render-sun{border-top:1px solid var(--line);margin:6px 0 14px;padding-top:10px}.editor .render-sun summary{font-size:11px;font-weight:600;cursor:pointer;margin-bottom:10px}.editor #render-info{padding:8px 9px;background:var(--field);border-radius:3px;color:#b6d2ee}.editor .rendering-console .section-description{margin-bottom:15px}.editor .rendering-console #render-quality{font-size:11px}
+
+.editor .state-label{background:#242d36e6;padding:6px 9px;border-radius:3px}.editor .view-bottom>span{background:#242d36d9;padding:4px 7px;border-radius:3px;flex:none;font-size:10px}.editor .view-bottom{justify-content:space-between}@media(max-width:1100px){.editor .view-bottom>span{font-size:9px}}

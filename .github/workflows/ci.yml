@@ -30,6 +30,8 @@ jobs:
         run: npm run test:brain
       - name: Responsive workbench and tab navigation
         run: npm run test:layout
+      - name: Lighting shaders, GI and ray tracing
+        run: npm run test:lighting
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,3 +39,4 @@ jobs:
           path: |
             web/
             test-results/
+            .impeccable/review/

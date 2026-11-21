@@ -2,6 +2,7 @@ import {arrangeWorkbench} from './layout.js';
 import {validateModel} from './brain.js';
 import {createBrainConsole} from './brain-console.js';
 import {Renderer} from './renderer.js';
+import {createRenderingConsole} from './rendering-console.js';
 const $=id=>document.getElementById(id);
 const workbench=arrangeWorkbench();
 const STATES=['Balanced','Reacting','Stumbling','Falling','Down','Recovering'];
@@ -9,7 +10,7 @@ const DETAILS=['Center of mass inside foot support','Correcting the disturbance'
 const BODY_NAMES=['Pelvis','Chest','Neck','Head','Left shoulder','Left elbow','Left hand','Right shoulder','Right elbow','Right hand','Left hip','Left knee','Left foot','Right hip','Right knee','Right foot'];
 const DIRECTIONS={front:[0,0,-1],back:[0,0,1],left:[1,0,0],right:[-1,0,0],up:[0,1,0]};
 const FIXED_DT=1/120;
-let brainUI;
+let brainUI,renderUI;
 let wasm,renderer,frame,stats,props,projectiles,injury,tick=0,paused=false,accumulator=0,last=performance.now(),fps=60,direction='front',selected=1;
 let inspection=null,held=null,challengeTrial=null,seeking=false,automatedInput=false;
 let inputs=[],samples=[],history=[],initial,queue=[],replaying=false,replayEnd=0,impact=null,previousState=-1,ready=false,lastShotTick=-1000,previousHits=0;
@@ -213,8 +214,8 @@ function animate(now){
 }
 document.addEventListener('visibilitychange',()=>{accumulator=0;last=performance.now();});
 try{
- renderer=new Renderer($('scene'));await renderer.loadAssets();const {default:createReflex}=await import('./wasm/reflex.mjs');wasm=await createReflex();ready=true;reset();for(let id of ['push','pause','mobile-push','place-object','throw-object','shoot'])$(id).disabled=false;
+ renderer=new Renderer($('scene'));renderUI=createRenderingConsole(()=>renderer);await renderer.loadAssets();const {default:createReflex}=await import('./wasm/reflex.mjs');wasm=await createReflex();ready=true;reset();for(let id of ['push','pause','mobile-push','place-object','throw-object','shoot'])$(id).disabled=false;
  // Small explicit API for browser integration tests and reproducible experiments.
- window.reflexLab={editor:workbench,worldInput:e=>{runInput(e);update();},snapshot:()=>({tick,state:STATES[stats[0]],positions:Array.from(frame),props:Array.from(props),projectiles:Array.from(projectiles),injury:Array.from(injury),others:Array.from(options.others),stats:Array.from(stats),fixtures:Array.from(options.fixtures),car:Array.from(options.car),inputs:structuredClone(inputs)}),reset,loadReplay,validateReplay:validReplay,advance:n=>{paused=true;for(let i=0;i<n;i++)step();update();},push,selectJoint,spawnObject,fire,captureRecording,seek:seekRecording,installBrain:model=>runInput({type:'brain',model}),showPanel:id=>workbench.reveal(id),brain:()=>({model:brainUI.model,enabled:brainUI.enabled,neurons:Array.from(wasm.HEAPF32.subarray(wasm._reflex_neurons()/4,wasm._reflex_neurons()/4+32))}),grab:(body,target)=>runInput({type:'grab',body,target}),release:()=>runInput({type:'release'})};
+ window.reflexLab={rendering:()=>renderer.pipeline.snapshot(),setRendering:patch=>renderUI.set(patch),renderFrame:()=>renderer.render(frame,stats,options),editor:workbench,worldInput:e=>{runInput(e);update();},snapshot:()=>({tick,state:STATES[stats[0]],positions:Array.from(frame),props:Array.from(props),projectiles:Array.from(projectiles),injury:Array.from(injury),others:Array.from(options.others),stats:Array.from(stats),fixtures:Array.from(options.fixtures),car:Array.from(options.car),inputs:structuredClone(inputs)}),reset,loadReplay,validateReplay:validReplay,advance:n=>{paused=true;for(let i=0;i<n;i++)step();update();},push,selectJoint,spawnObject,fire,captureRecording,seek:seekRecording,installBrain:model=>runInput({type:'brain',model}),showPanel:id=>workbench.reveal(id),brain:()=>({model:brainUI.model,enabled:brainUI.enabled,neurons:Array.from(wasm.HEAPF32.subarray(wasm._reflex_neurons()/4,wasm._reflex_neurons()/4+32))}),grab:(body,target)=>runInput({type:'grab',body,target}),release:()=>runInput({type:'release'})};
  requestAnimationFrame(animate);
 }catch(error){$('error').hidden=false;$('error').textContent=error.message+' Serve the web directory over HTTP; see README.md for setup.';console.error(error);}

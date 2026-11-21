@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T00:52:36.916936+00:00",
+  "generatedAt": "2026-11-21T01:11:01.567730+00:00",
   "title": "Design System: Reflex",
   "extensions": {
     "colorMeta": {
@@ -311,6 +311,34 @@
           "oklch(84% 0.0000 89.88)",
           "oklch(95% 0.0000 89.88)"
         ]
+      },
+      "viewport-state": {
+        "role": "neutral",
+        "displayName": "Viewport State Backing",
+        "tonalRamp": [
+          "oklch(15% 0.02 250)",
+          "oklch(27% 0.02 250)",
+          "oklch(38% 0.02 250)",
+          "oklch(50% 0.02 250)",
+          "oklch(61% 0.02 250)",
+          "oklch(73% 0.02 250)",
+          "oklch(84% 0.02 250)",
+          "oklch(95% 0.02 250)"
+        ]
+      },
+      "viewport-help": {
+        "role": "neutral",
+        "displayName": "Viewport Help Backing",
+        "tonalRamp": [
+          "oklch(15% 0.02 250)",
+          "oklch(27% 0.02 250)",
+          "oklch(38% 0.02 250)",
+          "oklch(50% 0.02 250)",
+          "oklch(61% 0.02 250)",
+          "oklch(73% 0.02 250)",
+          "oklch(84% 0.02 250)",
+          "oklch(95% 0.02 250)"
+        ]
       }
     },
     "typographyMeta": {
@@ -419,7 +447,7 @@
       "name": "Inspector navigation",
       "kind": "nav",
       "description": "Flat docked page tabs with an explicit selected state.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Inspector pages\"><button aria-current=\"page\">Tools</button><button>Body &amp; world</button><button>Brain</button><button>Replay</button></nav>",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Inspector pages\"><button>Tools</button><button>Body &amp; world</button><button>Brain</button><button aria-current=\"page\">Render</button><button>Replay</button></nav>",
       "css": ".ds-nav{display:flex;background:#292c32}.ds-nav button{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;font-size:10px;flex:1;border:0;border-bottom:2px solid transparent;padding:8px 5px;background:transparent;color:#a9b5c5;cursor:pointer}.ds-nav button[aria-current]{background:#363c46;color:#e4ecf8;border-bottom-color:var(--accent,#8bb9ed)}.ds-nav button:hover{background:#424751}.ds-nav button:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}"
     },
     {
@@ -435,11 +463,18 @@
       "description": "An SVG asset affordance that adds a structure to the scene.",
       "html": "<button class=\"ds-asset\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 21V15H9V9H15V3H21V21Z\"/></svg><span>Stairs</span></button>",
       "css": ".ds-asset{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:84px;min-width:96px;padding:9px 3px;background:#30343b;border:1px solid #41464f;border-radius:3px;color:#bec9d6;cursor:pointer}.ds-asset svg{color:#96a8ba}.ds-asset:hover{background:#384757;border-color:#6985a3}.ds-asset:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}"
+    },
+    {
+      "name": "Viewport state plate",
+      "kind": "custom",
+      "description": "Dark backing keeps physics state readable over bright lighting.",
+      "html": "<div class=\"ds-state\"><strong>Balanced</strong><span>Center of mass inside foot support</span></div>",
+      "css": ".ds-state{display:inline-flex;flex-direction:column;gap:1px;align-items:start;text-align:left;background:#242d36e6;padding:6px 9px;border-radius:3px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;line-height:1.5}.ds-state strong{font-size:12px;font-weight:600;color:#e6edf4}.ds-state span{font-size:10px;color:#b1becd}"
     }
   ],
   "narrative": {
     "northStar": "The Dynamics Workbench",
-    "overview": "Reflex is a full-window dynamics editor in the conventional Unity / Blender tool world chosen by the user. Charcoal panels, recessed numeric fields, compact system typography, and a large perspective viewport make the simulation the working surface. Blue identifies controls and selected interface rows; orange identifies world selection and transform feedback.\n\nThis explicitly replaces the earlier brushed-aluminum console and yellow legal-pad identity. The interface is live HTML, CSS, SVG, and WebGL, with Blender-authored scene meshes rather than raster UI mockups. State, diagnostics, and recorded ticks remain connected to the simulation.",
+    "overview": "Reflex is a full-window dynamics editor in the conventional Unity / Blender tool world chosen by the user. Charcoal panels, recessed numeric fields, compact system typography, and a large perspective viewport make the simulation the working surface. Blue identifies controls and selected interface rows; orange identifies world selection and transform feedback.\n\nThis explicitly replaces the earlier brushed-aluminum console and yellow legal-pad identity. The interface is live HTML, CSS, SVG, and WebGL, with Blender-authored scene meshes rather than raster UI mockups. State, diagnostics, and recorded ticks remain connected to the simulation. A Lighting workspace extends the same docked editor with material studies and scene illumination; changes affect rendering while the simulation and recorded physics inputs remain independent.",
     "keyCharacteristics": [
       "A full-window scene editor with a hierarchy, object library, inspector, and console dock.",
       "Compact system sans typography and charcoal tonal layering.",
