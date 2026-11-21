@@ -20,6 +20,13 @@ enum Joint {Pelvis, Chest, Neck, Head, LShoulder, LElbow, LHand, RShoulder, RElb
 struct Particle {Vec3 p,v,rest; float mass,radius; bool contact=false;};
 struct Link {int a,b; float length,radius;};
 struct Box {Vec3 center,half;};
+struct Fixture {int kind;Vec3 p;float scale=1;};
+struct Vehicle {
+    bool enabled=false;
+    Vec3 p{0,.72f,6},v;
+    float yaw=0,speed=0,steering=0,throttle=0,brake=0,wheel=0,pitch=0,roll=0;
+    int hits=0;
+};
 enum PropKind {RubberBall, SteelBall, Crate, Barrel, Cone, FoamBlock, PropKindCount};
 struct Prop {
     int kind;
@@ -35,6 +42,11 @@ public:
     std::array<Particle,Count> bodies;
     std::vector<Link> links;
     std::vector<Box> boxes;
+    std::vector<Fixture> fixtures;
+    Vehicle car;
+    bool vehicleFollower=false;
+    float threat=0;
+    int response=0;
     std::vector<Prop> props;
     std::vector<Projectile> projectiles;
     std::array<float,Count> injury{};
@@ -62,6 +74,7 @@ public:
     std::array<float,actions> advice() const;
     Vec3 grabTarget;
     void offset(Vec3 delta);
+    void placeSubject(Vec3 base);
     void grab(int joint,Vec3 target);
     void release(){grabbed=-1;}
     void reset(int scene=0);
@@ -70,6 +83,17 @@ public:
     void recover();
     int spawnProp(int kind,Vec3 position,Vec3 velocity,float scale=1,float mass=0);
     void clearProps(){props.clear();}
+    int addFixture(int kind,Vec3 p,float scale=1);
+    bool editFixture(int index,Vec3 p,float scale);
+    void removeFixture(int index);
+    void rebuildFixtures();
+    void setVehicle(bool enabled,Vec3 p,float yaw);
+    void drive(float throttle,float steering,float brake);
+    void updateVehicle();
+    void collideVehicle(Particle& b);
+    void collideVehicleProps();
+    float supportHeight(float x,float z,float ceiling,bool vehicleSurface=true) const;
+    float bounds() const {return environment==8?12.f:3.6f;}
     void solveProps();
     bool shoot(Vec3 origin,Vec3 direction,float power);
     float terrainHeight(float x,float z) const;

@@ -1,0 +1,58 @@
+{
+  "sedan": {
+    "triangles": 5428,
+    "objects": 33,
+    "drawCalls": 15,
+    "materials": 7,
+    "glbBytes": 460756,
+    "jsonBytes": 727582
+  },
+  "stairs": {
+    "triangles": 1364,
+    "objects": 9,
+    "drawCalls": 2,
+    "materials": 2,
+    "glbBytes": 124968,
+    "jsonBytes": 174083
+  },
+  "ramp": {
+    "triangles": 80,
+    "objects": 1,
+    "drawCalls": 1,
+    "materials": 1,
+    "glbBytes": 8572,
+    "jsonBytes": 10833
+  },
+  "platform": {
+    "triangles": 108,
+    "objects": 1,
+    "drawCalls": 1,
+    "materials": 1,
+    "glbBytes": 10320,
+    "jsonBytes": 13971
+  },
+  "barrier": {
+    "triangles": 912,
+    "objects": 8,
+    "drawCalls": 2,
+    "materials": 2,
+    "glbBytes": 82256,
+    "jsonBytes": 117076
+  },
+  "table": {
+    "triangles": 540,
+    "objects": 5,
+    "drawCalls": 2,
+    "materials": 2,
+    "glbBytes": 50052,
+    "jsonBytes": 70369
+  },
+  "wall": {
+    "triangles": 108,
+    "objects": 1,
+    "drawCalls": 1,
+    "materials": 1,
+    "glbBytes": 10440,
+    "jsonBytes": 14045
+  }
+}

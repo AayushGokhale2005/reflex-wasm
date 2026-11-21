@@ -5,7 +5,7 @@ namespace reflex {
 static float clamp(float x,float lo,float hi){return std::max(lo,std::min(x,hi));}
 static Vec3 horizontal(Vec3 v){return {v.x,0,v.z};}
 void Simulation::reset(int scene){
-    environment=std::clamp(scene,0,7); time=0; stateTime=0; state=Balanced; lastImpact=0;
+    environment=std::clamp(scene,0,8); time=0; stateTime=0; state=Balanced; lastImpact=0;
     projectiles.clear();injury.fill(0);shotCount=hitCount=recoveryAttempts=0;lastHit=-1;recoveryProgress=disturbance=0;
     goal={};goalTracking=false;brainTick=0;motors.fill(0);neurons.fill(0);grabbed=-1;settleTime=0; stepCount=0; stepPhase=1; anchor={}; impactDirection={};
     const Vec3 rest[Count]={{0,1.04f,0},{0,1.43f,0},{0,1.65f,0},{0,1.82f,0},
@@ -15,7 +15,7 @@ void Simulation::reset(int scene){
         {.14f,1.02f,0},{.16f,.56f,.035f},{.18f,.10f,.04f}};
     const float masses[Count]={12,18,2,5,2,2,1,2,2,1,4,6,2,4,6,2};
     for(int i=0;i<Count;i++) bodies[i]={rest[i],{},rest[i],masses[i],i==Head?.14f:(i==Pelvis||i==Chest?.16f:.075f),false};
-    if(environment>=4&&environment!=5)for(auto &b:bodies)b.p.y+=terrainHeight(b.p.x,b.p.z);
+    if(environment>=4&&environment<=7&&environment!=5)for(auto &b:bodies)b.p.y+=terrainHeight(b.p.x,b.p.z);
     bodies[LFoot].radius=bodies[RFoot].radius=.1f;
     bodies[LFoot].contact=bodies[RFoot].contact=true;
     links.clear();
@@ -26,9 +26,8 @@ void Simulation::reset(int scene){
     link(Pelvis,LHip,.12f); link(LHip,LKnee,.10f); link(LKnee,LFoot,.075f);
     link(Pelvis,RHip,.12f); link(RHip,RKnee,.10f); link(RKnee,RFoot,.075f);
     footAnchor[0]=rest[LFoot]; footAnchor[1]=rest[RFoot];
-    boxes.clear();
-    if(environment==1) boxes.push_back({{0,.8f,-1.25f},{1.7f,.8f,.12f}});
-    if(environment==3) for(int i=0;i<4;i++) boxes.push_back({{1.15f+i*.35f,(i+1)*.09f,0},{.175f,(i+1)*.09f,.9f}});
+    fixtures.clear();car={};threat=0;response=0;rebuildFixtures();
+    if(environment==8){addFixture(0,{-3,0,-1.8f});addFixture(1,{3.7f,0,-2.8f});addFixture(3,{-5.5f,0,3.5f});addFixture(4,{4.5f,0,3});setVehicle(true,{0,.72f,6},3.14159265f);}
     propPosition={-.95f,.22f,-.7f}; propVelocity={};
     props.clear();if(environment!=0)spawnProp(RubberBall,propPosition,{});
     measure();
@@ -38,7 +37,8 @@ float Simulation::terrainHeight(float x,float z) const {
     if(environment==4)return .5f+std::sin(time*.9f)*.12f*x;
     if(environment==6)return .18f+std::sin(time*4.f)*.055f;
     if(environment==7)return .5f+std::sin(time*1.4f)*.10f*z;
-    return 0;
+    float h=0;for(auto f:fixtures)if(f.kind==1){float dx=x-f.p.x,dz=z-f.p.z;if(std::abs(dx)<f.scale&&dz>-1.6f*f.scale&&dz<1.6f*f.scale)h=std::max(h,f.p.y+(dz/f.scale+1.6f)*.375f*f.scale);}
+    return h;
 }
 void Simulation::transition(State next){if(state!=next){state=next;stateTime=0;settleTime=0;}}
 void Simulation::measure(){
@@ -84,8 +84,9 @@ void Simulation::chooseRecoverySupport(){
     Vec3 origin=horizontal(bodies[Pelvis].p),best=origin;float bestCost=1e9f;
     for(int ring=0;ring<4;ring++)for(int direction=0;direction<(ring?8:1);direction++){
         float angle=direction*3.14159265f/4;Vec3 candidate=origin+Vec3{std::cos(angle),0,std::sin(angle)}*(ring*.38f);
-        candidate.x=clamp(candidate.x,-3.1f,3.1f);candidate.z=clamp(candidate.z,-3.1f,3.1f);
-        float floor=terrainHeight(candidate.x,candidate.z),cost=(candidate-origin).length()*.8f;
+        candidate.x=clamp(candidate.x,-bounds()+.5f,bounds()-.5f);candidate.z=clamp(candidate.z,-bounds()+.5f,bounds()-.5f);
+        float floor=supportHeight(candidate.x,candidate.z,bodies[Pelvis].p.y+.3f),cost=(candidate-origin).length()*.8f;
+        if(car.enabled){Vec3 d=candidate-car.p;float x=std::cos(car.yaw)*d.x-std::sin(car.yaw)*d.z,z=std::sin(car.yaw)*d.x+std::cos(car.yaw)*d.z;if(std::abs(x)<1.05f&&std::abs(z)<2.3f)cost+=12;}
         for(int node:{Pelvis,Chest,Head,LFoot,RFoot})for(float height:{.35f,.65f,1.f}){
             Vec3 point=candidate+bodies[node].rest;point.y=floor+.1f+(point.y-.1f)*height;
             for(auto p:props){Vec3 normal;float depth;if(propSurface(p,point,bodies[node].radius+.06f,normal,depth))cost+=5+depth*15;}
@@ -142,7 +143,7 @@ void Simulation::controller(){
         footAnchor[steppingFoot].y=.1f+std::sin(stepPhase*3.14159265f)*.14f*(1-injury[steppingFoot==0?LKnee:RKnee]*.45f);
     }
     anchor=horizontal((footAnchor[0]+footAnchor[1])*.5f)-horizontal((bodies[LFoot].rest+bodies[RFoot].rest)*.5f);
-    float floor=terrainHeight(anchor.x,anchor.z);
+    float floor=supportHeight(anchor.x,anchor.z,std::max(bodies[LFoot].p.y,bodies[RFoot].p.y)+.25f);
     // Capture-point correction follows measured motion, rather than a replayed lean.
     Vec3 correction=horizontal(telemetry.com)-(footAnchor[0]+footAnchor[1])*.5f;
     correction.y=0;correction+=horizontal(comVel)*.16f;
@@ -158,11 +159,11 @@ void Simulation::controller(){
         if(state!=Recovering){
             target+=correction*(-std::max(0.f,b.rest.y-.35f)*.5f);
             if(i!=LFoot&&i!=RFoot)target.y-=compression*std::min(1.f,b.rest.y);
-            if((i==LHand||i==RHand)&&disturbance>.08f){
-                target.y+=disturbance*.35f;target+=impactDirection*(-disturbance*.15f);
+            if((i==LHand||i==RHand)&&(disturbance>.08f||threat>.1f)){
+                target.y+=std::max(disturbance,threat)*.35f;target+=impactDirection*(-disturbance*.15f);if(threat>.1f){target.z+=impactDirection.z*.25f;target.x+=impactDirection.x*.25f;}
             }
         }
-        if(i==LFoot||i==RFoot){target=footAnchor[i==LFoot?0:1];target.y+=terrainHeight(target.x,target.z);}
+        if(i==LFoot||i==RFoot){target=footAnchor[i==LFoot?0:1];target.y+=supportHeight(target.x,target.z,bodies[i].p.y+.24f);}
         if(state==Recovering){
             // Crouch then extend. Physical servos lift the body; no pose teleport.
             float height=.30f+.70f*recoveryProgress;
@@ -189,8 +190,8 @@ void Simulation::collide(Particle &b){
     float floor=terrainHeight(b.p.x,b.p.z)+b.radius;
     if(b.p.y<floor){b.p.y=floor;b.contact=true;}
     // Enclosed test area.
-    b.p.x=clamp(b.p.x,-3.6f+b.radius,3.6f-b.radius);
-    b.p.z=clamp(b.p.z,-3.6f+b.radius,3.6f-b.radius);
+    b.p.x=clamp(b.p.x,-bounds()+b.radius,bounds()-b.radius);
+    b.p.z=clamp(b.p.z,-bounds()+b.radius,bounds()-b.radius);
     for(auto box:boxes){
         Vec3 d=b.p-box.center;
         Vec3 penetration={box.half.x+b.radius-std::abs(d.x),box.half.y+b.radius-std::abs(d.y),box.half.z+b.radius-std::abs(d.z)};
@@ -210,7 +211,7 @@ int Simulation::spawnProp(int kind,Vec3 p,Vec3 v,float scale,float mass){
     const float bounce[PropKindCount]={.72f,.22f,.12f,.16f,.08f,.04f};
     const float friction[PropKindCount]={.015f,.008f,.14f,.1f,.15f,.2f};
     Vec3 half=sizes[kind]*scale;
-    p.x=clamp(p.x,-3.6f+half.x,3.6f-half.x);p.z=clamp(p.z,-3.6f+half.z,3.6f-half.z);
+    p.x=clamp(p.x,-bounds()+half.x,bounds()-half.x);p.z=clamp(p.z,-bounds()+half.z,bounds()-half.z);
     p.y=clamp(p.y,terrainHeight(p.x,p.z)+half.y,6);
     if(v.length()>20)v=v.normalized()*20;
     props.push_back({kind,p,v,half,half.x,mass>0?clamp(mass,.5f,20.f):masses[kind],bounce[kind],friction[kind],false});
@@ -245,8 +246,8 @@ void Simulation::solveProps(){
     for(auto &p:props){
         float floor=terrainHeight(p.p.x,p.p.z)+p.half.y;
         if(p.p.y<=floor+.001f){p.p.y=std::max(p.p.y,floor);p.contact=true;}
-        p.p.x=clamp(p.p.x,-3.6f+p.half.x,3.6f-p.half.x);
-        p.p.z=clamp(p.p.z,-3.6f+p.half.z,3.6f-p.half.z);
+        p.p.x=clamp(p.p.x,-bounds()+p.half.x,bounds()-p.half.x);
+        p.p.z=clamp(p.p.z,-bounds()+p.half.z,bounds()-p.half.z);
         for(auto box:boxes){
             Vec3 d=p.p-box.center,pen={box.half.x+p.half.x-std::abs(d.x),box.half.y+p.half.y-std::abs(d.y),box.half.z+p.half.z-std::abs(d.z)};
             if(pen.x>0&&pen.y>0&&pen.z>0){
@@ -298,6 +299,7 @@ void Simulation::step(){
     time+=dt;stateTime+=dt;
     disturbance=std::max(0.f,disturbance-dt*.55f);
     for(auto &h:injury)h=std::max(0.f,h-dt*(persistent?0.f:.16f));
+    updateVehicle();
     advanceProjectiles();
     measure();
     if(!active&&state!=Down)transition(Falling);
@@ -332,8 +334,8 @@ void Simulation::step(){
             float r=(bodies[i].radius+bodies[j].radius)*.7f;
             if(!adjacent&&(bodies[i].p-bodies[j].p).length()<r)solveDistance(i,j,r,.5f);
         }
-        for(auto &b:bodies)collide(b);
-        solveProps();collideProps();
+        for(auto &b:bodies){collide(b);collideVehicle(b);}
+        solveProps();collideVehicleProps();collideProps();
         // Capsule midpoints prevent long bones cutting through the floor.
         for(auto l:links){auto &a=bodies[l.a],&b=bodies[l.b];Vec3 mid=(a.p+b.p)*.5f;float depth=terrainHeight(mid.x,mid.z)+l.radius-mid.y;if(depth>0){a.p.y+=depth;b.p.y+=depth;}}
     }
@@ -374,18 +376,18 @@ void Simulation::step(){
     if(neural){float floor=terrainHeight(bodies[Pelvis].p.x,bodies[Pelvis].p.z);recoveryProgress=clamp((bodies[Pelvis].p.y-floor-.2f)/.84f,0,1);float tilt=horizontal(bodies[Chest].p-bodies[Pelvis].p).length();transition(bodies[Pelvis].p.y-floor<.5f?Down:bodies[Pelvis].p.y-floor<.8f||tilt>.3f?Falling:telemetry.balanceError>.08f||telemetry.speed>.5f?Reacting:Balanced);return;}
     if(state==Balanced||state==Reacting||state==Stumbling){
         float tilt=horizontal(bodies[Chest].p-bodies[Pelvis].p).length();
-        if(bodies[Pelvis].p.y<.62f||tilt>.36f||telemetry.balanceError>.65f)transition(Falling);
+        if(bodies[Pelvis].p.y-supportHeight(bodies[Pelvis].p.x,bodies[Pelvis].p.z,bodies[Pelvis].p.y)<.62f||tilt>.36f||telemetry.balanceError>.65f)transition(Falling);
         else if(state==Reacting&&stateTime>1.0f&&telemetry.speed<.3f)transition(Balanced);
         else if(state==Stumbling&&stateTime>1.4f&&telemetry.speed<.35f&&telemetry.balanceError<.12f)transition(Balanced);
     }else if(state==Falling){
-        if(telemetry.energy<4&&bodies[Pelvis].p.y<.5f)settleTime+=dt;else settleTime=0;
+        if(telemetry.energy<4&&bodies[Pelvis].p.y-supportHeight(bodies[Pelvis].p.x,bodies[Pelvis].p.z,bodies[Pelvis].p.y)<.5f)settleTime+=dt;else settleTime=0;
         if(settleTime>.35f)transition(Down);
     }else if(state==Down){if(autoRecover&&active&&stateTime>.65f)recover();}
     else if(state==Recovering){
         if(recoveryProgress>.92f&&bodies[Pelvis].p.y>terrainHeight(anchor.x,anchor.z)+.85f&&telemetry.speed<.45f)transition(Balanced);
         // If pinned or knocked off the support plan, find another foothold and keep trying.
         if(stateTime>6&&telemetry.poseError>.3f){chooseRecoverySupport();recoveryProgress=std::min(recoveryProgress,.45f);stateTime=0;recoveryAttempts++;}
-        if(stateTime>9&&bodies[Pelvis].p.y<.5f)transition(Down);
+        if(stateTime>9&&bodies[Pelvis].p.y-supportHeight(bodies[Pelvis].p.x,bodies[Pelvis].p.z,bodies[Pelvis].p.y)<.5f)transition(Down);
     }
 }
 }

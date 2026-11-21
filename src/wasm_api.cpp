@@ -21,7 +21,19 @@ static float stats[32];
 static float projectileFrame[reflex::Simulation::maxProjectiles*12];
 static float hurtFrame[reflex::Count];
 static float propFrame[reflex::Simulation::maxProps*12];
+static float fixtureFrame[32*5],carFrame[16];
 extern "C" {
+API int reflex_add_fixture(int kind,float x,float y,float z,float scale){return sim.addFixture(kind,{x,y,z},scale);}
+API void reflex_edit_fixture(int i,float x,float y,float z,float scale){sim.editFixture(i,{x,y,z},scale);}
+API void reflex_remove_fixture(int i){sim.removeFixture(i);}
+API int reflex_fixture_count(){return sim.fixtures.size();}
+API float* reflex_fixtures(){for(size_t i=0;i<sim.fixtures.size();i++){auto f=sim.fixtures[i];int k=i*5;fixtureFrame[k]=f.kind;fixtureFrame[k+1]=f.p.x;fixtureFrame[k+2]=f.p.y;fixtureFrame[k+3]=f.p.z;fixtureFrame[k+4]=f.scale;}return fixtureFrame;}
+API void reflex_vehicle(int enabled,float x,float y,float z,float yaw){sim.setVehicle(enabled!=0,{x,y,z},yaw);}
+API void reflex_drive(float throttle,float steering,float brake){sim.drive(throttle,steering,brake);}
+API float* reflex_car(){auto c=sim.car;carFrame[0]=c.enabled;carFrame[1]=c.p.x;carFrame[2]=c.p.y;carFrame[3]=c.p.z;carFrame[4]=c.yaw;carFrame[5]=c.speed;carFrame[6]=c.steering;carFrame[7]=c.wheel;carFrame[8]=c.pitch;carFrame[9]=c.roll;carFrame[10]=c.hits;carFrame[11]=sim.threat;return carFrame;}
+API void reflex_move_subject(float x,float y,float z){sim.placeSubject({x,y,z});}
+API void reflex_edit_prop(int i,float x,float y,float z){if(i>=0&&i<int(sim.props.size())&&std::isfinite(x)&&std::isfinite(y)&&std::isfinite(z)){auto &p=sim.props[i];p.p={std::clamp(x,-10.f,10.f),std::clamp(y,p.half.y,6.f),std::clamp(z,-10.f,10.f)};p.v={};}}
+API void reflex_remove_prop(int i){if(i>=0&&i<int(sim.props.size()))sim.props.erase(sim.props.begin()+i);}
 API float* reflex_brain_weights(){return sim.brainWeights.data();}
 API int reflex_brain_weight_count(){return sim.weightCount;}
 API void reflex_brain_mode(int enabled){sim.neural=enabled!=0;sim.brainTick=0;sim.motors.fill(0);}
@@ -39,7 +51,7 @@ API void reflex_heal(){sim.injury.fill(0);for(auto &s:companions)s.injury.fill(0
 API void reflex_grab(int joint,float x,float y,float z){sim.grab(joint,{x,y,z});}
 API void reflex_release(){sim.release();}
 API float* reflex_others(){for(int j=0;j<population-1;j++)for(int i=0;i<reflex::Count;i++){auto b=companions[j].bodies[i];int k=j*112+i*7;others[k]=b.p.x;others[k+1]=b.p.y;others[k+2]=b.p.z;others[k+3]=b.radius;others[k+4]=b.v.x;others[k+5]=b.v.y;others[k+6]=b.v.z;}return others;}
-API void reflex_step(){sim.step();for(int i=0;i<population-1;i++)companions[i].step();for(int i=0;i<population;i++)for(int j=i+1;j<population;j++)contacts(i==0?sim:companions[i-1],j==0?sim:companions[j-1]);}
+API void reflex_step(){sim.step();for(int i=0;i<population-1;i++){companions[i].fixtures=sim.fixtures;companions[i].rebuildFixtures();companions[i].car=sim.car;companions[i].vehicleFollower=true;companions[i].step();}for(int i=0;i<population;i++)for(int j=i+1;j<population;j++)contacts(i==0?sim:companions[i-1],j==0?sim:companions[j-1]);}
 API void reflex_impulse(int body,float x,float y,float z,float magnitude){sim.impulse(body,{x,y,z},magnitude);}
 API void reflex_config(float gain,int active,int recovery){sim.gain=std::fmax(.1f,std::fmin(gain,2.f));sim.active=active!=0;sim.autoRecover=recovery!=0;for(auto &s:companions){s.gain=sim.gain;s.active=sim.active;s.autoRecover=sim.autoRecover;}}
 API int reflex_spawn(int kind,float x,float y,float z,float vx,float vy,float vz,float scale,float mass){return sim.spawnProp(kind,{x,y,z},{vx,vy,vz},scale,mass);}
@@ -62,6 +74,7 @@ API float* reflex_stats(){
     stats[15]=sim.bodies[reflex::LFoot].contact;stats[16]=sim.bodies[reflex::RFoot].contact;stats[17]=sim.props.size();
     stats[18]=0;for(float h:sim.injury)stats[18]=std::max(stats[18],h);
     stats[19]=sim.recoveryProgress;stats[20]=sim.shotCount;stats[21]=sim.hitCount;stats[22]=sim.lastHit;stats[23]=sim.recoveryAttempts;
+    stats[24]=sim.car.speed;stats[25]=sim.car.hits;stats[26]=sim.threat;stats[27]=sim.response;stats[28]=sim.fixtures.size();
     return stats;
 }
 }

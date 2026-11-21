@@ -20,7 +20,7 @@ static float boxTime(Vec3 p,Vec3 d,Vec3 center,Vec3 half){
     }return entry;
 }
 bool Simulation::shoot(Vec3 origin,Vec3 direction,float power){
-    if(projectiles.size()>=maxProjectiles||!std::isfinite(origin.length())||!std::isfinite(direction.length())||!std::isfinite(power)||direction.length()<1e-5f||origin.length()>20)return false;
+    if(projectiles.size()>=maxProjectiles||!std::isfinite(origin.length())||!std::isfinite(direction.length())||!std::isfinite(power)||direction.length()<1e-5f||origin.length()>80)return false;
     power=std::clamp(power,5.f,95.f);projectiles.push_back({origin,origin,direction.normalized()*55,power,0,-1,true});shotCount++;return true;
 }
 void Simulation::advanceProjectiles(){
@@ -35,6 +35,11 @@ void Simulation::advanceProjectiles(){
         }
         for(size_t i=0;i<props.size();i++){auto p=props[i];float t=p.kind<=SteelBall?sphereTime(shot.p,travel,p.p,p.radius+radius):boxTime(shot.p,travel,p.p,p.half+Vec3{radius,radius,radius});if(t<earliest){earliest=t;body=-1;prop=static_cast<int>(i);}}
         for(auto box:boxes){float t=boxTime(shot.p,travel,box.center,box.half+Vec3{radius,radius,radius});if(t<earliest){earliest=t;body=prop=-1;}}
+        if(car.enabled){
+            auto local=[&](Vec3 p){float c=std::cos(car.yaw),s=std::sin(car.yaw);return Vec3{c*p.x-s*p.z,p.y,s*p.x+c*p.z};};
+            Vec3 p=local(shot.p-car.p),d=local(travel);
+            for(auto box:{Box{{0,-.13f,0},{.88f,.30f,2.12f}},Box{{0,.40f,-.05f},{.75f,.30f,1.05f}}}){float t=boxTime(p,d,box.center,box.half+Vec3{radius,radius,radius});if(t<earliest){earliest=t;body=prop=-1;}}
+        }
         // Heightfield terrain interception along the swept interval.
         for(int i=0;i<=32;i++){float t=i/32.f;Vec3 q=shot.p+travel*t;if(q.y<=terrainHeight(q.x,q.z)+radius&&t<earliest){earliest=t;body=prop=-1;break;}}
         if(earliest<=1){
@@ -46,7 +51,7 @@ void Simulation::advanceProjectiles(){
                 if(body==Head||body==Chest)injury[Pelvis]=std::min(.6f,injury[Pelvis]+shot.power/350.f);
             }else if(prop>=0){props[prop].v+=direction*(shot.power/props[prop].mass);if(props[prop].v.length()>30)props[prop].v=props[prop].v.normalized()*30;lastHit=-2;}
             else lastHit=-1;
-        }else{shot.p+=travel;if(shot.age>2||shot.p.length()>15){shot.flying=false;shot.age=.4f;lastHit=-1;}}
+        }else{shot.p+=travel;if(shot.age>2||shot.p.length()>80){shot.flying=false;shot.age=.4f;lastHit=-1;}}
     }
     projectiles.erase(std::remove_if(projectiles.begin(),projectiles.end(),[](const Projectile& p){return !p.flying&&p.age>.3f;}),projectiles.end());
 }
