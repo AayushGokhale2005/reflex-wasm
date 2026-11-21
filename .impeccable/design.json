@@ -1,544 +1,384 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-13T23:54:06.565679+00:00",
+  "generatedAt": "2026-11-21T00:52:36.916936+00:00",
   "title": "Design System: Reflex",
   "extensions": {
     "colorMeta": {
-      "paper": {
+      "bg": {
         "role": "neutral",
-        "displayName": "Paper",
+        "displayName": "Bg",
         "tonalRamp": [
-          "oklch(15% 0.0121 101.49)",
-          "oklch(26% 0.0121 101.49)",
-          "oklch(38% 0.0121 101.49)",
-          "oklch(49% 0.0121 101.49)",
-          "oklch(61% 0.0121 101.49)",
-          "oklch(72% 0.0121 101.49)",
-          "oklch(84% 0.0121 101.49)",
-          "oklch(95% 0.0121 101.49)"
+          "oklch(15% 0.0083 264.40)",
+          "oklch(27% 0.0083 264.40)",
+          "oklch(38% 0.0083 264.40)",
+          "oklch(50% 0.0083 264.40)",
+          "oklch(61% 0.0083 264.40)",
+          "oklch(73% 0.0083 264.40)",
+          "oklch(84% 0.0083 264.40)",
+          "oklch(95% 0.0083 264.40)"
         ]
       },
-      "rail": {
+      "panel": {
         "role": "neutral",
-        "displayName": "Rail",
+        "displayName": "Panel",
         "tonalRamp": [
-          "oklch(15% 0.0237 120.25)",
-          "oklch(26% 0.0237 120.25)",
-          "oklch(38% 0.0237 120.25)",
-          "oklch(49% 0.0237 120.25)",
-          "oklch(61% 0.0237 120.25)",
-          "oklch(72% 0.0237 120.25)",
-          "oklch(84% 0.0237 120.25)",
-          "oklch(95% 0.0237 120.25)"
+          "oklch(15% 0.0097 268.32)",
+          "oklch(27% 0.0097 268.32)",
+          "oklch(38% 0.0097 268.32)",
+          "oklch(50% 0.0097 268.32)",
+          "oklch(61% 0.0097 268.32)",
+          "oklch(73% 0.0097 268.32)",
+          "oklch(84% 0.0097 268.32)",
+          "oklch(95% 0.0097 268.32)"
         ]
       },
-      "viewport": {
+      "panel-raised": {
         "role": "neutral",
-        "displayName": "Viewport",
+        "displayName": "Panel Raised",
         "tonalRamp": [
-          "oklch(15% 0.0178 120.69)",
-          "oklch(26% 0.0178 120.69)",
-          "oklch(38% 0.0178 120.69)",
-          "oklch(49% 0.0178 120.69)",
-          "oklch(61% 0.0178 120.69)",
-          "oklch(72% 0.0178 120.69)",
-          "oklch(84% 0.0178 120.69)",
-          "oklch(95% 0.0178 120.69)"
+          "oklch(15% 0.0112 271.03)",
+          "oklch(27% 0.0112 271.03)",
+          "oklch(38% 0.0112 271.03)",
+          "oklch(50% 0.0112 271.03)",
+          "oklch(61% 0.0112 271.03)",
+          "oklch(73% 0.0112 271.03)",
+          "oklch(84% 0.0112 271.03)",
+          "oklch(95% 0.0112 271.03)"
         ]
       },
-      "ink": {
+      "field": {
         "role": "neutral",
-        "displayName": "Ink",
+        "displayName": "Field",
         "tonalRamp": [
-          "oklch(15% 0.0100 151.49)",
-          "oklch(26% 0.0100 151.49)",
-          "oklch(38% 0.0100 151.49)",
-          "oklch(49% 0.0100 151.49)",
-          "oklch(61% 0.0100 151.49)",
-          "oklch(72% 0.0100 151.49)",
-          "oklch(84% 0.0100 151.49)",
-          "oklch(95% 0.0100 151.49)"
+          "oklch(15% 0.0082 264.41)",
+          "oklch(27% 0.0082 264.41)",
+          "oklch(38% 0.0082 264.41)",
+          "oklch(50% 0.0082 264.41)",
+          "oklch(61% 0.0082 264.41)",
+          "oklch(73% 0.0082 264.41)",
+          "oklch(84% 0.0082 264.41)",
+          "oklch(95% 0.0082 264.41)"
         ]
       },
-      "muted": {
+      "edge": {
         "role": "neutral",
-        "displayName": "Muted",
+        "displayName": "Edge",
         "tonalRamp": [
-          "oklch(15% 0.0183 145.27)",
-          "oklch(26% 0.0183 145.27)",
-          "oklch(38% 0.0183 145.27)",
-          "oklch(49% 0.0183 145.27)",
-          "oklch(61% 0.0183 145.27)",
-          "oklch(72% 0.0183 145.27)",
-          "oklch(84% 0.0183 145.27)",
-          "oklch(95% 0.0183 145.27)"
+          "oklch(15% 0.0069 258.37)",
+          "oklch(27% 0.0069 258.37)",
+          "oklch(38% 0.0069 258.37)",
+          "oklch(50% 0.0069 258.37)",
+          "oklch(61% 0.0069 258.37)",
+          "oklch(73% 0.0069 258.37)",
+          "oklch(84% 0.0069 258.37)",
+          "oklch(95% 0.0069 258.37)"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Line",
         "tonalRamp": [
-          "oklch(15% 0.0173 121.85)",
-          "oklch(26% 0.0173 121.85)",
-          "oklch(38% 0.0173 121.85)",
-          "oklch(49% 0.0173 121.85)",
-          "oklch(61% 0.0173 121.85)",
-          "oklch(72% 0.0173 121.85)",
-          "oklch(84% 0.0173 121.85)",
-          "oklch(95% 0.0173 121.85)"
+          "oklch(15% 0.0127 267.18)",
+          "oklch(27% 0.0127 267.18)",
+          "oklch(38% 0.0127 267.18)",
+          "oklch(50% 0.0127 267.18)",
+          "oklch(61% 0.0127 267.18)",
+          "oklch(73% 0.0127 267.18)",
+          "oklch(84% 0.0127 267.18)",
+          "oklch(95% 0.0127 267.18)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "tonalRamp": [
+          "oklch(15% 0.0075 260.73)",
+          "oklch(27% 0.0075 260.73)",
+          "oklch(38% 0.0075 260.73)",
+          "oklch(50% 0.0075 260.73)",
+          "oklch(61% 0.0075 260.73)",
+          "oklch(73% 0.0075 260.73)",
+          "oklch(84% 0.0075 260.73)",
+          "oklch(95% 0.0075 260.73)"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle",
+        "tonalRamp": [
+          "oklch(15% 0.0164 257.21)",
+          "oklch(27% 0.0164 257.21)",
+          "oklch(38% 0.0164 257.21)",
+          "oklch(50% 0.0164 257.21)",
+          "oklch(61% 0.0164 257.21)",
+          "oklch(73% 0.0164 257.21)",
+          "oklch(84% 0.0164 257.21)",
+          "oklch(95% 0.0164 257.21)"
         ]
       },
       "accent": {
         "role": "primary",
         "displayName": "Accent",
         "tonalRamp": [
-          "oklch(15% 0.0571 140.35)",
-          "oklch(26% 0.0571 140.35)",
-          "oklch(38% 0.0571 140.35)",
-          "oklch(49% 0.0571 140.35)",
-          "oklch(61% 0.0571 140.35)",
-          "oklch(72% 0.0571 140.35)",
-          "oklch(84% 0.0571 140.35)",
-          "oklch(95% 0.0571 140.35)"
+          "oklch(15% 0.0896 252.01)",
+          "oklch(27% 0.0896 252.01)",
+          "oklch(38% 0.0896 252.01)",
+          "oklch(50% 0.0896 252.01)",
+          "oklch(61% 0.0896 252.01)",
+          "oklch(73% 0.0896 252.01)",
+          "oklch(84% 0.0896 252.01)",
+          "oklch(95% 0.0896 252.01)"
         ]
       },
-      "accent-hover": {
+      "active": {
         "role": "primary",
-        "displayName": "Accent Hover",
+        "displayName": "Active",
         "tonalRamp": [
-          "oklch(15% 0.0648 139.47)",
-          "oklch(26% 0.0648 139.47)",
-          "oklch(38% 0.0648 139.47)",
-          "oklch(49% 0.0648 139.47)",
-          "oklch(61% 0.0648 139.47)",
-          "oklch(72% 0.0648 139.47)",
-          "oklch(84% 0.0648 139.47)",
-          "oklch(95% 0.0648 139.47)"
-        ]
-      },
-      "soft": {
-        "role": "primary",
-        "displayName": "Soft",
-        "tonalRamp": [
-          "oklch(15% 0.0165 118.15)",
-          "oklch(26% 0.0165 118.15)",
-          "oklch(38% 0.0165 118.15)",
-          "oklch(49% 0.0165 118.15)",
-          "oklch(61% 0.0165 118.15)",
-          "oklch(72% 0.0165 118.15)",
-          "oklch(84% 0.0165 118.15)",
-          "oklch(95% 0.0165 118.15)"
+          "oklch(15% 0.0519 253.14)",
+          "oklch(27% 0.0519 253.14)",
+          "oklch(38% 0.0519 253.14)",
+          "oklch(50% 0.0519 253.14)",
+          "oklch(61% 0.0519 253.14)",
+          "oklch(73% 0.0519 253.14)",
+          "oklch(84% 0.0519 253.14)",
+          "oklch(95% 0.0519 253.14)"
         ]
       },
       "orange": {
         "role": "secondary",
         "displayName": "Orange",
         "tonalRamp": [
-          "oklch(15% 0.1198 48.49)",
-          "oklch(26% 0.1198 48.49)",
-          "oklch(38% 0.1198 48.49)",
-          "oklch(49% 0.1198 48.49)",
-          "oklch(61% 0.1198 48.49)",
-          "oklch(72% 0.1198 48.49)",
-          "oklch(84% 0.1198 48.49)",
-          "oklch(95% 0.1198 48.49)"
+          "oklch(15% 0.1134 72.00)",
+          "oklch(27% 0.1134 72.00)",
+          "oklch(38% 0.1134 72.00)",
+          "oklch(50% 0.1134 72.00)",
+          "oklch(61% 0.1134 72.00)",
+          "oklch(73% 0.1134 72.00)",
+          "oklch(84% 0.1134 72.00)",
+          "oklch(95% 0.1134 72.00)"
         ]
       },
-      "selected": {
-        "role": "primary",
-        "displayName": "Selected",
+      "red": {
+        "role": "secondary",
+        "displayName": "Red",
         "tonalRamp": [
-          "oklch(15% 0.0488 130.40)",
-          "oklch(26% 0.0488 130.40)",
-          "oklch(38% 0.0488 130.40)",
-          "oklch(49% 0.0488 130.40)",
-          "oklch(61% 0.0488 130.40)",
-          "oklch(72% 0.0488 130.40)",
-          "oklch(84% 0.0488 130.40)",
-          "oklch(95% 0.0488 130.40)"
+          "oklch(15% 0.1003 22.22)",
+          "oklch(27% 0.1003 22.22)",
+          "oklch(38% 0.1003 22.22)",
+          "oklch(50% 0.1003 22.22)",
+          "oklch(61% 0.1003 22.22)",
+          "oklch(73% 0.1003 22.22)",
+          "oklch(84% 0.1003 22.22)",
+          "oklch(95% 0.1003 22.22)"
         ]
       },
-      "selected-border": {
-        "role": "primary",
-        "displayName": "Selected Border",
+      "green": {
+        "role": "secondary",
+        "displayName": "Green",
         "tonalRamp": [
-          "oklch(15% 0.0645 128.79)",
-          "oklch(26% 0.0645 128.79)",
-          "oklch(38% 0.0645 128.79)",
-          "oklch(49% 0.0645 128.79)",
-          "oklch(61% 0.0645 128.79)",
-          "oklch(72% 0.0645 128.79)",
-          "oklch(84% 0.0645 128.79)",
-          "oklch(95% 0.0645 128.79)"
+          "oklch(15% 0.0765 146.47)",
+          "oklch(27% 0.0765 146.47)",
+          "oklch(38% 0.0765 146.47)",
+          "oklch(50% 0.0765 146.47)",
+          "oklch(61% 0.0765 146.47)",
+          "oklch(73% 0.0765 146.47)",
+          "oklch(84% 0.0765 146.47)",
+          "oklch(95% 0.0765 146.47)"
         ]
       },
-      "selected-ink": {
-        "role": "primary",
-        "displayName": "Selected Ink",
+      "blue": {
+        "role": "secondary",
+        "displayName": "Blue",
         "tonalRamp": [
-          "oklch(15% 0.0521 142.44)",
-          "oklch(26% 0.0521 142.44)",
-          "oklch(38% 0.0521 142.44)",
-          "oklch(49% 0.0521 142.44)",
-          "oklch(61% 0.0521 142.44)",
-          "oklch(72% 0.0521 142.44)",
-          "oklch(84% 0.0521 142.44)",
-          "oklch(95% 0.0521 142.44)"
+          "oklch(15% 0.0896 252.01)",
+          "oklch(27% 0.0896 252.01)",
+          "oklch(38% 0.0896 252.01)",
+          "oklch(50% 0.0896 252.01)",
+          "oklch(61% 0.0896 252.01)",
+          "oklch(73% 0.0896 252.01)",
+          "oklch(84% 0.0896 252.01)",
+          "oklch(95% 0.0896 252.01)"
+        ]
+      },
+      "button": {
+        "role": "neutral",
+        "displayName": "Button",
+        "tonalRamp": [
+          "oklch(15% 0.0130 267.15)",
+          "oklch(27% 0.0130 267.15)",
+          "oklch(38% 0.0130 267.15)",
+          "oklch(50% 0.0130 267.15)",
+          "oklch(61% 0.0130 267.15)",
+          "oklch(73% 0.0130 267.15)",
+          "oklch(84% 0.0130 267.15)",
+          "oklch(95% 0.0130 267.15)"
+        ]
+      },
+      "button-hover": {
+        "role": "neutral",
+        "displayName": "Button Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0181 264.34)",
+          "oklch(27% 0.0181 264.34)",
+          "oklch(38% 0.0181 264.34)",
+          "oklch(50% 0.0181 264.34)",
+          "oklch(61% 0.0181 264.34)",
+          "oklch(73% 0.0181 264.34)",
+          "oklch(84% 0.0181 264.34)",
+          "oklch(95% 0.0181 264.34)"
+        ]
+      },
+      "button-primary": {
+        "role": "primary",
+        "displayName": "Button Primary",
+        "tonalRamp": [
+          "oklch(15% 0.0791 251.39)",
+          "oklch(27% 0.0791 251.39)",
+          "oklch(38% 0.0791 251.39)",
+          "oklch(50% 0.0791 251.39)",
+          "oklch(61% 0.0791 251.39)",
+          "oklch(73% 0.0791 251.39)",
+          "oklch(84% 0.0791 251.39)",
+          "oklch(95% 0.0791 251.39)"
+        ]
+      },
+      "button-primary-hover": {
+        "role": "primary",
+        "displayName": "Button Primary Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0832 251.19)",
+          "oklch(27% 0.0832 251.19)",
+          "oklch(38% 0.0832 251.19)",
+          "oklch(50% 0.0832 251.19)",
+          "oklch(61% 0.0832 251.19)",
+          "oklch(73% 0.0832 251.19)",
+          "oklch(84% 0.0832 251.19)",
+          "oklch(95% 0.0832 251.19)"
+        ]
+      },
+      "button-quiet": {
+        "role": "neutral",
+        "displayName": "Button Quiet",
+        "tonalRamp": [
+          "oklch(15% 0.0131 267.13)",
+          "oklch(27% 0.0131 267.13)",
+          "oklch(38% 0.0131 267.13)",
+          "oklch(50% 0.0131 267.13)",
+          "oklch(61% 0.0131 267.13)",
+          "oklch(73% 0.0131 267.13)",
+          "oklch(84% 0.0131 267.13)",
+          "oklch(95% 0.0131 267.13)"
         ]
       },
       "control-border": {
         "role": "neutral",
         "displayName": "Control Border",
         "tonalRamp": [
-          "oklch(15% 0.0400 127.68)",
-          "oklch(26% 0.0400 127.68)",
-          "oklch(38% 0.0400 127.68)",
-          "oklch(49% 0.0400 127.68)",
-          "oklch(61% 0.0400 127.68)",
-          "oklch(72% 0.0400 127.68)",
-          "oklch(84% 0.0400 127.68)",
-          "oklch(95% 0.0400 127.68)"
+          "oklch(15% 0.0145 264.39)",
+          "oklch(27% 0.0145 264.39)",
+          "oklch(38% 0.0145 264.39)",
+          "oklch(50% 0.0145 264.39)",
+          "oklch(61% 0.0145 264.39)",
+          "oklch(73% 0.0145 264.39)",
+          "oklch(84% 0.0145 264.39)",
+          "oklch(95% 0.0145 264.39)"
         ]
       },
-      "preset": {
-        "role": "primary",
-        "displayName": "Preset",
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
         "tonalRamp": [
-          "oklch(15% 0.0210 121.88)",
-          "oklch(26% 0.0210 121.88)",
-          "oklch(38% 0.0210 121.88)",
-          "oklch(49% 0.0210 121.88)",
-          "oklch(61% 0.0210 121.88)",
-          "oklch(72% 0.0210 121.88)",
-          "oklch(84% 0.0210 121.88)",
-          "oklch(95% 0.0210 121.88)"
-        ]
-      },
-      "preset-hover": {
-        "role": "primary",
-        "displayName": "Preset Hover",
-        "tonalRamp": [
-          "oklch(15% 0.0204 118.95)",
-          "oklch(26% 0.0204 118.95)",
-          "oklch(38% 0.0204 118.95)",
-          "oklch(49% 0.0204 118.95)",
-          "oklch(61% 0.0204 118.95)",
-          "oklch(72% 0.0204 118.95)",
-          "oklch(84% 0.0204 118.95)",
-          "oklch(95% 0.0204 118.95)"
-        ]
-      },
-      "preset-ink": {
-        "role": "primary",
-        "displayName": "Preset Ink",
-        "tonalRamp": [
-          "oklch(15% 0.0309 137.92)",
-          "oklch(26% 0.0309 137.92)",
-          "oklch(38% 0.0309 137.92)",
-          "oklch(49% 0.0309 137.92)",
-          "oklch(61% 0.0309 137.92)",
-          "oklch(72% 0.0309 137.92)",
-          "oklch(84% 0.0309 137.92)",
-          "oklch(95% 0.0309 137.92)"
-        ]
-      },
-      "balance": {
-        "role": "secondary",
-        "displayName": "Balance",
-        "tonalRamp": [
-          "oklch(15% 0.1113 76.85)",
-          "oklch(26% 0.1113 76.85)",
-          "oklch(38% 0.1113 76.85)",
-          "oklch(49% 0.1113 76.85)",
-          "oklch(61% 0.1113 76.85)",
-          "oklch(72% 0.1113 76.85)",
-          "oklch(84% 0.1113 76.85)",
-          "oklch(95% 0.1113 76.85)"
-        ]
-      },
-      "support": {
-        "role": "secondary",
-        "displayName": "Support",
-        "tonalRamp": [
-          "oklch(15% 0.1081 126.37)",
-          "oklch(26% 0.1081 126.37)",
-          "oklch(38% 0.1081 126.37)",
-          "oklch(49% 0.1081 126.37)",
-          "oklch(61% 0.1081 126.37)",
-          "oklch(72% 0.1081 126.37)",
-          "oklch(84% 0.1081 126.37)",
-          "oklch(95% 0.1081 126.37)"
-        ]
-      },
-      "speed": {
-        "role": "secondary",
-        "displayName": "Speed",
-        "tonalRamp": [
-          "oklch(15% 0.0582 184.93)",
-          "oklch(26% 0.0582 184.93)",
-          "oklch(38% 0.0582 184.93)",
-          "oklch(49% 0.0582 184.93)",
-          "oklch(61% 0.0582 184.93)",
-          "oklch(72% 0.0582 184.93)",
-          "oklch(84% 0.0582 184.93)",
-          "oklch(95% 0.0582 184.93)"
-        ]
-      },
-      "ready": {
-        "role": "secondary",
-        "displayName": "Ready",
-        "tonalRamp": [
-          "oklch(15% 0.0855 128.48)",
-          "oklch(26% 0.0855 128.48)",
-          "oklch(38% 0.0855 128.48)",
-          "oklch(49% 0.0855 128.48)",
-          "oklch(61% 0.0855 128.48)",
-          "oklch(72% 0.0855 128.48)",
-          "oklch(84% 0.0855 128.48)",
-          "oklch(95% 0.0855 128.48)"
+          "oklch(15% 0.0160 266.52)",
+          "oklch(27% 0.0160 266.52)",
+          "oklch(38% 0.0160 266.52)",
+          "oklch(50% 0.0160 266.52)",
+          "oklch(61% 0.0160 266.52)",
+          "oklch(73% 0.0160 266.52)",
+          "oklch(84% 0.0160 266.52)",
+          "oklch(95% 0.0160 266.52)"
         ]
       },
       "white": {
         "role": "neutral",
         "displayName": "White",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(38% 0.0000 0.00)",
-          "oklch(49% 0.0000 0.00)",
-          "oklch(61% 0.0000 0.00)",
-          "oklch(72% 0.0000 0.00)",
-          "oklch(84% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
-        ]
-      },
-      "bench": {
-        "role": "neutral",
-        "displayName": "Bench",
-        "tonalRamp": [
-          "oklch(15% 0.0166 141.70)",
-          "oklch(26% 0.0166 141.70)",
-          "oklch(38% 0.0166 141.70)",
-          "oklch(49% 0.0166 141.70)",
-          "oklch(61% 0.0166 141.70)",
-          "oklch(72% 0.0166 141.70)",
-          "oklch(84% 0.0166 141.70)",
-          "oklch(95% 0.0166 141.70)"
-        ]
-      },
-      "bezel": {
-        "role": "neutral",
-        "displayName": "Bezel",
-        "tonalRamp": [
-          "oklch(15% 0.0195 139.43)",
-          "oklch(26% 0.0195 139.43)",
-          "oklch(38% 0.0195 139.43)",
-          "oklch(49% 0.0195 139.43)",
-          "oklch(61% 0.0195 139.43)",
-          "oklch(72% 0.0195 139.43)",
-          "oklch(84% 0.0195 139.43)",
-          "oklch(95% 0.0195 139.43)"
-        ]
-      },
-      "display": {
-        "role": "neutral",
-        "displayName": "Display",
-        "tonalRamp": [
-          "oklch(15% 0.0277 142.91)",
-          "oklch(26% 0.0277 142.91)",
-          "oklch(38% 0.0277 142.91)",
-          "oklch(49% 0.0277 142.91)",
-          "oklch(61% 0.0277 142.91)",
-          "oklch(72% 0.0277 142.91)",
-          "oklch(84% 0.0277 142.91)",
-          "oklch(95% 0.0277 142.91)"
-        ]
-      },
-      "display-ink": {
-        "role": "neutral",
-        "displayName": "Display Ink",
-        "tonalRamp": [
-          "oklch(15% 0.0782 125.05)",
-          "oklch(26% 0.0782 125.05)",
-          "oklch(38% 0.0782 125.05)",
-          "oklch(49% 0.0782 125.05)",
-          "oklch(61% 0.0782 125.05)",
-          "oklch(72% 0.0782 125.05)",
-          "oklch(84% 0.0782 125.05)",
-          "oklch(95% 0.0782 125.05)"
-        ]
-      },
-      "chart": {
-        "role": "neutral",
-        "displayName": "Chart",
-        "tonalRamp": [
-          "oklch(15% 0.0299 143.01)",
-          "oklch(26% 0.0299 143.01)",
-          "oklch(38% 0.0299 143.01)",
-          "oklch(49% 0.0299 143.01)",
-          "oklch(61% 0.0299 143.01)",
-          "oklch(72% 0.0299 143.01)",
-          "oklch(84% 0.0299 143.01)",
-          "oklch(95% 0.0299 143.01)"
-        ]
-      },
-      "chart-ink": {
-        "role": "neutral",
-        "displayName": "Chart Ink",
-        "tonalRamp": [
-          "oklch(15% 0.0416 128.32)",
-          "oklch(26% 0.0416 128.32)",
-          "oklch(38% 0.0416 128.32)",
-          "oklch(49% 0.0416 128.32)",
-          "oklch(61% 0.0416 128.32)",
-          "oklch(72% 0.0416 128.32)",
-          "oklch(84% 0.0416 128.32)",
-          "oklch(95% 0.0416 128.32)"
-        ]
-      },
-      "pad": {
-        "role": "neutral",
-        "displayName": "Pad",
-        "tonalRamp": [
-          "oklch(15% 0.0640 93.73)",
-          "oklch(26% 0.0640 93.73)",
-          "oklch(38% 0.0640 93.73)",
-          "oklch(49% 0.0640 93.73)",
-          "oklch(61% 0.0640 93.73)",
-          "oklch(72% 0.0640 93.73)",
-          "oklch(84% 0.0640 93.73)",
-          "oklch(95% 0.0640 93.73)"
-        ]
-      },
-      "pad-ink": {
-        "role": "neutral",
-        "displayName": "Pad Ink",
-        "tonalRamp": [
-          "oklch(15% 0.0318 87.84)",
-          "oklch(26% 0.0318 87.84)",
-          "oklch(38% 0.0318 87.84)",
-          "oklch(49% 0.0318 87.84)",
-          "oklch(61% 0.0318 87.84)",
-          "oklch(72% 0.0318 87.84)",
-          "oklch(84% 0.0318 87.84)",
-          "oklch(95% 0.0318 87.84)"
-        ]
-      },
-      "pad-rule": {
-        "role": "neutral",
-        "displayName": "Pad Rule",
-        "tonalRamp": [
-          "oklch(15% 0.0416 116.54)",
-          "oklch(26% 0.0416 116.54)",
-          "oklch(38% 0.0416 116.54)",
-          "oklch(49% 0.0416 116.54)",
-          "oklch(61% 0.0416 116.54)",
-          "oklch(72% 0.0416 116.54)",
-          "oklch(84% 0.0416 116.54)",
-          "oklch(95% 0.0416 116.54)"
-        ]
-      },
-      "pad-margin": {
-        "role": "neutral",
-        "displayName": "Pad Margin",
-        "tonalRamp": [
-          "oklch(15% 0.0841 40.04)",
-          "oklch(26% 0.0841 40.04)",
-          "oklch(38% 0.0841 40.04)",
-          "oklch(49% 0.0841 40.04)",
-          "oklch(61% 0.0841 40.04)",
-          "oklch(72% 0.0841 40.04)",
-          "oklch(84% 0.0841 40.04)",
-          "oklch(95% 0.0841 40.04)"
-        ]
-      },
-      "object-selected": {
-        "role": "primary",
-        "displayName": "Object Selected",
-        "tonalRamp": [
-          "oklch(15% 0.0466 123.67)",
-          "oklch(26% 0.0466 123.67)",
-          "oklch(38% 0.0466 123.67)",
-          "oklch(49% 0.0466 123.67)",
-          "oklch(61% 0.0466 123.67)",
-          "oklch(72% 0.0466 123.67)",
-          "oklch(84% 0.0466 123.67)",
-          "oklch(95% 0.0466 123.67)"
+          "oklch(15% 0.0000 89.88)",
+          "oklch(27% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(50% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(73% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
         ]
       }
     },
     "typographyMeta": {
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "Experiment title."
-      },
       "title": {
         "displayName": "Title",
-        "purpose": "Section headings."
+        "purpose": "Selected object title."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Introductory copy."
+        "purpose": "Default editor content."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Functional controls and captions."
+        "purpose": "Inspector labels and values."
       },
-      "readout": {
-        "displayName": "Readout",
-        "purpose": "Measured diagnostic values."
+      "compact": {
+        "displayName": "Compact",
+        "purpose": "Dense tabs, hints, and library content."
       },
-      "state": {
-        "displayName": "State",
-        "purpose": "Character response status."
+      "panel-heading": {
+        "displayName": "Panel Heading",
+        "purpose": "Docked region headings."
+      },
+      "clock": {
+        "displayName": "Clock",
+        "purpose": "Simulation time and timestamp context."
       }
     },
     "shadows": [
       {
-        "name": "chassis",
-        "value": "0 12px 28px #14191466",
-        "purpose": "Cast shadow under the metal console."
+        "name": "button-highlight",
+        "value": "inset 0 1px 0 #ffffff08",
+        "purpose": "Small top control highlight."
       },
       {
-        "name": "raised-key",
-        "value": "0 2px 3px #28342130, inset 0 1px 0 #fff, inset 0 -1px 0 #a3ad96",
-        "purpose": "Raised neutral aluminum buttons."
+        "name": "field-inset",
+        "value": "inset 0 1px 3px #0003",
+        "purpose": "Recessed editable fields."
       },
       {
-        "name": "display-well",
-        "value": "inset 0 2px 5px #121a12",
-        "purpose": "Recessed digital clock."
-      },
-      {
-        "name": "legal-pad",
-        "value": "0 5px 9px #30382138, inset 0 5px 0 #977541",
-        "purpose": "Paper cast shadow and binding edge."
+        "name": "toolbar",
+        "value": "0 2px 5px #0003",
+        "purpose": "Viewport tool overlay."
       }
     ],
     "motion": [
       {
-        "name": "control-transition",
-        "value": "filter .14s, box-shadow .14s, transform .14s",
-        "purpose": "Tactile button hover and press; removed under prefers-reduced-motion: reduce."
-      },
-      {
-        "name": "key-press",
-        "value": "translateY(1px)",
-        "purpose": "Depresses raised buttons while active; disabled controls do not move."
+        "name": "control-state",
+        "value": "background .12s, border-color .12s",
+        "purpose": "Button state transitions; removed with prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "wide",
-        "value": "1500px"
+        "name": "compact-desktop",
+        "value": "1100px"
       },
       {
-        "name": "compact",
-        "value": "1000px"
+        "name": "tablet",
+        "value": "820px"
       },
       {
         "name": "mobile",
-        "value": "720px"
+        "value": "600px"
+      },
+      {
+        "name": "wide",
+        "value": "1800px"
       }
     ]
   },
@@ -547,151 +387,89 @@
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Textured olive key for throwing a specimen, applying an impulse, or firing at the selected region.",
-      "html": "<button class=\"ds-primary\">Throw at character</button>",
-      "css": ".ds-primary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;width:100%;padding:12px 14px;min-height:35px;border:0;border-radius:5px;background-color:#3d5638;background-image:linear-gradient(#758a6380,#152b1680),url('assets/brushed-aluminum.webp');background-blend-mode:soft-light,multiply;color:#fff;text-shadow:0 -1px 0 #263c22;box-shadow:0 3px 5px #1f291d44,inset 0 1px 0 #afbf9a8a,inset 0 -2px 0 #243e25}.ds-primary:hover{filter:brightness(1.08);background-color:#405c39}.ds-primary:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #15241388,0 1px 0 #fff}.ds-primary:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}.ds-primary:disabled{opacity:.5;transform:none;filter:none;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+      "description": "Compact editor action with hover, focus, pressed, and disabled states.",
+      "html": "<button class=\"ds-button\">Run impact test</button>",
+      "css": ".ds-button{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;background:#3f658e;color:#fff;border:1px solid #42464e;border-radius:3px;min-height:28px;padding:5px 9px;cursor:pointer;transition:background .12s,border-color .12s}.ds-button:hover{background:#4a739f}.ds-button:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}.ds-button:active{background:#1d2026;box-shadow:inset 0 1px 2px #0005}.ds-button:disabled{opacity:.4;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
     },
     {
       "name": "Secondary action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Raised neutral aluminum key with a depressed press state.",
-      "html": "<button class=\"ds-button-secondary\">Pause</button>",
-      "css": ".ds-button-secondary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:9px 13px}.ds-button-secondary:hover{filter:brightness(1.04);background-color:#e3e7d8}.ds-button-secondary:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #33422844,0 1px 0 #fff}.ds-button-secondary:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+      "description": "Compact editor action with hover, focus, pressed, and disabled states.",
+      "html": "<button class=\"ds-button\">Frame selected object</button>",
+      "css": ".ds-button{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;background:#34373e;color:#e0e3e8;border:1px solid #42464e;border-radius:3px;min-height:28px;padding:5px 9px;cursor:pointer;transition:background .12s,border-color .12s}.ds-button:hover{background:#424751}.ds-button:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}.ds-button:active{background:#1d2026;box-shadow:inset 0 1px 2px #0005}.ds-button:disabled{opacity:.4;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
     },
     {
       "name": "Quiet action",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Raised neutral aluminum key with a depressed press state.",
-      "html": "<button class=\"ds-button-quiet\">Reset experiment</button>",
-      "css": ".ds-button-quiet{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:9px 10px}.ds-button-quiet:hover{filter:brightness(1.04);background-color:#e3e7d8}.ds-button-quiet:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #33422844,0 1px 0 #fff}.ds-button-quiet:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button-quiet{transition:none}}"
+      "description": "Compact editor action with hover, focus, pressed, and disabled states.",
+      "html": "<button class=\"ds-button\">Frame selected object</button>",
+      "css": ".ds-button{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;background:#30333a;color:#e0e3e8;border:1px solid #42464e;border-radius:3px;min-height:28px;padding:5px 9px;cursor:pointer;transition:background .12s,border-color .12s}.ds-button:hover{background:#424751}.ds-button:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}.ds-button:active{background:#1d2026;box-shadow:inset 0 1px 2px #0005}.ds-button:disabled{opacity:.4;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
     },
     {
-      "name": "Preset action",
-      "kind": "button",
-      "refersTo": "preset-button",
-      "description": "Raised neutral aluminum key with a depressed press state.",
-      "html": "<button class=\"ds-preset-button\">Gentle \u00b7 12</button>",
-      "css": ".ds-preset-button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:8px 2px}.ds-preset-button:hover{filter:brightness(1.04);background-color:#e3e7d8}.ds-preset-button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #33422844,0 1px 0 #fff}.ds-preset-button:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-preset-button{transition:none}}"
-    },
-    {
-      "name": "Direction control",
-      "kind": "chip",
-      "refersTo": "direction-selected",
-      "description": "Depressed chosen push direction with semantic pressed state.",
-      "html": "<button class=\"ds-direction\" aria-pressed=\"true\">Backward</button>",
-      "css": ".ds-direction{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;background-image:linear-gradient(#f6f5ead9,#d1d6c7d1),url('assets/brushed-aluminum.webp');background-size:auto,220px;color:#394535;border:0;border-radius:5px;min-height:35px;text-shadow:0 1px 0 #fff;box-shadow:0 2px 3px #28342130,inset 0 1px 0 #fff,inset 0 -1px 0 #a3ad96;padding:8px 5px}.ds-direction[aria-pressed=true]{background:#9eaf8f;color:#233a21;box-shadow:inset 0 2px 4px #3b4b3044,0 1px 0 #fff}.ds-direction:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}"
-    },
-    {
-      "name": "Native select",
+      "name": "Recessed field",
       "kind": "input",
-      "refersTo": "select",
-      "description": "Inset native select for body region, launch position, environment, or playback.",
-      "html": "<label class=\"ds-label\" for=\"ds-body\">Body region</label><select class=\"ds-select\" id=\"ds-body\"><option>Chest</option><option>Pelvis</option></select>",
-      "css": ".ds-label{font:12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:block;color:#525b52;margin-bottom:8px}.ds-select{font:12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;width:100%;background:#edeedf;color:#303c2b;border:0;border-radius:4px;min-height:40px;padding:7px 30px 7px 11px;box-shadow:inset 0 2px 4px #34462b33,0 1px 0 #fff}.ds-select:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px}"
+      "refersTo": "input",
+      "description": "Native scene search or inspector value field.",
+      "html": "<label class=\"ds-field\">Position X<input type=\"number\" step=\"0.1\" value=\"0.00\"></label>",
+      "css": ".ds-field{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;display:grid;gap:4px;color:var(--subtle,#a8afb9)}.ds-field input{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;min-height:29px;padding:4px 7px;background:var(--field,#1d1f23);color:var(--text,#e0e3e8);border:1px solid #454952;border-radius:3px;box-shadow:inset 0 1px 3px #0003}.ds-field input:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}"
     },
     {
-      "name": "Impulse range",
-      "kind": "input",
-      "refersTo": "impulse-range",
-      "description": "Native range with inset track, tactile metal thumb, and visible value.",
-      "html": "<label class=\"ds-range-label\" for=\"ds-force\">Impulse magnitude <span>38 N\u00b7s</span></label><input class=\"ds-range\" id=\"ds-force\" type=\"range\" min=\"1\" max=\"130\" value=\"38\">",
-      "css": ".ds-range-label{font:12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;color:#525b52;display:flex;justify-content:space-between}.ds-range-label span{color:#292e2a;font-variant-numeric:tabular-nums}.ds-range{appearance:none;width:100%;height:6px;margin:18px 0 10px;background:linear-gradient(#65715c,#88947a);border-radius:4px;box-shadow:inset 0 2px 3px #1a28185c,0 1px 0 #fff}.ds-range::-webkit-slider-thumb{appearance:none;width:20px;height:25px;border-radius:4px;background:linear-gradient(90deg,#c2c7b5,#faf9ec 45%,#b6bfaa);border:1px solid #8a967c;box-shadow:0 2px 3px #29372166,inset 0 1px 0 #fff}.ds-range::-moz-range-thumb{width:18px;height:23px;border-radius:4px;background:linear-gradient(90deg,#c2c7b5,#faf9ec 45%,#b6bfaa);border:1px solid #8a967c;box-shadow:0 2px 3px #29372166}.ds-range:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px;outline-offset:8px}"
-    },
-    {
-      "name": "Viewport enclosure",
-      "kind": "custom",
-      "refersTo": "viewport",
-      "description": "Dark physical bezel with a text state plate. Gun adds a procedural first-person weapon, recoil, muzzle flash, tracers, and fading joint injury tint. Recovery text reports preparation and percent upright without circular markers.",
-      "html": "<div class=\"ds-viewport\"><div class=\"ds-state\"><strong>Balanced</strong><span>Center of mass inside foot support</span></div></div>",
-      "css": ".ds-viewport{position:relative;height:220px;border:9px solid #424a40;border-radius:14px;overflow:hidden;background:#e8ecdf;box-shadow:0 3px 8px #25302344,inset 0 3px 8px #121a12;outline:1px solid #959c89}.ds-state{position:absolute;left:17px;top:17px;background:#eceee0;padding:10px 13px;border-radius:4px;box-shadow:0 2px 4px #2730222b;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:grid;gap:6px;color:#292e2a}.ds-state strong{font-size:14px;font-weight:600}.ds-state span{font-size:12px;color:#596457}"
-    },
-    {
-      "name": "Masthead navigation",
+      "name": "Inspector navigation",
       "kind": "nav",
-      "refersTo": "masthead",
-      "description": "Aluminum header with embossed wordmark and Lucide Source link.",
-      "html": "<header class=\"ds-masthead\"><a href=\"./\">Reflex</a><a class=\"ds-source\" href=\"https://github.com/AayushGokhale2005/reflex-wasm\">Source</a></header>",
-      "css": ".ds-masthead{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;background-image:linear-gradient(#f1f2e4ba,#dadbd0d9),url('assets/brushed-aluminum.webp');background-size:auto,512px;color:#303a2f;height:80px;display:flex;align-items:center;padding:0 36px;gap:30px;border-bottom:1px solid #92978a;box-shadow:inset 0 1px 1px #fff,0 3px 7px #141a1466}.ds-masthead a{font-size:25px;font-weight:700;text-shadow:0 1px 0 #fff;text-decoration:none}.ds-source{margin-left:auto;font-size:12px}@media(max-width:720px){.ds-masthead{height:65px;padding:0 16px;gap:10px}}"
+      "description": "Flat docked page tabs with an explicit selected state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Inspector pages\"><button aria-current=\"page\">Tools</button><button>Body &amp; world</button><button>Brain</button><button>Replay</button></nav>",
+      "css": ".ds-nav{display:flex;background:#292c32}.ds-nav button{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;font-size:10px;flex:1;border:0;border-bottom:2px solid transparent;padding:8px 5px;background:transparent;color:#a9b5c5;cursor:pointer}.ds-nav button[aria-current]{background:#363c46;color:#e4ecf8;border-bottom-color:var(--accent,#8bb9ed)}.ds-nav button:hover{background:#424751}.ds-nav button:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}"
     },
     {
-      "name": "Console tabs",
-      "kind": "nav",
-      "refersTo": "console-tabs",
-      "description": "Character, Objects, and Gun tools with a raised active key in a recessed track; Objects starts selected.",
-      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Test tool\"><button role=\"tab\" aria-selected=\"false\">Character</button><button role=\"tab\" aria-selected=\"true\">Objects <span>0 / 24</span></button><button class=\"ds-tab-gun\" role=\"tab\" aria-selected=\"false\">Gun</button></div>",
-      "css": ".ds-tabs{display:flex;padding:4px;gap:4px;background:#747e6b;border-radius:7px;box-shadow:inset 0 2px 4px #1e281c55}.ds-tabs button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;font-size:12px;cursor:pointer;transition:filter .14s,box-shadow .14s,transform .14s;flex:1;padding:10px 7px;border:0;border-radius:4px;background:transparent;color:#edf0e6;font-weight:600}.ds-tabs button[aria-selected=true]{background-image:linear-gradient(#f3f1e3d9,#cdd4c2d9),url('assets/brushed-aluminum.webp');background-size:auto,200px;color:#303b2c;box-shadow:0 2px 3px #17231555,inset 0 1px 0 #fff}.ds-tabs span{font-size:12px;font-weight:400}.ds-tabs button:focus-visible{outline:2px solid #9b4d1d;outline-offset:4px} .ds-tabs button{min-width:0}.ds-tabs .ds-tab-gun{flex:.65}"
-    },
-    {
-      "name": "Gun instrument",
+      "name": "Hierarchy selection",
       "kind": "custom",
-      "refersTo": "gun-instrument",
-      "description": "Decorative gun illustration in the existing inset aluminum material. The Gun tool shares the 16-joint target selection; native Impact strength is 5\u201395 N\u00b7s in steps of 5, initially 30. Fire or F targets the selected region; viewport click/tap shoots along the view ray, while dragging orbits. The mobile quick action follows Gun.",
-      "html": "<div class=\"ds-gun-instrument\" aria-hidden=\"true\"><svg viewBox=\"0 0 240 92\"><path class=\"ds-gun-slide\" d=\"M33 18h152l19 8v21H80L65 74H39l10-30H33Z\"/><path class=\"ds-gun-grip\" d=\"m49 47 28 2-12 31H37Z\"/><path class=\"ds-gun-detail\" d=\"M43 26h145M178 19v26M64 50l-5 19M77 53h21v12H72M94 48v8M197 28h21v11h-21M54 18v-5h6v5M153 18v-5h6v5\"/></svg></div>",
-      "css": ".ds-gun-instrument{background-image:linear-gradient(#cbd2bed9,#e8eadddd),url('assets/brushed-aluminum.webp');background-size:auto,220px;padding:18px 9px;margin:17px 0 19px;border-radius:6px;box-shadow:inset 0 2px 5px #28392144,0 1px 0 #fff}.ds-gun-instrument svg{width:100%;height:94px;display:block;filter:drop-shadow(0 3px 2px #25321e44)}.ds-gun-slide{fill:#455041;stroke:#253023;stroke-width:2;stroke-linejoin:round}.ds-gun-grip{fill:#293426;stroke:#182215;stroke-width:2}.ds-gun-detail{fill:none;stroke:#9ca88d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+      "description": "Edge-to-edge selected scene row.",
+      "html": "<button class=\"ds-tree\" aria-pressed=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 21V15H9V9H15V3H21V21Z\"/></svg><span>Stairs 01</span><small>Static</small></button>",
+      "css": ".ds-tree{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;font-size:11px;display:flex;align-items:center;gap:8px;width:100%;height:29px;border:0;border-radius:0;padding:3px 11px 3px 26px;background:#354c66;color:#eef6ff;text-align:left;cursor:pointer}.ds-tree svg{color:#9ab3cc}.ds-tree small{margin-left:auto;font-size:10px;color:#a6b4c5}.ds-tree:hover{background:#424751}.ds-tree:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}"
     },
     {
-      "name": "Gun response readouts",
+      "name": "Object library tile",
       "kind": "custom",
-      "refersTo": "gun-readouts",
-      "description": "Last hit, Hits / shots, Injury response, and Get-up attempts in pale inset wells. Temporary injury weakens the struck joint while the controller braces, steps, and attempts to stand as injury fades; Automatic recovery governs autonomous get-up.",
-      "html": "<div class=\"ds-gun-readouts\"><div><span>Last hit</span><strong>No hits</strong></div><div><span>Hits / shots</span><strong>0 / 0</strong></div><div><span>Injury response</span><strong>None</strong></div><div><span>Get-up attempts</span><strong>0</strong></div></div>",
-      "css": ".ds-gun-readouts{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:24px}.ds-gun-readouts>div{display:flex;flex-direction:column;gap:7px;min-width:0}.ds-gun-readouts span{font-size:12px;color:#525b52}.ds-gun-readouts strong{font-size:13px;font-weight:600;background:#d4dcc7;padding:9px 8px;box-shadow:inset 0 2px 4px #354b2433,0 1px 0 #fff;border-radius:3px;min-height:35px}"
-    },
-    {
-      "name": "Paper experiment log",
-      "kind": "custom",
-      "refersTo": "legal-pad",
-      "description": "Textured yellow legal pad with real 28px ruled rows and red margin.",
-      "html": "<section class=\"ds-pad\"><h2>Experiment log</h2><ol><li><time>0.00s</time> Experiment reset.</li><li><time>1.00s</time> Chest \u00b7 38 N\u00b7s</li></ol></section>",
-      "css": ".ds-pad{position:relative;background:#f4e6b6 url('assets/legal-paper.webp');background-size:512px;color:#524a37;padding:22px 16px 17px 26px;border-radius:2px;box-shadow:0 5px 9px #30382138,inset 0 5px 0 #977541;transform:rotate(-.4deg);font-family:'Avenir Next',Avenir,'Segoe UI',sans-serif}.ds-pad:before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:#c88973;opacity:.65}.ds-pad h2{font-size:15px;color:#53442a}.ds-pad ol{list-style:none;padding:0;font-size:12px;line-height:28px;max-height:168px;overflow:auto;background:repeating-linear-gradient(transparent 0,transparent 27px,#bac0a2 27px,#bac0a2 28px)}.ds-pad li{min-height:28px;padding:0}.ds-pad time{font:12px ui-monospace,monospace;color:#74633e;white-space:nowrap;margin-right:8px}@media(max-width:720px){.ds-pad{transform:none}}"
+      "description": "An SVG asset affordance that adds a structure to the scene.",
+      "html": "<button class=\"ds-asset\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 21V15H9V9H15V3H21V21Z\"/></svg><span>Stairs</span></button>",
+      "css": ".ds-asset{font-family:-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;font-size:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:84px;min-width:96px;padding:9px 3px;background:#30343b;border:1px solid #41464f;border-radius:3px;color:#bec9d6;cursor:pointer}.ds-asset svg{color:#96a8ba}.ds-asset:hover{background:#384757;border-color:#6985a3}.ds-asset:focus-visible{outline:2px solid var(--accent,#8bb9ed);outline-offset:1px;}"
     }
   ],
   "narrative": {
-    "northStar": "The Physical Test Console",
-    "overview": "The Operate surface is a physical test console: a brushed-aluminum chassis, textured push buttons, tactile sliders and toggle switches, recessed displays, and a paper legal pad for recorded experiments. Local ImageGen textures supply aluminum and paper grain; native controls and runtime geometry supply the interactions.\n\nThe viewport leads a wide workspace, with compact diagnostic readings directly below the simulation. Four bench views\u2014Experiments, Neural training, Body & world, and Recordings\u2014give controls room across the console. Character, Objects, and Gun remain the test tools within Experiments. The material world is deliberately tangible: raised surfaces show where to press, recessed wells show where to read, and the legal pad uses real ruled rows and a margin.\n\nThe viewport uses a sculpted, articulated crash-test mannequin with a deforming torso, pose-driven head/limbs, facial geometry, fingers, boots, polymer shells, rubber seals, and metal hinge pins. Selection/injury tint surfaces; skeleton lines remain visible over the shell.",
+    "northStar": "The Dynamics Workbench",
+    "overview": "Reflex is a full-window dynamics editor in the conventional Unity / Blender tool world chosen by the user. Charcoal panels, recessed numeric fields, compact system typography, and a large perspective viewport make the simulation the working surface. Blue identifies controls and selected interface rows; orange identifies world selection and transform feedback.\n\nThis explicitly replaces the earlier brushed-aluminum console and yellow legal-pad identity. The interface is live HTML, CSS, SVG, and WebGL, with Blender-authored scene meshes rather than raster UI mockups. State, diagnostics, and recorded ticks remain connected to the simulation.",
     "keyCharacteristics": [
-      "Brushed-aluminum chassis with textured, raised buttons and inset control wells.",
-      "A primary simulation viewport framed by a dark physical bezel.",
-      "Recessed digital clock, diagnostic readings, and independently scaled chart.",
-      "A yellow legal-pad experiment log with paper grain, ruled rows, and a red margin.",
-      "Four wide bench views, with Character, Objects, and Gun tabs inside Experiments and a mobile quick action that follows the active test tool.",
-      "Physics-driven impacts, temporary joint injury, and autonomous get-up attempts with readable text progress."
+      "A full-window scene editor with a hierarchy, object library, inspector, and console dock.",
+      "Compact system sans typography and charcoal tonal layering.",
+      "Blue interface state, orange world selection, and readable XYZ axis cues.",
+      "Semantic native controls, visible focus, and simulation-driven feedback."
     ],
     "rules": [
       {
-        "name": "Material Color",
-        "body": "Use olive for actions and selected controls, dark green for display wells, amber and cyan for chart series, and yellow paper for the experiment log. Amber also identifies impulse feedback and keyboard focus.",
+        "name": "The Selection Roles Rule",
+        "body": "Keep interface selection blue, world selection orange, and XYZ axes independently labeled.",
         "section": "colors"
       },
       {
-        "name": "Readable Instruments",
-        "body": "All functional labels, controls, units, legends and log timestamps use at least 12px text. Measurements use tabular numerals.",
-        "section": "typography"
-      },
-      {
-        "name": "Tactile Depth",
-        "body": "Use raised highlights and shadows for pressable controls, inset shadows for display and slider wells, and a paper shadow for the legal pad. The user-pinned skeuomorphic direction supersedes the former no-panel-shadows rule.",
+        "name": "The Docked Surface Rule",
+        "body": "Use tonal layers and dividers for structural depth; reserve small shadows for controls and viewport overlays.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep the viewport primary and use the physical-console material world consistently.",
-      "Do preserve native labeled ranges, checkbox semantics, visible focus, pressed states, and live announcements.",
-      "Do align event text to the legal pad\u2019s 28px rules and retain its paper margin.",
-      "Do keep chart units and both independent ranges visible when the legend wraps.",
-      "Do make the mobile quick action follow Character, Objects, or Gun, returning to the viewport for visible feedback.",
-      "Do respect reduced motion for decorative transitions; Pause and Step control simulation playback.",
-      "Do show injury and recovery through temporary joint tint, labeled readouts, and text state plates; retain the Lucide Source link and omitted runtime badge."
+      "Do preserve the scene as the main working surface and keep controls in their docked regions.",
+      "Do keep selected interface state, selected world objects, and XYZ axes visually distinct.",
+      "Do preserve labels, native control semantics, disabled states, keyboard focus, and live feedback.",
+      "Do retain units and recorded-tick context in diagnostics and replay.",
+      "Do respect reduced motion for decorative transitions."
     ],
     "donts": [
-      "Don't shrink any functional text below 12px.",
-      "Don't replace native controls or semantic tabs with painted imitations.",
-      "Don't use textures as the only indication of selection, state, or interactivity.",
-      "Don't hide the full body-region selection behind canvas picking alone.",
-      "Don't imply the balance and speed chart share a numerical scale.",
-      "Don't add circular status markers, blood, or death imagery."
+      "Don't restore aluminum textures, paper grain, legal-pad rules, or raised skeuomorphic keys to the editor.",
+      "Don't turn the editor into a marketing page or a grid of floating cards.",
+      "Don't replace functional controls with raster imagery.",
+      "Don't describe the simplified controller or vehicle as proprietary Euphoria or Rockstar engine parity."
     ]
   }
 }

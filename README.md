@@ -38,11 +38,19 @@ The bench holds up to 24 objects. **Clear objects** removes them; changing envir
 
 The interface uses local ImageGen aluminum/paper textures: metal chassis and button faces, recessed displays, tactile sliders/switches, and a ruled legal-pad experiment log. The mobile quick action follows the selected tab; object actions return the viewport into view.
 
-## Workbench layout
+## Dynamics editor
 
-The simulation and compact balance readings span the page. Controls live in four workbench views below it: **Experiments** for objects, shooting, impulses, instruments and challenges; **Neural training** for learning setup, measured results and autonomous operation; **Body & world** for character behavior, motor settings and terrain; **Recordings** for replay scrubbing, trends and the legal-pad log. On desktop, related controls use separate columns; on tablet they use two columns, and on mobile they stack. Workspace tabs support arrow keys and Home/End. Switching views retains experiment, model and field state. There is no accumulated narrow sidebar or content-covering sticky layer.
+Reflex opens a full-window editor inspired by Unity and Blender. The left pane contains the scene hierarchy and object library; the center contains the WebGL scene; the right pane contains transforms and tool/body/world/neural/replay inspectors; the bottom pane contains the console, diagnostics and recorded tick scrubber. Desktop dividers resize with dragging or arrow keys and reset on double-click. On narrow screens, the inspector moves below the scene.
 
-Run `npm run test:layout` for responsive layout, tab navigation and control wiring checks.
+The default **Stairs + car test yard** contains an eight-step stairway, ramp, barrier, work table and sedan. Add stairs, ramps, platforms, road barriers, tables or walls from the library. Add the original six dynamic props from Props, or place the sedan from Vehicles. Select in the hierarchy or scene to inspect. Edit numeric XYZ/scale, or choose the Move tool (`W`) and drag an axis endpoint. `Q` returns to selection. **Frame selected object** centers the camera; **Frame test yard** restores the wide view. The grid toggle changes only visualization.
+
+Select **Sedan** to use throttle/steering sliders, Brake or **Run impact test**. Enable **Keyboard driving**, focus the viewport, then use W/S to accelerate/reverse, A/D to steer and Space to brake. Disabling keyboard driving releases the inputs. The sedan uses a simplified bicycle model, drag/braking, four suspension support probes and oriented chassis/cabin contacts; it is not a full automotive simulator. Car and character contacts, anticipation/bracing, impacts, falls and support-seeking recovery are solved in C++ at 120 Hz. Select a structure and use **Drop mannequin onto structure** to test elevated-surface collisions and get-up attempts.
+
+Click **Review run** in the bottom timeline to capture the current experiment and scrub its recorded physics ticks. Save/load replay and CSV export are in the Replay inspector. The existing impulse, object, gun, neural training and world controls remain available through the inspector pages.
+
+All seven new scene assets were built in Blender, exported as GLB plus renderer-ready vertex data, and checked with Blender asset QA. Editable source and rebuilding instructions: [`assets/blender/README.md`](assets/blender/README.md).
+
+Run `npm run test:layout` for the editor integration suite, including real structure transforms/deletion, vehicle collisions, driving, exact editor replay, scrubbed ticks, keyboard navigation and desktop/tablet/mobile widths.
 
 ## Shooting and reactive get-up
 
@@ -56,11 +64,11 @@ Object reactions use measured momentum and downward loading. A heavy overhead dr
 
 ## Record and reproduce
 
-**Save replay** exports a version 5 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear/shot inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
+**Save replay** exports a version 6 JSON experiment with initial environment/controller settings, integer physics ticks, and ordered impulse/configuration/recovery/object-spawn/clear/shot inputs. **Load replay** resets the simulation, replays those inputs, and pauses at the recorded duration. New inputs cancel an in-progress replay. Pause before inspecting individual frames.
 
 **Export CSV** saves telemetry at 10 Hz: state, simulation time, center of mass, support error, speed, kinetic energy, foot contacts, corrective step count, last impulse, and pose error. The visible chart retains twelve seconds and labels each series' independent range. CSV keeps the most recent 36,000 samples (one hour).
 
-Earlier replay versions require their earlier repository revision. Version 5 adds neural model weights, enabled mode, autonomy, model replacements and goal assignments to the extended lab experiment. Earlier replays remain tied to their earlier revision. Neural runs replay their saved weights and goals without retraining.
+Earlier replay versions require their earlier repository revision. Version 6 adds structure creation/editing/deletion, character/prop transforms, vehicle placement and driving inputs. Version 5 adds neural model weights, enabled mode, autonomy, model replacements and goal assignments to the extended lab experiment. Earlier replays remain tied to their earlier revision. Neural runs replay their saved weights and goals without retraining.
 
 Replays contain no camera or playback-speed settings because those do not affect physics. Reproducibility is exact for a given compiled Wasm binary and input stream; floating-point differences between native compilers or rebuilt binaries are not promised to be bit-identical. Replays are bounded to one hour and 10,000 inputs when imported.
 
@@ -172,3 +180,9 @@ tests/               Native, Wasm, and browser verification
 PRODUCT.md           Product scope
 DESIGN.md            Interface design notes
 ```
+
+## Euphoria inspiration and implementation scope
+
+The inspiration is Euphoria's physically reactive character behavior in GTA IV: balance corrections, protective responses to impacts and falls, and attempts to recover. The contemporary [NaturalMotion product announcement reported by Game Developer](https://www.gamedeveloper.com/game-platforms/product-i-grand-theft-auto-iv-i-using-naturalmotion-s-euphoria) describes motion synthesized from motor control and biomechanics. [Wolfire's developer account](https://www.wolfire.com/blog/2009/11/why-we-are-not-using-euphoria/) explains the importance of deep integration between character physics, collision and the surrounding game. These sources describe the approach, not Rockstar's internal implementation.
+
+Reflex implements an original simplified approximation: particles and distance constraints, limited motor servos, state-based balancing and protective reflexes, terrain/contact-aware recovery, temporary injury, an optional learned motor policy, and a separate simplified vehicle model. It does not contain Euphoria middleware, extracted game assets, or a reverse-engineered GTA engine. Vehicle collision is continuous at the fixed timestep with oriented volumes; full rigid-body angular dynamics, vehicle damage, traffic/navigation and hand gripping are not implemented.
